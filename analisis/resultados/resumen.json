@@ -1,0 +1,12 @@
+{
+ "factor_calibracion": 0.22799781840736608,
+ "area_aporte_patios_m2": 1563.456,
+ "m3_por_10mm": 15.634559999999999,
+ "tendencia_lluvia_anual_mm_decada": 23.79096347632592,
+ "tendencia_max24h_cal_mm_decada": 0.31258823680485615,
+ "ranking_el_nino_de_35": {
+  "1997-1998": 20,
+  "2015-2016": 28,
+  "2023-2024": 17
+ }
+}

@@ -1,0 +1,163 @@
+<div align="center">
+
+<img src="docs/img/juego.jpg" alt="Brim: el Colegio Maldonado en 3D, con Don Pluvio" width="100%">
+
+# Brim
+### Antes de que se desborde
+
+**Lluvias intensas en el Colegio Pedro Vicente Maldonado · Riobamba, Ecuador (1921–2026)**
+
+<a href="https://rami1-bot.github.io/brim-riobamba/web/"><img src="https://img.shields.io/badge/▶_Abrir_Brim-2f8fd8?style=for-the-badge" alt="Abrir Brim"></a>
+<a href="https://colab.research.google.com/github/Rami1-bot/brim-riobamba/blob/main/analisis/Reto10_Colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Abrir en Colab" height="28"></a>
+
+<img src="https://img.shields.io/badge/datos-ERA5_Copernicus-1F5F99" alt="ERA5"> <img src="https://img.shields.io/badge/estación-ESPOCH_M1036-D9822B" alt="ESPOCH"> <img src="https://img.shields.io/badge/aguaceros-INAMHI-8C2D04" alt="INAMHI"> <img src="https://img.shields.io/badge/análisis-reproducido_✓-58a700" alt="Reproducido"> <img src="https://img.shields.io/badge/código-MIT-24323d" alt="MIT"> <img src="https://img.shields.io/badge/textos-CC_BY_4.0-24323d" alt="CC BY 4.0">
+
+*Hackathon CoAfina 2026 · Reto 10: Protégete de los riesgos climáticos · Equipo Luminaris*
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **El peligro está en los patios.** Cuando llueve fuerte, el techo del colegio manda su agua a los dos patios interiores. Si las canaletas y los desagües están tapados, el agua se queda. **Hay que limpiarlos antes de febrero y de octubre**, cuando empiezan las lluvias.
+
+<div align="center">
+
+| 🌧️ **28 mm** | 🟦 **44 m³** | 📏 **8,3 cm** |
+|:---:|:---:|:---:|
+| en 1 hora: el aguacero que vuelve cada 10 años | de agua bajan del techo a los patios | de agua en los patios si el desagüe está tapado |
+
+</div>
+
+> [!NOTE]
+> Brim es material para **conversar y prepararse**. No es un pronóstico ni una evaluación oficial de riesgo.
+
+## 🎮 Las pantallas de Brim
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/guardian.jpg" alt="Modo guardián"><br><b>Modo guardián: el colegio se recorre.</b> Eres un estudiante dentro del edificio de 1921. Caminas con W-A-S-D (o con el joystick en el celular), vas a las bajantes y los desagües y mantienes presionado para limpiarlos antes de que llegue la lluvia.</td>
+<td width="50%"><img src="docs/img/tormenta.jpg" alt="Tormenta y rutas seguras"><br><b>Tormenta y rutas posibles.</b> El agua sube a tus pies con la fuerza real del INAMHI. Los patios se marcan en rojo y una ruta verde lleva por los corredores hasta el punto de encuentro propuesto en el Parque Sucre.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/juego.jpg" alt="Juego"><br><b>Vista dron y modo libre.</b> Don Pluvio, el pluviómetro que llegó a la azotea en 1916, guía 4 tormentas reales (cada 2, 10 y 50 años, y la granizada del 17 de noviembre). El modo libre usa las ecuaciones del INAMHI.</td>
+<td width="50%"><img src="docs/img/colegio.jpg" alt="Colegio"><br><b>Colegio.</b> El mensaje principal, la ficha del lugar, el plano redibujado de 1921, fotos de antes y ahora, y un siglo de historia.</td>
+</tr>
+<tr>
+<td><img src="docs/img/datos.jpg" alt="Datos"><br><b>Datos.</b> 20 gráficos en 4 pestañas, con filtros de período, fuente y temporada. Hay dos en 3D (la ciudad de la lluvia y la montaña de los aguaceros) y tres que se reproducen solos año a año.</td>
+<td><img src="docs/img/hacer.jpg" alt="Qué hacer"><br><b>Qué hacer.</b> Juego de 3 niveles: <i>¿antes, durante, después… o nunca?</i>, con vidas, rachas y contra el reloj. Debajo hay un plan para marcar y una ficha de observación.</td>
+</tr>
+<tr>
+<td><img src="docs/img/carton.jpg" alt="Maqueta de cartón"><br><b>Cartón.</b> Seis hojas A4 a escala 1:300 para armar la maqueta física en clase, con las mismas medidas del juego.</td>
+<td><img src="docs/img/info.jpg" alt="Info"><br><b>Info.</b> El camino del agua, la cuenta en 3 pasos, las fuentes, la <b>prueba del mensaje</b> con personas, los límites, el código QR y el uso de la IA.</td>
+</tr>
+</table>
+
+En cada pantalla, el botón **"¿Qué es esto?"** abre un recorrido guiado. Con **"Ver todo Brim en modo presentación"**, el recorrido pasa por todas las pantallas solo.
+
+## 📊 Lo que dicen los datos
+
+<table>
+<tr>
+<td width="50%"><img src="analisis/graficos/agua_patios.png" alt="Agua en los patios"></td>
+<td width="50%"><img src="analisis/graficos/idf_vs_era5.png" alt="INAMHI frente a ERA5"></td>
+</tr>
+<tr>
+<td><b>Un desagüe limpio cambia todo.</b> Tras 1 hora de lluvia, los patios quedan con 6 a 12 cm de agua si el desagüe está tapado. Con 10 L/s funcionando, entre 0 y 5 cm.</td>
+<td><b>ERA5 no ve los chaparrones.</b> En 1 hora, la estación registra 28 mm (cada 10 años); ERA5-Land, con celdas de 9 km, unos 7 mm. Por eso los aguaceros salen del INAMHI.</td>
+</tr>
+<tr>
+<td><img src="analisis/graficos/climatologia.png" alt="Lluvia por mes"></td>
+<td><img src="analisis/graficos/lluvia_anual.png" alt="Lluvia por año"></td>
+</tr>
+<tr>
+<td><b>Dos temporadas de lluvia:</b> febrero–abril y octubre–noviembre. Juntas traen el 55 % del agua del año.</td>
+<td><b>36 años de ERA5-Land calibrado.</b> La tendencia es de +24 mm por década, pequeña frente a lo que varía de un año a otro. El Niño fuerte no trajo más lluvia a Riobamba.</td>
+</tr>
+</table>
+
+## 🗣️ Validación del mensaje
+
+El reto pide que docentes, estudiantes y vecinos **comprueben si el mensaje se entiende**. En la pantalla **Info → Prueba del mensaje**, cada persona usa Brim 5 minutos y responde 3 preguntas.
+
+| Fecha | Personas | Perfil | ¿Dónde está el peligro? | ¿Cuándo limpiar? | ¿Qué no hacer? | Claridad (1 a 5) |
+|---|---|---|---|---|---|---|
+| *(completar)* | | | | | | |
+
+**Qué cambiamos después de la prueba:** *(completar)*
+
+## 🔬 Análisis reproducible
+
+```
+ERA5 hora a hora ──► series y máximos ──► calibración con la ESPOCH ──► Gumbel + INAMHI ──► patios del colegio
+   (Copernicus)         (323.352 h)            (factor 0,228)              (aguaceros)          (cm de agua)
+```
+
+> [!TIP]
+> **Reproducido el 28 de noviembre de 2026:** volvimos a descargar ERA5 y corrimos todo desde cero. **Las 11 tablas coinciden** con las originales (diferencia máxima de 0,003 mm).
+
+**La forma más fácil:** abre el cuaderno en **Google Colab** (botón de arriba) y dale ▶ a cada celda. Necesitas una cuenta gratuita del [Climate Data Store](https://cds.climate.copernicus.eu) y aceptar las licencias de los dos conjuntos de datos.
+
+<details>
+<summary><b>En tu computadora</b></summary>
+
+```bash
+cd analisis
+pip install -r requirements.txt
+python 01_descargar_era5.py      # necesita ~/.cdsapirc con tu API key
+python 02_series_desde_horas.py
+python 03_resultados.py
+python 04_graficas.py
+python 05_verificar.py           # debe decir "El análisis se reprodujo."
+python 06_consolidar_web.py resultados ../datos_web/datos_web.json
+```
+Más detalles del método en [`analisis/README.md`](analisis/README.md).
+</details>
+
+<details>
+<summary><b>Método y supuestos</b></summary>
+
+| Pieza | Valor | Fuente |
+|---|---|---|
+| Lluvia por hora, 1990–2026 | ERA5-Land y ERA5, serie de tiempo en el punto del colegio | C3S / Copernicus |
+| Calibración | estación ÷ ERA5-Land = **0,228** (156 meses) | Anuarios ESPOCH 2012–2025 |
+| Aguaceros | `i = K · Tᵐ · tⁿ` (estación ESPOCH, M1036) | INAMHI (2015, v. 2019) |
+| Techo | 2.583,64 m² | Revista Conrado, 2024 |
+| Techo que cae a los patios | 40 % *(supuesto)* | Equipo |
+| Patios | ~530 m² (el plano de 1921 da ~532 m²) | Equipo y plano INPC |
+| Desagües | 0, 5 y 10 L/s *(supuesto)* | Equipo |
+
+**Límites:** ERA5 no ve chaparrones cortos; la estación está a 4,6 km y le falta 2022; las curvas del INAMHI usan datos hasta 2010–2011; la lluvia se reparte pareja durante el aguacero.
+</details>
+
+<details>
+<summary><b>Estructura del repositorio</b></summary>
+
+| Carpeta | Qué hay |
+|---|---|
+| [`web/`](web/) | La página: `index.html`, `js/juego.js` (juego 3D, modo guardián y rutas), `js/datos.js` (20 gráficos), `js/secciones.js` (colegio, mapa, qué hacer, cartón, prueba del mensaje), `js/demo.js` (recorrido guiado), `js/iconos.js` (íconos ilustrados), `js/efectos.js` (animaciones), `js/sonido.js` (sonidos generados en el navegador) |
+| [`analisis/`](analisis/) | Los 6 scripts, el cuaderno de Colab, datos de entrada, resultados y gráficos |
+| [`datos_web/`](datos_web/) | `datos_web.json` (todo en un archivo) y el mapa en GeoJSON |
+| [`imagenes/`](imagenes/) | Imágenes del dossier, con sus créditos |
+| [`docs/img/`](docs/img/) | Capturas de este README |
+</details>
+
+## 🤖 Uso de inteligencia artificial
+
+Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código del análisis a partir de nuestra explicación del método, encontrar y corregir errores al reproducirlo con ERA5 (CSV separados por variable, el "año 1989" por el cambio de hora), programar la página (juego 3D con modo guardián y rutas, gráficos, minijuegos y plantillas) y revisar textos y cálculos.
+
+**Lo decidió el equipo, en conjunto:** el colegio y su riesgo principal (el agua en los patios), calibrar ERA5 con la estación ESPOCH, usar las curvas del INAMHI para los aguaceros, las medidas y supuestos del edificio, las fuentes locales, las fotos de 2026, el enfoque de juego, el punto de encuentro propuesto (Parque Sucre) y el nombre **Brim**. El equipo revisó cada resultado y descargó los datos de ERA5 para reproducir el análisis.
+
+## 📚 Fuentes, créditos y licencias
+
+- **ERA5-Land y ERA5:** Copernicus Climate Change Service (C3S), Climate Data Store, CC BY 4.0. *Contiene información modificada del Copernicus Climate Change Service (2026).*
+- **Estación ESPOCH:** anuarios climatológicos 2012–2025.
+- **INAMHI** (2015, v. 2019): *Determinación de ecuaciones para el cálculo de intensidades máximas de precipitación.*
+- **Edificio:** Gavilanes Fiallos et al., *Revista Conrado* 20(99), 2024; tesis UNACH 2024; plano de 1921, INPC ficha 979 (citado como fuente, no reproducido).
+- **Eventos:** SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026); ECU 911.
+- **Fotos:** Alexis Vargas, equipo Luminaris (CC BY 4.0); patio interior: David C. S., Wikimedia Commons (CC BY-SA 4.0).
+- **Software:** Three.js (MIT). Los sonidos se generan en el navegador.
+
+**Código:** [MIT](LICENSE) · **Textos, gráficos y maqueta:** CC BY 4.0
+
+<div align="center"><sub>Hecho con 💧 por el equipo Luminaris · Hackathon CoAfina 2026</sub></div>

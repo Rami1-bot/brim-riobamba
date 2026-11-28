@@ -1,0 +1,5 @@
+era5_crudo/
+intermedios/*.csv
+intermedios/*.json
+__pycache__/
+.venv/

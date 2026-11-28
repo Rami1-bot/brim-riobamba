@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · Reto 10 · Equipo Luminaris</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: Georgia, serif; }
+  #mapa { height: 100%; }
+  .leyenda { background: #fff; padding: 8px 10px; border-radius: 4px; font-size: 13px; line-height: 1.6; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .leyenda b { display: block; margin-bottom: 2px; }
+  .cuadro { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: middle; }
+  .leaflet-popup-content { font-size: 13px; }
+  .leaflet-popup-content table { border-collapse: collapse; }
+  .leaflet-popup-content td { padding: 1px 6px 1px 0; vertical-align: top; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<script>
+const datos = {
+  "type": "FeatureCollection",
+  "name": "reto10_luminaris",
+  "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "colegio",
+        "tipo": "escuela",
+        "nombre": "Unidad Educativa Pedro Vicente Maldonado (sede centro)",
+        "direccion": "Primera Constituyente y España, frente al Parque Sucre, Riobamba",
+        "inaugurado": 1927,
+        "estudiantes": 2840,
+        "docentes": 136,
+        "techo_m2": 2583.64,
+        "patios_m2": 530,
+        "m3_a_patios_por_10mm": 15.6,
+        "altura_piso_sobre_calle_cm": 60,
+        "evento_17nov2026": "Alrededores entre los 8 puntos con agua acumulada atendidos por el Municipio (El Universo, 18 nov 2026)",
+        "fuente": "Gavilanes Fiallos et al. (2024), Rev. Conrado 20(99); tesis UNACH (2024); medidas del equipo"
+      },
+      "geometry": { "type": "Point", "coordinates": [-78.648, -1.671] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "estacion_espoch",
+        "tipo": "estacion",
+        "nombre": "Estación agrometeorológica ESPOCH",
+        "codigo_inamhi": "M1036",
+        "altitud_m": 2850,
+        "datos": "Anuarios mensuales 2012-2025 (sin 2022); IDF INAMHI 1975-2011",
+        "lluvia_anual_media_mm": 565.8,
+        "lluvia_1h_T10_mm": 28.1,
+        "lluvia_24h_T10_mm": 42.5,
+        "distancia_al_colegio_km": 4.7,
+        "fuente": "Anuarios ESPOCH; INAMHI (2015, v2 2019), cuadro 72"
+      },
+      "geometry": { "type": "Point", "coordinates": [-78.6831, -1.6475] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "celda_era5land",
+        "tipo": "celda_reanalisis",
+        "nombre": "Celda ERA5-Land (~9 km)",
+        "centro": [-78.60, -1.70],
+        "resolucion_grados": 0.1,
+        "lluvia_anual_media_mm_crudo": 2357.5,
+        "lluvia_anual_media_mm_calibrado": 537.5,
+        "factor_calibracion": 0.228,
+        "fuente": "Copernicus C3S, reanalysis-era5-land-timeseries"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[
+        [-78.65, -1.75], [-78.55, -1.75], [-78.55, -1.65], [-78.65, -1.65], [-78.65, -1.75]
+      ]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "celda_era5",
+        "tipo": "celda_reanalisis",
+        "nombre": "Celda ERA5 (~31 km)",
+        "centro": [-78.75, -1.75],
+        "resolucion_grados": 0.25,
+        "factor_calibracion": 0.362,
+        "fuente": "Copernicus C3S, reanalysis-era5-single-levels-timeseries"
+      },
+      "geometry": { "type": "Polygon", "coordinates": [[
+        [-78.875, -1.875], [-78.625, -1.875], [-78.625, -1.625], [-78.875, -1.625], [-78.875, -1.875]
+      ]] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "colegio_a_espoch",
+        "tipo": "linea",
+        "nombre": "Distancia colegio - estación ESPOCH",
+        "distancia_km": 4.7
+      },
+      "geometry": { "type": "LineString", "coordinates": [[-78.648, -1.671], [-78.6831, -1.6475]] }
+    }
+  ]
+}
+;
+const estilo = {
+  colegio:          { color: "#D9822B" },
+  estacion_espoch:  { color: "#1F5F99" },
+  celda_era5land:   { color: "#1F5F99", weight: 2, fillOpacity: 0.08 },
+  celda_era5:       { color: "#3A8A4F", weight: 2, fillOpacity: 0.05, dashArray: "6 4" },
+  colegio_a_espoch: { color: "#666666", weight: 2, dashArray: "4 4" }
+};
+const etiquetas = {
+  nombre: "Nombre", direccion: "Dirección", inaugurado: "Inaugurado", estudiantes: "Estudiantes",
+  docentes: "Docentes", techo_m2: "Techo (m²)", patios_m2: "Patios (m²)",
+  m3_a_patios_por_10mm: "m³ a patios por 10 mm", altura_piso_sobre_calle_cm: "Piso sobre la calle (cm)",
+  evento_17nov2026: "17 nov 2026", codigo_inamhi: "Código INAMHI", altitud_m: "Altitud (m)",
+  datos: "Datos", lluvia_anual_media_mm: "Lluvia anual media (mm)", lluvia_1h_T10_mm: "Lluvia 1 h, 10 años (mm)",
+  lluvia_24h_T10_mm: "Lluvia 24 h, 10 años (mm)", distancia_al_colegio_km: "Distancia al colegio (km)",
+  resolucion_grados: "Resolución (°)", lluvia_anual_media_mm_crudo: "Lluvia anual sin calibrar (mm)",
+  lluvia_anual_media_mm_calibrado: "Lluvia anual calibrada (mm)", factor_calibracion: "Factor de calibración",
+  distancia_km: "Distancia (km)", fuente: "Fuente"
+};
+function popup(p) {
+  let filas = "";
+  for (const [k, v] of Object.entries(p)) {
+    if (!etiquetas[k] || k === "nombre") continue;
+    filas += `<tr><td><b>${etiquetas[k]}</b></td><td>${v}</td></tr>`;
+  }
+  return `<b>${p.nombre}</b><table>${filas}</table>`;
+}
+const mapa = L.map("mapa");
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap"
+}).addTo(mapa);
+const capas = {};
+for (const f of datos.features) {
+  const id = f.properties.id;
+  const capa = L.geoJSON(f, {
+    style: () => estilo[id],
+    pointToLayer: (_, ll) => L.circleMarker(ll, { radius: 9, color: "#fff", weight: 2,
+      fillColor: estilo[id].color, fillOpacity: 1 })
+  }).bindPopup(popup(f.properties)).addTo(mapa);
+  capas[f.properties.nombre] = capa;
+}
+L.control.layers(null, capas, { collapsed: false }).addTo(mapa);
+mapa.fitBounds(capas["Celda ERA5 (~31 km)"].getBounds(), { padding: [20, 20] });
+const leyenda = L.control({ position: "bottomleft" });
+leyenda.onAdd = () => {
+  const d = L.DomUtil.create("div", "leyenda");
+  d.innerHTML = `<b>Reto 10 · Equipo Luminaris</b>
+    <span class="cuadro" style="background:#D9822B;border-radius:50%"></span>Colegio Pedro Vicente Maldonado<br>
+    <span class="cuadro" style="background:#1F5F99;border-radius:50%"></span>Estación ESPOCH (M1036)<br>
+    <span class="cuadro" style="border:2px solid #1F5F99"></span>Celda ERA5-Land (~9 km)<br>
+    <span class="cuadro" style="border:2px dashed #3A8A4F"></span>Celda ERA5 (~31 km)<br>
+    <span class="cuadro" style="border-top:2px dashed #666;height:0"></span>Colegio – estación: 4,7 km`;
+  return d;
+};
+leyenda.addTo(mapa);
+</script>
+</body>
+</html>

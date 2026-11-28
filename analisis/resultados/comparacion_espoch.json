@@ -1,0 +1,43 @@
+{
+ "fuente": "Anuarios ESPOCH 2012-2025 (sin 2022) vs C3S ERA5-Land y ERA5",
+ "lluvia": {
+  "ERA5-Land": {
+   "factor": 0.22799781840736608,
+   "r": 0.6378570893845257,
+   "r_spearman": 0.6462021370409846,
+   "sesgo_crudo_mm": 159.65022435897436,
+   "rmse_cal_mm": 27.599608211180026,
+   "mae_cal_mm": 22.13778978378852
+  },
+  "ERA5": {
+   "factor": 0.3622080954794604,
+   "r": 0.6594281017724674,
+   "r_spearman": 0.679789696479558,
+   "sesgo_crudo_mm": 83.02378846153846,
+   "rmse_cal_mm": 26.600401300897484,
+   "mae_cal_mm": 20.20674299964715
+  }
+ },
+ "r_anual": {
+  "ERA5-Land": 0.7109746547696154,
+  "ERA5": 0.7049900321198522
+ },
+ "factor_lluviosa": 0.24460178149239686,
+ "factor_seca": 0.2102698763582106,
+ "temperatura": {
+  "est_media": 13.602564102564102,
+  "L_media": 11.900032051282052,
+  "E_media": 8.992179487179486,
+  "sesgo_L": -1.7025320512820514,
+  "sesgo_E": -4.610384615384616,
+  "est_min_abs": -1.0,
+  "est_max_abs": 27.6
+ },
+ "estacion": {
+  "anual_media": 565.8000000000001,
+  "anual_min": 385.4,
+  "anual_max": 774.2,
+  "anio_min": 2013,
+  "anio_max": 2017
+ }
+}

@@ -1,0 +1,43 @@
+/* Íconos ilustrados de Brim: círculo con degradado, brillo y figura blanca. Sin emojis. */
+window.ICO = (() => {
+  let n = 0;
+  const I = (c1, c2, g) => () => { const id = 'ig' + (n++);
+    return `<svg viewBox="0 0 64 64" class="ico3" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="32" cy="35" r="27" fill="#000" opacity=".14"/><circle cx="32" cy="31" r="27" fill="url(#${id})"/><ellipse cx="23" cy="17" rx="11" ry="5.5" fill="#fff" opacity=".28"/>${g}</svg>`; };
+  const W = '#fff';
+  return {
+    hoja: I('#B4F06A', '#22B573', `<path d="M17 45C17 27 29 17 47 17c0 18-11 29-30 28z" fill="${W}"/><path d="M19 43L39 25" stroke="#22B573" stroke-width="3" stroke-linecap="round"/>`),
+    rejilla: I('#7FD8FF', '#2D7FF9', `<rect x="15" y="20" width="34" height="24" rx="5" fill="${W}"/>${[22, 29, 36, 43].map(x => `<rect x="${x - 1.5}" y="24" width="3" height="16" rx="1.5" fill="#2D7FF9"/>`).join('')}`),
+    libros: I('#FFD75E', '#FF9600', `<rect x="16" y="22" width="9" height="24" rx="2" fill="${W}"/><rect x="27" y="18" width="9" height="28" rx="2" fill="#FFF3C4"/><rect x="38" y="24" width="9" height="22" rx="2" transform="rotate(12 42 35)" fill="${W}"/>`),
+    megafono: I('#C7A8FF', '#6C4BFF', `<path d="M16 28h8l18-9v26l-18-9h-8z" fill="${W}"/><rect x="21" y="36" width="6" height="10" rx="2" fill="${W}"/><path d="M47 26q4 6 0 12" stroke="${W}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+    corredor: I('#7FE3F0', '#00B4D8', `<path d="M14 24L32 14l18 10z" fill="${W}"/>${[19, 29, 39].map(x => `<rect x="${x}" y="26" width="6" height="20" rx="1.5" fill="${W}"/>`).join('')}<rect x="14" y="46" width="36" height="4" rx="2" fill="${W}"/>`),
+    mano: I('#FFB0C8', '#FF3D68', `<rect x="21" y="30" width="22" height="18" rx="7" fill="${W}"/>${[22, 28, 34].map((x, i) => `<rect x="${x}" y="${16 + i % 2 * 2}" width="5.5" height="18" rx="2.75" fill="${W}"/>`).join('')}<rect x="40" y="24" width="5.5" height="14" rx="2.75" transform="rotate(20 43 31)" fill="${W}"/>`),
+    enchufe: I('#FFE066', '#FFB300', `<rect x="20" y="22" width="24" height="18" rx="5" fill="${W}"/><rect x="25" y="14" width="4" height="10" rx="2" fill="${W}"/><rect x="35" y="14" width="4" height="10" rx="2" fill="${W}"/><path d="M32 40v8q0 4 6 4" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+    granizo: I('#B9E6FF', '#5AA9E6', `<path d="M20 34a8 8 0 0 1 2-15 11 11 0 0 1 21 3 7 7 0 0 1 0 14H22z" fill="${W}"/><circle cx="24" cy="44" r="3.5" fill="${W}"/><circle cx="34" cy="48" r="3.5" fill="${W}"/><circle cx="43" cy="43" r="3" fill="${W}"/>`),
+    camara: I('#FFB98A', '#FF7A1A', `<rect x="14" y="22" width="36" height="24" rx="6" fill="${W}"/><rect x="24" y="17" width="12" height="7" rx="2" fill="${W}"/><circle cx="32" cy="34" r="7" fill="#FF7A1A"/><circle cx="32" cy="34" r="3.5" fill="${W}"/>`),
+    ventana: I('#A8F0D8', '#1FBF8F', `<rect x="18" y="16" width="28" height="30" rx="3" fill="${W}"/><path d="M32 16v30M18 31h28" stroke="#1FBF8F" stroke-width="3"/><path d="M10 26h6M8 33h8M10 40h6" stroke="${W}" stroke-width="3" stroke-linecap="round"/>`),
+    peligro_mano: I('#FF9AA8', '#E5293F', `<rect x="22" y="22" width="18" height="15" rx="6" fill="${W}"/>${[23, 28, 33].map(x => `<rect x="${x}" y="11" width="4.5" height="15" rx="2.25" fill="${W}"/>`).join('')}<rect x="16" y="42" width="32" height="8" rx="3" fill="${W}"/><path d="M20 42v8M26 42v8M32 42v8M38 42v8M44 42v8" stroke="#E5293F" stroke-width="2"/>`),
+    resbalon: I('#FF9AA8', '#E5293F', `<circle cx="38" cy="16" r="5" fill="${W}"/><path d="M36 22l-6 12 8 6M30 34l-10 2M33 26l9 4" stroke="${W}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 48q6-4 12 0t12 0t12 0" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+    tormenta: I('#FF9AA8', '#E5293F', `<path d="M18 32a8 8 0 0 1 2-15 11 11 0 0 1 21 3 7 7 0 0 1 0 14H20z" fill="${W}"/><path d="M33 34l-5 8h6l-4 9" stroke="#FFE066" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`),
+    escoba: I('#B4F06A', '#46A302', `<path d="M42 12L30 34" stroke="${W}" stroke-width="4.5" stroke-linecap="round"/><path d="M22 32l14 7-6 13-16-8z" fill="${W}"/><path d="M19 43l-2 5M24 46l-2 5M29 48l-1 5" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/>`),
+    paraguas: I('#7FD8FF', '#1588C4', `<path d="M12 32a20 18 0 0 1 40 0q-5-4-10 0-5-4-10 0-5-4-10 0-5-4-10 0z" fill="${W}"/><path d="M32 32v13q0 5-5 5t-5-5" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+    lupa: I('#FFC27A', '#FF8A00', `<circle cx="28" cy="28" r="11" fill="none" stroke="${W}" stroke-width="5"/><path d="M36 36l11 11" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`),
+    prohibido: I('#FF9AA8', '#E5293F', `<circle cx="32" cy="31" r="15" fill="none" stroke="${W}" stroke-width="6"/><path d="M22 21l20 20" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`),
+    lluvia: I('#9FDBFF', '#2D7FF9', `<path d="M18 30a8 8 0 0 1 2-15 11 11 0 0 1 21 3 7 7 0 0 1 0 14H20z" fill="${W}"/><path d="M23 38l-3 7M33 38l-3 7M43 38l-3 7" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/>`),
+    techo: I('#FF9A8A', '#E04530', `<path d="M12 32L32 16l20 16" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="31" width="26" height="16" rx="2" fill="${W}"/><rect x="28" y="36" width="8" height="11" fill="#E04530"/>`),
+    bajante: I('#C9D2E0', '#7D8B9E', `<path d="M20 16h18q6 0 6 6v18" stroke="${W}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M44 46q-4 5 0 7 4-2 0-7z" fill="#9FDBFF" transform="translate(0 -2)"/>`),
+    patio: I('#7FD8FF', '#1CB0F6', `<path d="M14 26q6-5 12 0t12 0t12 0M14 35q6-5 12 0t12 0t12 0M14 44q6-5 12 0t12 0t12 0" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`),
+    desague: I('#8E9AB0', '#3C4658', `<circle cx="32" cy="31" r="15" fill="${W}"/>${[-8, -3, 2, 7].map(d => `<rect x="${31 + d}" y="21" width="2.5" height="20" rx="1.2" fill="#3C4658"/>`).join('')}`),
+    alerta: I('#FFE066', '#FF9600', `<path d="M32 13L52 47H12z" fill="${W}" stroke="${W}" stroke-width="3" stroke-linejoin="round"/><rect x="29.5" y="24" width="5" height="12" rx="2.5" fill="#FF9600"/><circle cx="32" cy="41" r="2.8" fill="#FF9600"/>`),
+    check: I('#B4F06A', '#46A302', `<path d="M19 32l9 9 17-18" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+    edificio: I('#C7A8FF', '#6C4BFF', `<path d="M13 25L32 14l19 11z" fill="${W}"/>${[17, 25, 33, 41].map(x => `<rect x="${x}" y="27" width="5" height="16" rx="1" fill="${W}"/>`).join('')}<rect x="13" y="44" width="38" height="5" rx="2" fill="${W}"/>`),
+    corazon: I('#FF9AA8', '#FF3D68', `<path d="M32 47S14 36 14 24a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z" fill="${W}"/>`),
+    corazon_off: I('#E6EAF2', '#C3CADB', `<path d="M32 47S14 36 14 24a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 23-18 23z" fill="${W}"/>`),
+    llama: I('#FFD75E', '#FF6A00', `<path d="M32 50c-9 0-14-6-13-14 1-7 7-10 7-18 6 4 8 9 7 13 2-1 4-4 4-7 5 5 8 9 8 15 0 7-5 11-13 11z" fill="${W}"/>`),
+    persona: I('#FFE066', '#FFB300', `<circle cx="32" cy="20" r="7" fill="${W}"/><path d="M20 50c0-12 5-19 12-19s12 7 12 19z" fill="${W}"/><rect x="36" y="31" width="9" height="12" rx="2" fill="#6C4BFF"/>`),
+    dron: I('#B9E6FF', '#2D7FF9', `<rect x="24" y="28" width="16" height="9" rx="3" fill="${W}"/><path d="M24 30L16 24M40 30l8-6M24 35l-8 6M40 35l8 6" stroke="${W}" stroke-width="3"/>${[[16, 24], [48, 24], [16, 41], [48, 41]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="2" fill="${W}"/>`).join('')}`),
+    mapa: I('#B4F06A', '#22B573', `<path d="M32 14a11 11 0 0 1 11 11c0 9-11 22-11 22S21 34 21 25a11 11 0 0 1 11-11z" fill="${W}"/><circle cx="32" cy="25" r="4.5" fill="#22B573"/>`),
+    ruta: I('#B4F06A', '#46A302', `<path d="M16 46c8-2 6-12 14-14s8-12 16-14" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 6"/><circle cx="46" cy="18" r="5" fill="${W}"/><circle cx="16" cy="46" r="4" fill="#FF3D68" stroke="${W}" stroke-width="2"/>`)
+  };
+})();
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-ico]').forEach(el => { if (ICO[el.dataset.ico]) el.innerHTML = ICO[el.dataset.ico](); }));
+window.pintarIconos = root => (root || document).querySelectorAll('[data-ico]').forEach(el => { if (!el.firstChild && ICO[el.dataset.ico]) el.innerHTML = ICO[el.dataset.ico](); });
