@@ -1,0 +1,74 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T01:08:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 3572455,
+  "bounds": {
+    "minlat": -1.6717169,
+    "minlon": -78.6504150,
+    "maxlat": -1.6709839,
+    "maxlon": -78.6496542
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 265884175,
+      "role": "outer",
+      "geometry": [
+         { "lat": -1.6709839, "lon": -78.6501421 },
+         { "lat": -1.6710359, "lon": -78.6500797 },
+         { "lat": -1.6710875, "lon": -78.6500178 },
+         { "lat": -1.6712824, "lon": -78.6497823 },
+         { "lat": -1.6713355, "lon": -78.6497181 },
+         { "lat": -1.6713883, "lon": -78.6496542 },
+         { "lat": -1.6717169, "lon": -78.6499263 },
+         { "lat": -1.6713127, "lon": -78.6504150 },
+         { "lat": -1.6709839, "lon": -78.6501421 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 265884176,
+      "role": "inner",
+      "geometry": [
+         { "lat": -1.6713291, "lon": -78.6499178 },
+         { "lat": -1.6714033, "lon": -78.6498281 },
+         { "lat": -1.6715422, "lon": -78.6499430 },
+         { "lat": -1.6714680, "lon": -78.6500328 },
+         { "lat": -1.6713291, "lon": -78.6499178 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 265884178,
+      "role": "inner",
+      "geometry": [
+         { "lat": -1.6711570, "lon": -78.6501257 },
+         { "lat": -1.6712305, "lon": -78.6500368 },
+         { "lat": -1.6713667, "lon": -78.6501495 },
+         { "lat": -1.6712932, "lon": -78.6502384 },
+         { "lat": -1.6711570, "lon": -78.6501257 }
+      ]
+    }
+  ],
+  "tags": {
+    "building": "school",
+    "building:levels": "3",
+    "colour": "gray",
+    "height": "15",
+    "name": "Colegio Maldonado",
+    "roof:material": "roof_tiles",
+    "roof:shape": "gabled",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

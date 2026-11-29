@@ -2,6 +2,8 @@
 
 <img src="docs/img/juego.jpg" alt="Brim: el Colegio Maldonado en 3D, con Don Pluvio" width="100%">
 
+<img src="docs/img/luminaris.jpg" alt="Equipo Luminaris" width="90">
+
 # Brim
 ### Antes de que se desborde
 
@@ -54,6 +56,20 @@
 </table>
 
 En cada pantalla, el botón **"¿Qué es esto?"** abre un recorrido guiado. Con **"Ver todo Brim en modo presentación"**, el recorrido pasa por todas las pantallas solo.
+
+## 🧩 Lo que integra Brim (trabajo del equipo Luminaris)
+
+| Pieza | Dónde está | Qué aporta |
+|---|---|---|
+| 🎮 **Juego 3D y página** | [`web/`](web/) | El colegio para recorrer, gráficos con filtros, mapa, qué hacer, plantillas de cartón |
+| 🏛️ **Maqueta 3D en Blender** | pestaña *Maqueta* · [`maqueta3d/`](maqueta3d/) | Visor 3D del edificio sobre el contorno real de OpenStreetMap (70,5 × 47,5 m), simulación del agua en los patios y 3 videos. Scripts reproducibles |
+| 🗺️ **Mapa 3D de seguridad** | pestaña *Mapa* · [`web/mapa3d.html`](web/mapa3d.html) | Relieve Copernicus GLO-30 y cobertura ESA WorldCover con tres peligros: agua, incendio y calor |
+| 📄 **Ficha del centro** | pestaña *Colegio* · [`material_educativo/`](material_educativo/) | Por qué importa este lugar |
+| 🖼️ **Cartel "Cada gota cuenta"** | pestaña *Qué hacer* · [`web/cartel/`](web/cartel/) | Cartel para imprimir (JPG y PDF) con código QR |
+| ✏️ **Actividad para el aula** | pestaña *Qué hacer* | Guía para docentes |
+
+> [!TIP]
+> **Dos modelos, la misma conclusión.** Brim usa la estación ESPOCH y un cálculo simple (aguacero de 1 hora que vuelve cada 10 años → **8,3 cm** con el desagüe tapado). La maqueta usa la estación del Aeropuerto (INAMHI M0057) y la física del tubo: aun con el aguacero de 100 años queda entre **3,6 cm** (desagüe libre) y **10,9 cm** (tapado). Los dos dicen lo mismo: el agua no pasa de unos 11 cm, y lo que la hace subir es un desagüe tapado.
 
 ## 📊 Lo que dicen los datos
 
@@ -153,13 +169,19 @@ Más detalles del método en [`analisis/README.md`](analisis/README.md).
 | [`web/`](web/) | La página: `index.html`, `js/juego.js` (juego 3D, modo guardián y rutas), `js/datos.js` (20 gráficos), `js/secciones.js` (colegio, mapa, qué hacer, cartón, prueba del mensaje), `js/demo.js` (recorrido guiado), `js/iconos.js` (íconos ilustrados), `js/efectos.js` (animaciones), `js/sonido.js` (sonidos generados en el navegador) |
 | [`analisis/`](analisis/) | Los 6 scripts, el cuaderno de Colab, datos de entrada, resultados y gráficos |
 | [`datos_web/`](datos_web/) | `datos_web.json` (todo en un archivo) y el mapa en GeoJSON |
+| [`web/maqueta/`](web/maqueta/) | Visor 3D de la maqueta (`colegio.glb`) |
+| [`web/videos/`](web/videos/) | Videos de la simulación (patio tapado, patio libre, vuelta al edificio) |
+| [`web/mapa3d.html`](web/mapa3d.html) | Mapa 3D de seguridad (MapLibre) |
+| [`web/cartel/`](web/cartel/) | Cartel "Cada gota cuenta" (HTML, JPG, PDF) |
+| [`maqueta3d/`](maqueta3d/) | Paquete completo de Blender: scripts, modelo, simulación y su resumen |
+| [`material_educativo/`](material_educativo/) | Ficha del centro y guía "Cada gota cuenta" |
 | [`imagenes/`](imagenes/) | Imágenes del dossier, con sus créditos |
 | [`docs/img/`](docs/img/) | Capturas de este README |
 </details>
 
 ## 🤖 Uso de inteligencia artificial
 
-Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código del análisis a partir de nuestra explicación del método, encontrar y corregir errores al reproducirlo con ERA5 (CSV separados por variable, el "año 1989" por el cambio de hora), programar la página (juego 3D con modo guardián y rutas, gráficos, minijuegos y plantillas) y revisar textos y cálculos.
+Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código del análisis a partir de nuestra explicación del método, encontrar y corregir errores al reproducirlo con ERA5 (CSV separados por variable, el "año 1989" por el cambio de hora), programar la página (juego 3D con modo guardián y rutas, gráficos, minijuegos y plantillas) y revisar textos y cálculos. También usamos **ChatGPT** (OpenAI) como apoyo para redactar la ficha del centro y la guía educativa; el equipo las revisó.
 
 **Lo decidió el equipo, en conjunto:** el colegio y su riesgo principal (el agua en los patios), calibrar ERA5 con la estación ESPOCH, usar las curvas del INAMHI para los aguaceros, las medidas y supuestos del edificio, las fuentes locales, las fotos de 2026, el enfoque de juego, el punto de encuentro propuesto (Parque Sucre) y el nombre **Brim**. El equipo revisó cada resultado y descargó los datos de ERA5 para reproducir el análisis.
 
@@ -171,6 +193,10 @@ Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código
 - **Edificio:** Gavilanes Fiallos et al., *Revista Conrado* 20(99), 2024; tesis UNACH 2024; plano de 1921, INPC ficha 979 (citado como fuente, no reproducido).
 - **Eventos:** SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026); ECU 911.
 - **Fotos:** Alexis Vargas, equipo Luminaris (CC BY 4.0); patio interior: David C. S., Wikimedia Commons (CC BY-SA 4.0).
+- **Maqueta 3D:** Blender (GPL), contorno de © colaboradores de OpenStreetMap (ODbL), texturas de Poly Haven (CC0). Simulación con Mantaflow.
+- **Mapa 3D:** Copernicus GLO-30 DEM (© DLR/Airbus, licencia Copernicus), ESA WorldCover (CC BY 4.0), MapLibre GL (BSD).
+- **Cartel:** rehecho con íconos propios. Las ilustraciones de referencia del borrador y el escudo del colegio **no** se publican porque no tienen licencia libre.
+- **Año del edificio:** inaugurado en 1927 (Cepeda, tesis UASB, p. 220).
 - **Software:** Three.js (MIT). Los sonidos se generan en el navegador.
 
 **Código:** [MIT](LICENSE) · **Textos, gráficos y maqueta:** CC BY 4.0

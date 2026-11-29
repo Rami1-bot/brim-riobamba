@@ -10,8 +10,8 @@ const S = window.Sonido || {pop() {}, bien() {}, mal() {}, iniciar() {}};
 
 // ---------- minijuego: ¿antes, durante, después o nunca? ----------
 const CARTAS = [
-  ['hoja', 'Limpiar las canaletas y bajantes del techo', 'antes', 'Las hojas y el granizo viejo tapan el camino del agua. Hay que hacerlo antes de las lluvias.'],
-  ['rejilla', 'Destapar las rejillas de los desagües de los patios', 'antes', 'Con cada desagüe limpio, el patio guarda mucha menos agua.'],
+  ['hoja', 'Pedir al personal que limpie canaletas y bajantes antes de las lluvias', 'antes', 'Las hojas y el granizo viejo tapan el camino del agua. Limpiarlas es tarea de adultos autorizados, antes de la temporada.'],
+  ['rejilla', 'Avisar si una rejilla de los patios está tapada', 'antes', 'Con cada desagüe libre, el patio guarda mucha menos agua. Tú avisas; el personal la destapa.'],
   ['libros', 'Alejar los libros de los muros húmedos de la biblioteca', 'antes', 'La humedad ya dañó muros y la biblioteca: mejor proteger los libros con tiempo.'],
   ['megafono', 'Acordar quién avisa al conserje si se junta agua', 'antes', 'Si todos saben a quién avisar, se actúa más rápido.'],
   ['corredor', 'Quedarse bajo los corredores mientras cae el aguacero', 'durante', 'Bajo los corredores no te mojas ni te resbalas.'],
@@ -22,13 +22,14 @@ const CARTAS = [
   ['ventana', 'Ventilar y secar las zonas mojadas', 'despues', 'Secar rápido evita el moho en muros y libros.'],
   ['peligro_mano', 'Meter la mano en un desagüe para destaparlo mientras llueve', 'nunca', '¡Nunca! El agua puede arrastrar con fuerza y esconder bordes cortantes. Avisa a un adulto.'],
   ['tormenta', 'Salir al patio a mirar el granizo', 'nunca', '¡Nunca! El granizo golpea fuerte y el piso queda resbaloso.'],
+  ['techo', 'Subir al techo a limpiar las canaletas', 'nunca', '¡Nunca! Es muy peligroso: eso lo hace el personal autorizado, con equipo de seguridad.'],
   ['resbalon', 'Correr por los pasillos mojados', 'nunca', '¡Nunca! Un pasillo mojado es el lugar perfecto para un resbalón.']
 ];
 const NOMBRE_C = {antes: 'antes', durante: 'durante', despues: 'después', nunca: '¡nunca!'};
 const NIV_QH = [
   {t: 'Nivel 1 · Lo básico', d: '¿Es algo para hacer antes de la lluvia, o algo que nunca hay que hacer?', ops: ['antes', 'nunca'], n: 6},
   {t: 'Nivel 2 · El orden', d: 'Antes, durante o después del aguacero.', ops: ['antes', 'durante', 'despues'], n: 9},
-  {t: 'Nivel 3 · ¡Contra el reloj!', d: 'Las 4 opciones y solo 8 segundos por tarjeta.', ops: ['antes', 'durante', 'despues', 'nunca'], n: 13, reloj: 8}
+  {t: 'Nivel 3 · ¡Contra el reloj!', d: 'Las 4 opciones y solo 8 segundos por tarjeta.', ops: ['antes', 'durante', 'despues', 'nunca'], n: 14, reloj: 8}
 ];
 function juegoHacer() {
   const C = $('qhC'), O = $('qhO'), F = $('qhF'); if (!C) return;
@@ -135,9 +136,9 @@ function mapa(geo) {
 
 // ---------- qué hacer ----------
 const PASOS = [
-  ['Antes', '#58a700', 'Sobre todo antes de febrero–abril y octubre–noviembre.', ['Limpiar canaletas y bajantes del techo (hojas, polvo, granizo viejo).', 'Destapar las rejillas de los desagües de los dos patios.', 'Revisar con un adulto que las bajantes no estén rotas.', 'Alejar libros y equipos de los muros con humedad, sobre todo en la biblioteca.', 'Acordar quién avisa al conserje y a la rectora o rector si se acumula agua.', 'Mirar el pronóstico del INAMHI en temporada de lluvias.']],
+  ['Antes', '#58a700', 'Sobre todo antes de febrero–abril y octubre–noviembre.', ['Pedir al personal de mantenimiento que limpie canaletas y bajantes (hojas, polvo, granizo viejo).', 'Revisar que las rejillas de los patios estén libres y avisar si están tapadas.', 'Revisar con un adulto que las bajantes no estén rotas.', 'Alejar libros y equipos de los muros con humedad, sobre todo en la biblioteca.', 'Acordar quién avisa al conserje y a la rectora o rector si se acumula agua.', 'Mirar el pronóstico del INAMHI en temporada de lluvias.']],
   ['Durante', '#2f8fd8', 'Mientras llueve fuerte o cae granizo.', ['Quedarse bajo los corredores, lejos de las bajantes que desbordan.', 'No salir al patio ni caminar por pisos mojados: resbalan.', 'No meter la mano ni el pie en un desagüe o rejilla.', 'Alejarse de cables, enchufes y equipos si entra agua.', 'Avisar a un docente si entra agua a un aula o a la biblioteca.']],
-  ['Después', '#e07a2e', 'Cuando ya no llueve.', ['Revisar rejillas y canaletas: el granizo y las hojas las tapan.', 'Secar y ventilar las zonas mojadas.', 'Fotografiar y anotar manchas nuevas de humedad o goteras.', 'Llenar la ficha de observación de abajo.', 'Reportar los daños a las autoridades del colegio.']]
+  ['Después', '#e07a2e', 'Cuando ya no llueve.', ['Avisar al personal para que revise rejillas y canaletas: el granizo y las hojas las tapan.', 'Secar y ventilar las zonas mojadas.', 'Fotografiar y anotar manchas nuevas de humedad o goteras.', 'Llenar la ficha de observación de abajo.', 'Reportar los daños a las autoridades del colegio.']]
 ];
 function pasos() {
   let hechos = {}; try { hechos = JSON.parse(localStorage.getItem('gda_check') || '{}'); } catch (e) {}

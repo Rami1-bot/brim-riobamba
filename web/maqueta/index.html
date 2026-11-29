@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Hasta dónde sube el agua? · Colegio Pedro Vicente Maldonado</title>
+<meta name="description" content="Modelo 3D del Colegio Pedro Vicente Maldonado (Riobamba) con la simulación del agua de lluvia intensa en sus patios. Equipo Luminaris, Hackathon CoAfina 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header class="placa">
+  <div class="titulo">
+    <h1>Colegio Pedro Vicente Maldonado</h1>
+    <p>Riobamba · 1927 · ¿Hasta dónde sube el agua cuando llueve fuerte?</p>
+  </div>
+  <nav class="camaras" aria-label="Vistas">
+    <button data-cam="aerea" class="activo">Vista aérea</button>
+    <button data-cam="patio">Patio este</button>
+    <button data-cam="fachada">Fachada</button>
+    <button data-cam="trasera">Parte trasera</button>
+  </nav>
+</header>
+
+<main>
+  <aside class="mandos" aria-label="Escenario de lluvia">
+    <section>
+      <h2>Tormenta · curva IDF del INAMHI</h2>
+      <p class="ayuda">Estación M0057 Riobamba Aeropuerto. Elige cada cuántos años ocurre y cuánto dura.</p>
+      <div class="grupo" role="group" aria-label="Periodo de retorno">
+        <span class="etiqueta">Periodo de retorno</span>
+        <div class="seg" id="seg-T">
+          <button data-T="2">2 años</button><button data-T="10" class="activo" aria-pressed="true">10</button><button data-T="50">50</button><button data-T="100">100</button>
+        </div>
+      </div>
+      <div class="grupo" role="group" aria-label="Duración">
+        <span class="etiqueta">Duración</span>
+        <div class="seg" id="seg-D">
+          <button data-D="10">10 min</button><button data-D="30" class="activo" aria-pressed="true">30</button><button data-D="60">60</button>
+        </div>
+      </div>
+      <label class="deslizador">Intensidad <output id="o-i">32,6 mm/h</output>
+        <input type="range" id="i" aria-label="Intensidad de la lluvia en milímetros por hora" min="5" max="150" step="0.1" value="33.6">
+      </label>
+    </section>
+    <section>
+      <h2>Desagüe del patio</h2>
+      <label class="deslizador">Tapado por granizo u hojas <output id="o-b">0 %</output>
+        <input type="range" id="b" aria-label="Porcentaje del desagüe tapado" min="0" max="100" step="5" value="0">
+      </label>
+      <div class="grupo" role="group" aria-label="Diámetro de la tubería">
+        <span class="etiqueta">Tubería de salida</span>
+        <div class="seg" id="seg-tubo">
+          <button data-d="0.075">Ø 75 mm</button><button data-d="0.100">Ø 100</button><button data-d="0.150" class="activo" aria-pressed="true">Ø 150</button>
+        </div>
+      </div>
+      <label class="interruptor"><input type="checkbox" id="calle"> Calle anegada (alcantarillado lleno, como el 17 nov 2026)</label>
+    </section>
+    <section class="supuestos">
+      <h2>Supuestos (cámbialos)</h2>
+      <label class="deslizador">Escalón patio → galería <output id="o-esc">15 cm</output>
+        <input type="range" id="esc" aria-label="Altura del escalón entre patio y galería en centímetros" min="5" max="30" step="1" value="15">
+      </label>
+      <p class="ayuda">El techo de lámina (C = 0,95) manda al patio este 730 m²; su piso suma 260 m². Medidas del desagüe sin verificar en sitio.</p>
+    </section>
+    <button id="simular" class="primario">Simular la tormenta</button>
+  </aside>
+
+  <section class="escena">
+    <canvas id="lienzo" role="img" aria-label="Modelo 3D del colegio con el agua de los patios; las cifras están en la regla de nivel"></canvas>
+    <div class="lectura">
+      <span class="rotulo">Patio este · ahora</span>
+      <strong id="h-ahora">0,0 cm</strong>
+      <span id="estado" aria-live="polite">Sin lluvia</span>
+    </div>
+    <div class="reloj" id="reloj">00:00</div>
+    <div class="cargando" id="cargando">Cargando el modelo…</div>
+    <div class="transporte" role="group" aria-label="Control de la simulación">
+      <button id="play" class="t-btn" aria-label="Reproducir">▶</button>
+      <button id="reinicio" class="t-btn" aria-label="Volver al minuto 0">↺</button>
+      <input type="range" id="tiempo" min="0" max="360" step="1" value="0" aria-label="Minuto de la simulación">
+      <span id="t-lectura" class="t-lectura">0 / 180 min</span>
+      <div class="seg velocidad" id="seg-vel" aria-label="Velocidad">
+        <button data-v="1" class="activo" aria-pressed="true">×1</button><button data-v="2">×2</button><button data-v="4">×4</button>
+      </div>
+    </div>
+    <figure class="curva">
+      <svg id="grafico" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Altura del agua en el tiempo"></svg>
+      <figcaption>Altura del agua en el patio este durante 3 horas · franja azul: lluvia</figcaption>
+    </figure>
+  </section>
+
+  <aside class="regla" aria-label="Regla de nivel">
+    <h2>Regla de nivel</h2>
+    <div class="cuerpo">
+      <div class="marcas" id="marcas"></div>
+      <div class="agua" id="agua"></div>
+      <div class="umbral" id="umbral"><span>galería</span></div>
+    </div>
+    <dl class="cifras">
+      <div><dt>Máximo</dt><dd id="r-max">—</dd></div>
+      <div><dt>Lluvia recibida</dt><dd id="r-vol">—</dd></div>
+      <div><dt>Entra a la galería</dt><dd id="r-gal">—</dd></div>
+      <div><dt>Se vacía en</dt><dd id="r-vac">—</dd></div>
+    </dl>
+  </aside>
+</main>
+
+<footer>
+  Equipo Luminaris · Hackathon CoAfina 2026, reto 10. Fuentes: curva IDF INAMHI (2015, v2 2019, Cuadro 27, estación M0057);
+  contorno OpenStreetMap; planos INPC de 1921; tesis UNACH (Ebla, 2024); fotos del equipo. Modelo hidráulico simplificado: los centímetros dependen
+  de supuestos sobre el desagüe que deben medirse en sitio.
+</footer>
+<script type="module" src="visor.js"></script>
+</body>
+</html>

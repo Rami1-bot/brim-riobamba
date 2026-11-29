@@ -355,7 +355,7 @@ function empezarNivel(i) {
   controls.autoRotate = false; ocultar('panel', 'clock'); $('hud').style.display = 'block'; $('barra').style.width = '0%';
   if (!guard.on) irA([0, 62, 70], [0, 2, 2]);
   const prep = Math.round(n.prep * (guard.on ? 2.4 : 1));
-  decir(n.nombre, `Se acerca un aguacero de ${fmt(lluviaMM(60, n.T))} mm en una hora. ${n.granizo ? 'Viene con granizo, y el granizo tapa los desagües. ' : ''}${guard.on ? `Tienes ${prep} segundos: camina hasta los anillos amarillos de los patios y mantén presionado para limpiar las bajantes y los desagües.` : `Tienes ${prep} segundos: toca las hojas para limpiar las canaletas del techo y los desagües de los patios. ¡Rápido da combos!`}`,
+  decir(n.nombre, `Se acerca un aguacero de ${fmt(lluviaMM(60, n.T))} mm en una hora. ${n.granizo ? 'Viene con granizo, y el granizo tapa los desagües. ' : ''}${guard.on ? `Hoy eres el conserje del colegio. Tienes ${prep} segundos: camina hasta los anillos amarillos de los patios y mantén presionado para limpiar las bajantes y los desagües.` : `Hoy eres el conserje del colegio. Tienes ${prep} segundos: toca las hojas para limpiar las canaletas del techo y los desagües de los patios. ¡Rápido da combos!`}`,
     [['¡Listo, a limpiar!', () => { estado = 'prep'; prepFin = performance.now() + prep * 1000; $('timer').style.display = 'block'; if (!guard.on) items.forEach(it => it.el.style.display = 'grid');
       decir('¡Rápido!', 'Las canaletas recogen el agua del techo; los desagües la sacan de los patios. Si están tapados, el agua se queda.', [], 'preocupado'); }, 'g']], 'sorpresa');
 }
@@ -402,7 +402,7 @@ function resultado() {
     ${guard.on ? `<p class="small" style="text-align:center">Tiempo bajo la lluvia en el patio: <b>${fmt(guard.bajoLluvia, 0)} s</b>${guard.bajoLluvia < 2 ? ' · ¡te cuidaste muy bien!' : ''}</p>` : ''}
     <div class="cmp"><div>Tu patio<b>${fmt(sim.maxH)} cm</b>con lo que limpiaste</div><div>Sin limpiar nada<b>${fmt(sin)} cm</b>todo tapado</div></div>
     <p>Cayeron <b>${fmt(sim.P)} mm</b> en una hora: llegaron <b>${fmt(sim.V, 0)} m³</b> de agua a los patios, unas ${fmt(sim.V * 1000 / 20, 0)} cubetas de 20 litros.${n.granizo ? ' El granizo fue tapando los desagües durante la tormenta: por eso hay que revisarlos después de cada granizada.' : ''}</p>
-    <p style="margin:10px 0 0;background:#e3f2fb;border-radius:12px;padding:8px 12px"><b>Lo más importante:</b> limpien canaletas y desagües antes de febrero y de octubre, cuando empiezan las lluvias.</p><p style="margin:10px 0 0"><b>${nueva ? '¡Tarjeta nueva!' : 'Tu tarjeta:'}</b></p>${tarjeta(n.fact)}
+    <p style="margin:10px 0 0;background:#e3f2fb;border-radius:12px;padding:8px 12px"><b>Lo más importante:</b> que el personal limpie canaletas y desagües antes de febrero y de octubre, cuando empiezan las lluvias. Si ves uno tapado, avisa.</p><p style="margin:10px 0 0"><b>${nueva ? '¡Tarjeta nueva!' : 'Tu tarjeta:'}</b></p>${tarjeta(n.fact)}
     <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${nivel < 3 ? '<button class="btn g" id="sig">Siguiente nivel</button>' : ''}<button class="btn w" id="rep">Repetir</button><button class="btn w" id="men">Elegir tormenta</button></div>`;
   $('modal').style.display = 'grid';
   $('modalC').querySelectorAll('.stars span').forEach((s, i) => setTimeout(() => { s.classList.add('show'); if (st[i]) Sonido.estrella(i); }, 350 + i * 380));
@@ -410,7 +410,7 @@ function resultado() {
   if ($('sig')) $('sig').onclick = () => { cerrarModal(); empezarNivel(nivel + 1); };
   $('rep').onclick = () => { cerrarModal(); empezarNivel(nivel); };
   $('men').onclick = () => { cerrarModal(); menu(); elegirNivel(); };
-  decir(nst === 3 ? '¡Perfecto, guardián!' : nst ? '¡Bien hecho!' : 'Lo intentaremos otra vez', nst === 3 ? '¡Tres estrellas! Así se cuida un colegio de 1921.' : 'Cada desagüe limpio deja menos agua en el patio. Eso lo puede hacer cualquiera en el colegio.', [['Jugar otra vez', elegirNivel, 'g'], ['Modo libre', libre, 'w']], nst === 3 ? 'celebra' : nst ? 'feliz' : 'triste');
+  decir(nst === 3 ? '¡Perfecto, guardián!' : nst ? '¡Bien hecho!' : 'Lo intentaremos otra vez', nst === 3 ? '¡Tres estrellas! Así se cuida un colegio de 1921.' : 'Cada desagüe limpio deja menos agua en el patio. Si ves uno tapado, avisa al personal: limpiarlo es tarea de los adultos autorizados.', [['Jugar otra vez', elegirNivel, 'g'], ['Modo libre', libre, 'w']], nst === 3 ? 'celebra' : nst ? 'feliz' : 'triste');
 }
 // ---- modo libre ----
 function leerLibre() {

@@ -3,7 +3,7 @@
 {
 const PASOS = {
   juego: [
-    ['#brand', 'Esto es Brim', '"Brim" es el borde: el momento justo antes de que el agua se desborde. Ahí todavía podemos actuar.'],
+    ['#brand', 'Esto es Brim, por Luminaris', '"Brim" es el borde: el momento justo antes de que el agua se desborde. Ahí todavía podemos actuar. Lo hizo el equipo Luminaris.'],
     ['#pluvio', 'Don Pluvio, tu guía', 'Es el pluviómetro que llegó a la azotea del colegio en 1916. Te explica todo y reacciona a lo que haces.'],
     ['#mJugar', 'Jugar', 'Cuatro tormentas reales. En el modo guardián caminas por el colegio como estudiante y limpias bajantes y desagües antes de que llueva; también hay vista dron.'],
     ['#mRutas', 'Rutas seguras', 'Muestra en el 3D el camino por los corredores hasta el punto de encuentro propuesto (Parque Sucre) y, en rojo, los patios que se llenan. Es una propuesta para conversar.'],
@@ -28,18 +28,22 @@ const PASOS = {
     ['#e1', 'Juega a calibrar', 'Mueves el factor hasta que ERA5 se parece a la estación. El equipo encontró 0,228.']
   ],
   mapa: [
+    ['.mapa3d-wrap', 'Mapa 3D de seguridad', 'El relieve real y tres peligros alrededor del colegio: agua, incendio de vegetación y calor. Los rombos rojos son los puntos con agua del 17 de noviembre.'],
     ['#mapSvg', 'Dónde está todo', 'El colegio, su sede norte, la estación ESPOCH a 4,6 km y las celdas de ERA5. Toca cada punto.'],
     ['#mapInfo', 'La información de cada punto', 'Aquí aparecen los datos y la fuente de lo que tocaste en el mapa.']
   ],
   hacer: [
     ['#qh', '¿Antes, durante, después o nunca?', 'Un juego de 3 niveles: clasifica cada acción con los botones de colores. Tienes 3 vidas, rachas y, en el nivel 3, contra el reloj.'],
+    ['.cartel-box', 'Cartel "Cada gota cuenta"', 'Para imprimir y pegar en el colegio: qué hacer antes, durante y después.'],
+    ['.actividad', 'Actividad para el aula', '20 minutos para que cada grupo descubra a dónde va el agua y proponga medidas seguras.'],
     ['#pasos', 'Antes, durante y después', 'Una lista para marcar: qué revisar antes de las lluvias, cómo cuidarse durante y qué hacer cuando para.'],
     ['#ficha', 'La ficha de observación', 'Después de un aguacero, los estudiantes anotan dónde se quedó el agua. Así comparan la realidad con el juego.']
   ],
   carton: [
-    ['#hojas', 'La maqueta de cartón', 'Seis hojas A4 a escala 1:300 con las mismas medidas del juego. Se imprimen, se pegan sobre cartón y se arma el colegio en clase.'],
-    ['.kraft.pasos', 'Cómo se arma', 'Siete pasos: cortar, doblar, pegar y usar celofán azul para el agua de los patios.'],
-    ['#imprimir', 'Imprimir', 'En la página publicada abre la impresión solo con las plantillas.']
+    ['.visor-wrap', 'La maqueta 3D realista', 'Modelada en Blender sobre el contorno real de OpenStreetMap. Elige la tormenta, tapa el desagüe y mira subir el agua minuto a minuto.'],
+    ['.dos-modelos', 'Dos modelos, la misma conclusión', 'El juego y la maqueta calculan distinto, pero coinciden: el agua del patio no pasa de unos 11 cm y lo que la hace subir es un desagüe tapado.'],
+    ['.videos', 'La simulación en video', 'Desagüe tapado frente a desagüe libre, con simulación de fluidos.'],
+    ['#hojas', 'La maqueta de cartón', 'Seis hojas A4 a escala 1:300 para armar el colegio en clase.']
   ],
   como: [
     ['.camino', 'El camino del agua', 'La lluvia cae en el techo, baja por las bajantes y se junta en los patios. El desagüe decide si se queda o se va.'],

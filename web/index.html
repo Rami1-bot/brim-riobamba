@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brim · Antes de que se desborde</title>
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -308,6 +309,16 @@ section.band{min-height:calc(100svh - 68px)}
 .ver .tag{display:inline-block;font:700 12px Nunito;border-radius:999px;padding:3px 10px;margin:6px 0;color:#fff}.ver ul{margin:6px 0 0;padding-left:18px}.ver li{margin:3px 0}
 .v5 .tag{background:#22B573}.vl{border-color:#2D7FF9;box-shadow:0 6px 0 #2D7FF9}.vl .tag{background:#2D7FF9}
 .elegida{position:absolute;top:-14px;right:14px;background:#FFC300;color:#4A3800;font:600 14px Fredoka;border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 #E0A500}
+#brand{display:flex;gap:10px;align-items:center}.logo-lum{width:46px;height:46px;object-fit:contain;border-radius:10px;background:#F7F7F7;flex:none}
+@media(max-width:700px){.logo-lum{width:34px;height:34px}}
+.visor-wrap,.mapa3d-wrap{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 0 rgba(60,40,140,.15),0 16px 40px rgba(0,0,0,.18);background:#1F2547}
+.visor-wrap iframe{display:block;width:100%;height:820px;border:0}.mapa3d-wrap iframe{display:block;width:100%;height:680px;border:0}
+@media(max-width:980px){.visor-wrap iframe{height:1100px}}@media(max-width:700px){.mapa3d-wrap iframe{height:560px}}
+.dos-modelos{display:flex;gap:14px;align-items:flex-start;background:#fff;border:3px solid #58CC02;border-radius:20px;padding:16px;margin-top:18px;box-shadow:0 5px 0 #46A302}
+.dos-modelos .e{width:54px;height:54px;flex:none}.dos-modelos h3{font-size:22px}.dos-modelos p{margin:6px 0 0}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.videos figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;border:2px solid var(--line)}.videos video{width:100%;display:block;aspect-ratio:16/9;background:#1F2547;object-fit:cover}.videos figcaption{padding:10px 12px;font-size:15px}
+.importa{margin-top:18px;border-left:0}.cartel-box img{width:100%;border-radius:12px;border:2px solid var(--line);margin:6px 0;display:block}.actividad ol{padding-left:20px;margin:8px 0}.actividad li{margin:4px 0}
 @media(max-width:800px){.mapwrap{grid-template-columns:1fr}}
 @media(max-width:700px){
  #brand{padding:8px 12px}#brand p{display:none}#top{top:8px;left:8px;right:8px}.btn{padding:9px 14px;font-size:15px}.xp{padding:6px 10px;font-size:14px}
@@ -328,7 +339,7 @@ section.band{min-height:calc(100svh - 68px)}
 <body>
 <div id="game">
   <div id="top" class="ui">
-    <div id="brand" class="card"><h1>Brim</h1><p>Antes de que se desborde · Colegio Maldonado, Riobamba</p></div>
+    <div id="brand" class="card"><img src="img/luminaris.jpg" alt="Luminaris" class="logo-lum"><div><h1>Brim</h1><p>Antes de que se desborde · por <b>Luminaris</b></p></div></div>
     <div id="modes">
       <span class="xp" title="Puntos de guardián"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="#f2b632" stroke="#b9851a" stroke-width="1.5"/></svg><b id="xp">0</b></span>
       <button class="btn w ico" id="mute" aria-label="Sonido"></button>
@@ -395,7 +406,7 @@ section.band{min-height:calc(100svh - 68px)}
   <div id="modal"><div class="card" id="modalC"></div></div>
 </div>
 
-<nav class="tabbar" aria-label="Pantallas"><a href="#juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M7 11v3M5.5 12.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="12" r="1" fill="#fff"/><circle cx="18.5" cy="13.5" r="1" fill="#fff"/></svg><span>Jugar</span></a><a href="#colegio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11z" fill="currentColor"/><path d="M8 21v-6h8v6M7 11h2M15 11h2" stroke="#fff" stroke-width="1.8"/></svg><span>Colegio</span></a><a href="#datos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="6" width="4" height="15" rx="1.5" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/></svg><span>Datos</span></a><a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><span>Mapa</span></a><a href="#hacer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor"/><path d="M8 9l2 2 4-4M8 16h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Qué hacer</span></a><a href="#carton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="currentColor"/><path d="M3 7l9 5 9-5M12 12v10" stroke="#fff" stroke-width="1.6" fill="none"/></svg><span>Cartón</span></a><a href="#como"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.5" fill="#fff"/></svg><span>Info</span></a></nav>
+<nav class="tabbar" aria-label="Pantallas"><a href="#juego"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M7 11v3M5.5 12.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="12" r="1" fill="#fff"/><circle cx="18.5" cy="13.5" r="1" fill="#fff"/></svg><span>Jugar</span></a><a href="#colegio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l9-6 9 6v11z" fill="currentColor"/><path d="M8 21v-6h8v6M7 11h2M15 11h2" stroke="#fff" stroke-width="1.8"/></svg><span>Colegio</span></a><a href="#datos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="6" width="4" height="15" rx="1.5" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor"/></svg><span>Datos</span></a><a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg><span>Mapa</span></a><a href="#hacer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" fill="currentColor"/><path d="M8 9l2 2 4-4M8 16h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Qué hacer</span></a><a href="#carton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="currentColor"/><path d="M3 7l9 5 9-5M12 12v10" stroke="#fff" stroke-width="1.6" fill="none"/></svg><span>Maqueta</span></a><a href="#como"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.5" fill="#fff"/></svg><span>Info</span></a></nav>
 
 <section class="band" id="colegio" hidden><div class="in">
   <div class="mensaje">
@@ -418,6 +429,10 @@ section.band{min-height:calc(100svh - 68px)}
     <div class="info"><h3>El edificio por dentro</h3><svg id="plano" viewBox="0 0 80 70" role="img" aria-label="Plano de planta baja del colegio"></svg>
       <p class="small">Redibujado por el equipo a partir del plano de planta baja de 1921 (INPC, ficha 979). Medidas aproximadas.</p></div>
   </div>
+  <div class="info importa"><h3>Por qué importa este lugar</h3>
+    <p>Es un edificio escolar y patrimonial: cuidar a las personas también significa cuidar su entorno. En 1916 se instalaron instrumentos meteorológicos en el colegio y los planos de 1921 reservan una azotea para ellos; en 1928 se hizo la primera canalización de Riobamba, en esta misma calle. El clima y la infraestructura son parte de su historia.</p>
+    <p>La amenaza principal son las lluvias intensas, a veces con granizo. Un estudio de 2024 reportó humedad y moho en paredes y en la biblioteca. Estos antecedentes justifican prestar atención al drenaje, <b>aunque no demuestran que el colegio se haya inundado ni que toda la humedad venga de la lluvia</b>. Todavía hay que verificar pendientes, sumideros y rutas autorizadas.</p>
+    <p class="small">Ficha del centro: Joselyn Delgado, equipo Luminaris.</p></div>
   <h3 class="sub3">Antes y ahora</h3>
   <div class="galeria"><figure><img src="img/fachada_2026_AlexisVargas.jpg" alt="La fachada frente al Parque Sucre, 27 de noviembre de 2026." loading="lazy"><figcaption>La fachada frente al Parque Sucre, 27 de noviembre de 2026.<small>Foto: Alexis Vargas, equipo Luminaris (CC BY 4.0)</small></figcaption></figure><figure><img src="img/patio_interior_2019_WikimediaCCBYSA.jpg" alt="Uno de los dos patios, con sus corredores de columnas. Aquí llega el agua del techo." loading="lazy"><figcaption>Uno de los dos patios, con sus corredores de columnas. Aquí llega el agua del techo.<small>Foto: David C. S., Wikimedia Commons (CC BY-SA 4.0)</small></figcaption></figure><figure><img src="img/muro_trasero_humedad_2026_AlexisVargas.jpg" alt="Muro posterior con manchas de humedad, 27 de noviembre de 2026." loading="lazy"><figcaption>Muro posterior con manchas de humedad, 27 de noviembre de 2026.<small>Foto: Alexis Vargas, equipo Luminaris (CC BY 4.0)</small></figcaption></figure></div>
   <p class="small">Los planos y fotos históricas del archivo del INPC (fichas 979, 991, 10449 y 12778) no se reproducen aquí porque su licencia no es libre: se citan como fuente.</p>
@@ -511,7 +526,11 @@ section.band{min-height:calc(100svh - 68px)}
 </div></section>
 
 <section class="band" id="mapa"><div class="in">
-  <h2>Dónde está todo</h2>
+  <h2>Mapa 3D de seguridad</h2>
+  <p class="lead">El relieve real alrededor del colegio y tres peligros: dónde se junta el agua, dónde puede arder la vegetación y dónde pega más el calor. Los rombos rojos son los puntos con agua del 17 de noviembre.</p>
+  <div class="mapa3d-wrap"><iframe src="mapa3d.html" title="Mapa 3D de seguridad del Colegio Pedro Vicente Maldonado" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+  <p class="small"><a href="mapa3d.html" target="_blank" rel="noopener">Abrir el mapa en pantalla completa</a> · Relieve: Copernicus GLO-30. Cobertura del suelo: ESA WorldCover 2021. Calles y edificios: © colaboradores de OpenStreetMap (ODbL).</p>
+  <h2 style="margin-top:34px">Dónde está todo</h2>
   <p class="lead">El colegio, la estación que mide la lluvia y las celdas de ERA5. Toca cada punto.</p>
   <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 640 520" role="img" aria-label="Mapa ilustrado de Riobamba"></svg>
     <div class="info" id="mapInfo"></div></div>
@@ -534,6 +553,16 @@ section.band{min-height:calc(100svh - 68px)}
   </div>
   <h3 class="sub3">Tu plan para el colegio</h3>
   <div class="cols3" id="pasos"></div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="info cartel-box"><h3>Cartel "Cada gota cuenta"</h3><p>Para imprimir y pegar en las aulas y los patios.</p>
+      <a href="cartel/cartel_cada_gota_cuenta.pdf" target="_blank" rel="noopener"><img src="cartel/cartel_cada_gota_cuenta.jpg" alt="Cartel Cada gota cuenta: qué hacer antes, durante y después de las lluvias intensas" loading="lazy"></a>
+      <p><a class="btn g" href="cartel/cartel_cada_gota_cuenta.pdf" target="_blank" rel="noopener">Abrir el PDF para imprimir</a></p></div>
+    <div class="info actividad"><h3 class="hico"><span data-ico="edificio"></span>Actividad para el aula: ¿a dónde va el agua?</h3>
+      <p class="small">20 minutos · maqueta digital o un dibujo, el mapa, papel y lápiz.</p>
+      <ol><li>Ubicar el colegio en el mapa y reconocer sus dos patios.</li><li>Dibujar dos situaciones: un patio con el desagüe libre y otro con el desagüe tapado.</li><li>Marcar con flechas por dónde podría ir el agua y comparar los dos casos (pueden usar el visor 3D de la pestaña Maqueta).</li><li>Cada grupo propone dos medidas para prevenir y una acción segura durante la lluvia.</li></ol>
+      <p><b>Preguntas para conversar:</b> ¿por qué se acumula el agua? ¿Qué haríamos si una salida está inundada? ¿Qué hay que verificar antes de recomendar una ruta segura?</p>
+      <p class="small">Se valora que distingan lo observado de lo hipotético. La limpieza de canaletas y drenajes corresponde al personal autorizado. Guía "Cada gota cuenta": Joselyn Delgado, equipo Luminaris.</p></div>
+  </div>
   <form class="ficha" id="ficha">
     <h3>Ficha de observación: ¿dónde se queda el agua?</h3>
     <p class="small full" style="margin:0">Después de un aguacero, salgan a mirar (ya sin lluvia) y anoten. Así comparan lo que pasa de verdad con lo que dice el juego.</p>
@@ -550,7 +579,21 @@ section.band{min-height:calc(100svh - 68px)}
 </div></section>
 
 <section class="band" id="carton"><div class="in">
-  <h2>Arma la maqueta de cartón</h2>
+  <h2>La maqueta 3D del colegio</h2>
+  <p class="lead">Modelada en Blender sobre el contorno real de OpenStreetMap, con texturas y una simulación del agua en los patios. Gírala, elige la tormenta, tapa el desagüe y dale ▶.</p>
+  <div class="visor-wrap"><iframe src="maqueta/index.html" title="Visor 3D: el agua de lluvia en los patios del colegio" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+  <p class="small"><a href="maqueta/index.html" target="_blank" rel="noopener">Abrir el visor en pantalla completa</a> · Necesita internet para cargar el modelo.</p>
+  <div class="dos-modelos"><span class="e" data-ico="check"></span><div><h3>Dos modelos, la misma conclusión</h3>
+    <p><b>Brim (el juego)</b> usa la estación ESPOCH y un cálculo simple: con un aguacero de 1 hora de los que vuelven cada 10 años, el patio llega a <b>8,3 cm</b> si el desagüe está tapado. <b>La maqueta</b> usa la estación del Aeropuerto, el contorno de OpenStreetMap y la física del tubo de desagüe: aun con el peor aguacero de hasta 100 años, el agua queda entre <b>3,6 cm</b> (desagüe libre) y <b>10,9 cm</b> (tapado por granizo).</p>
+    <p>Los dos llegan a lo mismo: <b>el agua del patio no pasa de unos 11 cm, y lo que la hace subir es un desagüe tapado</b>. Y las medidas coinciden por dos caminos: el plano de 1921 da 70 × 46 m y OpenStreetMap, 70,5 × 47,5 m.</p></div></div>
+  <h3 class="sub3">La simulación en video</h3>
+  <div class="videos">
+    <figure><video src="videos/video_patio_tapado.mp4" poster="videos/video_patio_tapado.jpg" controls muted loop playsinline preload="none"></video><figcaption><b>Desagüe tapado:</b> el patio se llena.</figcaption></figure>
+    <figure><video src="videos/video_patio_abierto.mp4" poster="videos/video_patio_abierto.jpg" controls muted loop playsinline preload="none"></video><figcaption><b>Desagüe libre:</b> el mismo aguacero se va.</figcaption></figure>
+    <figure><video src="videos/video_orbita.mp4" poster="videos/video_orbita.jpg" controls muted loop playsinline preload="none"></video><figcaption><b>Vuelta al edificio</b> de 1921.</figcaption></figure>
+  </div>
+  <p class="small">Simulación de fluidos con Mantaflow (Blender). Modelo, videos y scripts: equipo Luminaris (código MIT; modelo y videos CC BY 4.0). Texturas: Poly Haven (CC0). Edificio: © colaboradores de OpenStreetMap (ODbL). Todo el código para rehacerlo está en la carpeta <code>maqueta3d/</code> del repositorio.</p>
+  <h2 style="margin-top:34px">Arma la maqueta de cartón</h2>
   <p class="lead">Las mismas medidas del juego, a escala 1:300 (1 cm = 3 m), en hojas A4 horizontales. Imprímelas, pégalas sobre cartón y arma el colegio en clase.</p>
   <div class="hojas" id="hojas"></div>
   <div class="grid2" style="margin-top:14px">
@@ -636,12 +679,12 @@ section.band{min-height:calc(100svh - 68px)}
       <p class="small">rami1-bot.github.io/brim-riobamba/web/</p>
       <p><a class="btn b" href="https://github.com/Rami1-bot/brim-riobamba">Ver el código en GitHub</a></p></div></div>
     <div class="info" id="iaCard"><h3>Uso de inteligencia artificial</h3>
-      <p>Usamos <b>Claude</b> (Anthropic) como asistente para reescribir y probar el código del análisis a partir de nuestra explicación del método, encontrar y corregir errores al reproducirlo con ERA5, programar esta página (juego 3D con modo guardián y rutas, gráficos y plantillas) y revisar textos y cálculos.</p>
+      <p>Usamos <b>Claude</b> (Anthropic) y <b>ChatGPT</b> (OpenAI) como asistentes. Claude: para reescribir y probar el código del análisis a partir de nuestra explicación del método, encontrar y corregir errores al reproducirlo con ERA5, programar esta página (juego 3D con modo guardián y rutas, gráficos y plantillas) y revisar textos y cálculos. ChatGPT: como apoyo en la redacción y el diseño de la ficha del centro y la guía educativa.</p>
       <p><b>Lo decidió el equipo, en conjunto:</b> el colegio y su riesgo principal (el agua en los patios), calibrar ERA5 con la estación ESPOCH, usar las curvas del INAMHI para los aguaceros, las medidas y supuestos del edificio, las fuentes locales, las fotos de 2026, el enfoque de juego, el punto de encuentro propuesto (Parque Sucre) y el nombre Brim. El equipo revisó cada resultado y descargó los datos de ERA5 para reproducir el análisis.</p></div>
   </div>
   
   <h3 class="sub3">Fuentes y créditos</h3>
-  <div class="chips-f"><span>C3S ERA5-Land y ERA5 (CC BY 4.0)</span><span>Anuarios ESPOCH 2012–2025 (citados; uso educativo)</span><span>INAMHI (2015, v. 2019)</span><span>Revista Conrado 20(99), 2024</span><span>Tesis UNACH 2024</span><span>Plano de 1921 · INPC ficha 979</span><span>SNGR SitRep</span><span>El Comercio · Primicias · El Universo</span><span>Fotos: Alexis Vargas (CC BY 4.0)</span><span>Patio: David C. S., Wikimedia (CC BY-SA 4.0)</span><span>Three.js (MIT)</span><span>Código MIT · textos CC BY 4.0</span></div>
+  <div class="chips-f"><span>C3S ERA5-Land y ERA5 (CC BY 4.0)</span><span>Anuarios ESPOCH 2012–2025 (citados; uso educativo)</span><span>INAMHI (2015, v. 2019)</span><span>Revista Conrado 20(99), 2024</span><span>Tesis UNACH 2024</span><span>Plano de 1921 · INPC ficha 979</span><span>SNGR SitRep</span><span>El Comercio · Primicias · El Universo</span><span>Fotos: Alexis Vargas (CC BY 4.0)</span><span>Patio: David C. S., Wikimedia (CC BY-SA 4.0)</span><span>Maqueta 3D, videos y mapa 3D: equipo Luminaris</span><span>Ficha y guía: Joselyn Delgado</span><span>Texturas: Poly Haven (CC0)</span><span>Relieve: Copernicus GLO-30 · ESA WorldCover</span><span>OpenStreetMap (ODbL)</span><span>Three.js, MapLibre (código abierto)</span><span>Código MIT · textos CC BY 4.0</span></div>
 </div></section>
 <footer id="pie"><b>Brim · Equipo Luminaris · Hackathon CoAfina 2026 · Reto 10.</b> <a href="https://github.com/Rami1-bot/brim-riobamba">Repositorio en GitHub</a>. Fuentes: Copernicus C3S ERA5-Land y ERA5 (CC BY 4.0, contiene información modificada del Copernicus Climate Change Service, 2026); anuarios ESPOCH 2012–2025; INAMHI (2015, v. 2019); Gavilanes Fiallos et al., Revista Conrado 20(99), 2024; Ebla Tapia, tesis UNACH 2024; plano de 1921, INPC fichas 979 y 991; SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026). Código MIT · textos y gráficos CC BY 4.0. Sonidos generados en el navegador.</footer>
 

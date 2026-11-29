@@ -1,0 +1,1298 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T01:08:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 79140975,
+  "bounds": {
+    "minlat": -1.6722961,
+    "minlon": -78.6509031,
+    "maxlat": -1.6713944,
+    "maxlon": -78.6499993
+  },
+  "geometry": [
+    { "lat": -1.6718807, "lon": -78.6509031 },
+    { "lat": -1.6713944, "lon": -78.6504961 },
+    { "lat": -1.6718099, "lon": -78.6499993 },
+    { "lat": -1.6722961, "lon": -78.6504064 },
+    { "lat": -1.6718807, "lon": -78.6509031 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060101",
+    "addr:street": "Primera Constituyente",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "leisure": "park",
+    "name": "Parque Sucre",
+    "ref": "4H4-91-194"
+  }
+},
+{
+  "type": "way",
+  "id": 106857518,
+  "bounds": {
+    "minlat": -1.6758303,
+    "minlon": -78.6532791,
+    "maxlat": -1.6698559,
+    "maxlon": -78.6464820
+  },
+  "geometry": [
+    { "lat": -1.6758303, "lon": -78.6464820 },
+    { "lat": -1.6753415, "lon": -78.6470281 },
+    { "lat": -1.6748410, "lon": -78.6476170 },
+    { "lat": -1.6743625, "lon": -78.6481427 },
+    { "lat": -1.6738485, "lon": -78.6487301 },
+    { "lat": -1.6733625, "lon": -78.6492939 },
+    { "lat": -1.6728758, "lon": -78.6498286 },
+    { "lat": -1.6723715, "lon": -78.6504186 },
+    { "lat": -1.6723281, "lon": -78.6504681 },
+    { "lat": -1.6719412, "lon": -78.6509094 },
+    { "lat": -1.6718886, "lon": -78.6509694 },
+    { "lat": -1.6714105, "lon": -78.6515074 },
+    { "lat": -1.6709075, "lon": -78.6520879 },
+    { "lat": -1.6704207, "lon": -78.6526577 },
+    { "lat": -1.6701918, "lon": -78.6529130 },
+    { "lat": -1.6698559, "lon": -78.6532791 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "10 de Agosto",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 108358421,
+  "bounds": {
+    "minlat": -1.6708315,
+    "minlon": -78.6510237,
+    "maxlat": -1.6643462,
+    "maxlon": -78.6456250
+  },
+  "geometry": [
+    { "lat": -1.6708315, "lon": -78.6510237 },
+    { "lat": -1.6702653, "lon": -78.6505540 },
+    { "lat": -1.6696904, "lon": -78.6500754 },
+    { "lat": -1.6690985, "lon": -78.6495927 },
+    { "lat": -1.6685403, "lon": -78.6491165 },
+    { "lat": -1.6680661, "lon": -78.6487261 },
+    { "lat": -1.6679924, "lon": -78.6486647 },
+    { "lat": -1.6679830, "lon": -78.6486569 },
+    { "lat": -1.6676436, "lon": -78.6483746 },
+    { "lat": -1.6673772, "lon": -78.6481530 },
+    { "lat": -1.6667974, "lon": -78.6476707 },
+    { "lat": -1.6661945, "lon": -78.6471696 },
+    { "lat": -1.6656615, "lon": -78.6467241 },
+    { "lat": -1.6651120, "lon": -78.6462689 },
+    { "lat": -1.6643462, "lon": -78.6456250 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Gabriel García Moreno",
+    "oneway": "yes",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 113539579,
+  "bounds": {
+    "minlat": -1.6722007,
+    "minlon": -78.6523127,
+    "maxlat": -1.6687462,
+    "maxlon": -78.6483248
+  },
+  "geometry": [
+    { "lat": -1.6722007, "lon": -78.6483248 },
+    { "lat": -1.6717371, "lon": -78.6488599 },
+    { "lat": -1.6712259, "lon": -78.6494381 },
+    { "lat": -1.6711868, "lon": -78.6494827 },
+    { "lat": -1.6707158, "lon": -78.6500194 },
+    { "lat": -1.6702653, "lon": -78.6505540 },
+    { "lat": -1.6697532, "lon": -78.6511431 },
+    { "lat": -1.6692721, "lon": -78.6517028 },
+    { "lat": -1.6690677, "lon": -78.6519456 },
+    { "lat": -1.6687462, "lon": -78.6523127 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "José Veloz",
+    "oneway": "yes",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 114496432,
+  "bounds": {
+    "minlat": -1.6797606,
+    "minlon": -78.6564566,
+    "maxlat": -1.6706696,
+    "maxlon": -78.6489782
+  },
+  "geometry": [
+    { "lat": -1.6797606, "lon": -78.6564566 },
+    { "lat": -1.6792262, "lon": -78.6560222 },
+    { "lat": -1.6786908, "lon": -78.6555814 },
+    { "lat": -1.6784256, "lon": -78.6553649 },
+    { "lat": -1.6781020, "lon": -78.6550977 },
+    { "lat": -1.6775250, "lon": -78.6546230 },
+    { "lat": -1.6769217, "lon": -78.6541625 },
+    { "lat": -1.6763899, "lon": -78.6537249 },
+    { "lat": -1.6757948, "lon": -78.6532286 },
+    { "lat": -1.6752527, "lon": -78.6527892 },
+    { "lat": -1.6746767, "lon": -78.6523153 },
+    { "lat": -1.6740983, "lon": -78.6518382 },
+    { "lat": -1.6735548, "lon": -78.6513923 },
+    { "lat": -1.6729595, "lon": -78.6508977 },
+    { "lat": -1.6723715, "lon": -78.6504186 },
+    { "lat": -1.6723002, "lon": -78.6503583 },
+    { "lat": -1.6718630, "lon": -78.6499885 },
+    { "lat": -1.6717993, "lon": -78.6499346 },
+    { "lat": -1.6712259, "lon": -78.6494381 },
+    { "lat": -1.6706696, "lon": -78.6489782 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "Juan Larrea",
+    "oneway": "yes",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 265884791,
+  "bounds": {
+    "minlat": -1.6718741,
+    "minlon": -78.6508054,
+    "maxlat": -1.6717626,
+    "maxlon": -78.6500834
+  },
+  "geometry": [
+    { "lat": -1.6718203, "lon": -78.6500834 },
+    { "lat": -1.6717733, "lon": -78.6502746 },
+    { "lat": -1.6717687, "lon": -78.6503901 },
+    { "lat": -1.6717626, "lon": -78.6504557 },
+    { "lat": -1.6717833, "lon": -78.6505340 },
+    { "lat": -1.6718018, "lon": -78.6506195 },
+    { "lat": -1.6718741, "lon": -78.6508054 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 265884792,
+  "bounds": {
+    "minlat": -1.6722125,
+    "minlon": -78.6505371,
+    "maxlat": -1.6714930,
+    "maxlon": -78.6504130
+  },
+  "geometry": [
+    { "lat": -1.6714930, "lon": -78.6504879 },
+    { "lat": -1.6716775, "lon": -78.6505266 },
+    { "lat": -1.6717833, "lon": -78.6505340 },
+    { "lat": -1.6718633, "lon": -78.6505371 },
+    { "lat": -1.6719237, "lon": -78.6505160 },
+    { "lat": -1.6720282, "lon": -78.6504867 },
+    { "lat": -1.6722125, "lon": -78.6504130 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 266365844,
+  "bounds": {
+    "minlat": -1.6723002,
+    "minlon": -78.6509214,
+    "maxlat": -1.6718294,
+    "maxlon": -78.6503583
+  },
+  "geometry": [
+    { "lat": -1.6718294, "lon": -78.6509214 },
+    { "lat": -1.6718798, "lon": -78.6508573 },
+    { "lat": -1.6722574, "lon": -78.6504095 },
+    { "lat": -1.6723002, "lon": -78.6503583 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 266365845,
+  "bounds": {
+    "minlat": -1.6723281,
+    "minlon": -78.6504681,
+    "maxlat": -1.6717512,
+    "maxlon": -78.6499898
+  },
+  "geometry": [
+    { "lat": -1.6717512, "lon": -78.6499898 },
+    { "lat": -1.6718166, "lon": -78.6500440 },
+    { "lat": -1.6722574, "lon": -78.6504095 },
+    { "lat": -1.6723281, "lon": -78.6504681 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 266365850,
+  "bounds": {
+    "minlat": -1.6719412,
+    "minlon": -78.6509094,
+    "maxlat": -1.6713659,
+    "maxlon": -78.6504313
+  },
+  "geometry": [
+    { "lat": -1.6713659, "lon": -78.6504313 },
+    { "lat": -1.6714419, "lon": -78.6504921 },
+    { "lat": -1.6718798, "lon": -78.6508573 },
+    { "lat": -1.6719412, "lon": -78.6509094 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 266365852,
+  "bounds": {
+    "minlat": -1.6718630,
+    "minlon": -78.6505610,
+    "maxlat": -1.6713844,
+    "maxlon": -78.6499885
+  },
+  "geometry": [
+    { "lat": -1.6713844, "lon": -78.6505610 },
+    { "lat": -1.6714419, "lon": -78.6504921 },
+    { "lat": -1.6718166, "lon": -78.6500440 },
+    { "lat": -1.6718630, "lon": -78.6499885 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 266365857,
+  "bounds": {
+    "minlat": -1.6719332,
+    "minlon": -78.6508573,
+    "maxlat": -1.6718166,
+    "maxlon": -78.6500440
+  },
+  "geometry": [
+    { "lat": -1.6718166, "lon": -78.6500440 },
+    { "lat": -1.6718203, "lon": -78.6500834 },
+    { "lat": -1.6718947, "lon": -78.6502648 },
+    { "lat": -1.6719150, "lon": -78.6503711 },
+    { "lat": -1.6719332, "lon": -78.6504380 },
+    { "lat": -1.6719237, "lon": -78.6505160 },
+    { "lat": -1.6719101, "lon": -78.6506627 },
+    { "lat": -1.6718741, "lon": -78.6508054 },
+    { "lat": -1.6718798, "lon": -78.6508573 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 266365859,
+  "bounds": {
+    "minlat": -1.6722574,
+    "minlon": -78.6504921,
+    "maxlat": -1.6714419,
+    "maxlon": -78.6503637
+  },
+  "geometry": [
+    { "lat": -1.6722574, "lon": -78.6504095 },
+    { "lat": -1.6722125, "lon": -78.6504130 },
+    { "lat": -1.6720134, "lon": -78.6503714 },
+    { "lat": -1.6719150, "lon": -78.6503711 },
+    { "lat": -1.6718422, "lon": -78.6503637 },
+    { "lat": -1.6717687, "lon": -78.6503901 },
+    { "lat": -1.6716702, "lon": -78.6504081 },
+    { "lat": -1.6714930, "lon": -78.6504879 },
+    { "lat": -1.6714419, "lon": -78.6504921 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 534407290,
+  "bounds": {
+    "minlat": -1.6714748,
+    "minlon": -78.6509182,
+    "maxlat": -1.6711021,
+    "maxlon": -78.6505368
+  },
+  "geometry": [
+    { "lat": -1.6711021, "lon": -78.6507859 },
+    { "lat": -1.6713310, "lon": -78.6505368 },
+    { "lat": -1.6714748, "lon": -78.6506691 },
+    { "lat": -1.6712460, "lon": -78.6509182 },
+    { "lat": -1.6711021, "lon": -78.6507859 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "25-17",
+    "addr:postcode": "060101",
+    "addr:street": "Primera Constituyente",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "3",
+    "height": "13.5",
+    "ref": "4H4-07-193"
+  }
+},
+{
+  "type": "way",
+  "id": 536057015,
+  "bounds": {
+    "minlat": -1.6732781,
+    "minlon": -78.6527806,
+    "maxlat": -1.6693044,
+    "maxlon": -78.6482477
+  },
+  "geometry": [
+    { "lat": -1.6693044, "lon": -78.6527806 },
+    { "lat": -1.6696179, "lon": -78.6524229 },
+    { "lat": -1.6698333, "lon": -78.6521745 },
+    { "lat": -1.6703358, "lon": -78.6515952 },
+    { "lat": -1.6708315, "lon": -78.6510237 },
+    { "lat": -1.6713073, "lon": -78.6504985 },
+    { "lat": -1.6713659, "lon": -78.6504313 },
+    { "lat": -1.6717512, "lon": -78.6499898 },
+    { "lat": -1.6717993, "lon": -78.6499346 },
+    { "lat": -1.6722948, "lon": -78.6493518 },
+    { "lat": -1.6727836, "lon": -78.6488110 },
+    { "lat": -1.6728200, "lon": -78.6487695 },
+    { "lat": -1.6732172, "lon": -78.6483171 },
+    { "lat": -1.6732781, "lon": -78.6482477 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Primera Constituyente",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 553413840,
+  "bounds": {
+    "minlat": -1.6724818,
+    "minlon": -78.6514448,
+    "maxlat": -1.6713073,
+    "maxlon": -78.6504985
+  },
+  "geometry": [
+    { "lat": -1.6713073, "lon": -78.6504985 },
+    { "lat": -1.6713844, "lon": -78.6505610 },
+    { "lat": -1.6718294, "lon": -78.6509214 },
+    { "lat": -1.6718886, "lon": -78.6509694 },
+    { "lat": -1.6724818, "lon": -78.6514448 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "25",
+    "name": "España",
+    "oneway": "yes",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 553413841,
+  "bounds": {
+    "minlat": -1.6713073,
+    "minlon": -78.6504985,
+    "maxlat": -1.6667175,
+    "maxlon": -78.6465828
+  },
+  "geometry": [
+    { "lat": -1.6667175, "lon": -78.6465828 },
+    { "lat": -1.6673175, "lon": -78.6471129 },
+    { "lat": -1.6678752, "lon": -78.6475972 },
+    { "lat": -1.6680102, "lon": -78.6477110 },
+    { "lat": -1.6684723, "lon": -78.6481005 },
+    { "lat": -1.6690000, "lon": -78.6485779 },
+    { "lat": -1.6695850, "lon": -78.6490521 },
+    { "lat": -1.6701570, "lon": -78.6495600 },
+    { "lat": -1.6707158, "lon": -78.6500194 },
+    { "lat": -1.6713073, "lon": -78.6504985 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "España",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 553413852,
+  "bounds": {
+    "minlat": -1.6719940,
+    "minlon": -78.6520034,
+    "maxlat": -1.6708315,
+    "maxlon": -78.6510237
+  },
+  "geometry": [
+    { "lat": -1.6719940, "lon": -78.6520034 },
+    { "lat": -1.6714105, "lon": -78.6515074 },
+    { "lat": -1.6708315, "lon": -78.6510237 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Gabriel García Moreno",
+    "oneway": "yes",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 843379662,
+  "bounds": {
+    "minlat": -1.6725172,
+    "minlon": -78.6499333,
+    "maxlat": -1.6721083,
+    "maxlon": -78.6495697
+  },
+  "geometry": [
+    { "lat": -1.6722105, "lon": -78.6495697 },
+    { "lat": -1.6725172, "lon": -78.6498128 },
+    { "lat": -1.6724079, "lon": -78.6499333 },
+    { "lat": -1.6721083, "lon": -78.6496902 },
+    { "lat": -1.6722105, "lon": -78.6495697 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060150",
+    "addr:street": "Primera Constituyente",
+    "addr:subdistrict": "LIZARZABURU",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Calero",
+    "ref": "4H4-07-209"
+  }
+},
+{
+  "type": "way",
+  "id": 843380165,
+  "bounds": {
+    "minlat": -1.6726263,
+    "minlon": -78.6501679,
+    "maxlat": -1.6724643,
+    "maxlon": -78.6499755
+  },
+  "geometry": [
+    { "lat": -1.6725412, "lon": -78.6501679 },
+    { "lat": -1.6725078, "lon": -78.6501416 },
+    { "lat": -1.6725190, "lon": -78.6501264 },
+    { "lat": -1.6724815, "lon": -78.6500930 },
+    { "lat": -1.6725038, "lon": -78.6500677 },
+    { "lat": -1.6724643, "lon": -78.6500272 },
+    { "lat": -1.6725149, "lon": -78.6499755 },
+    { "lat": -1.6726263, "lon": -78.6500636 },
+    { "lat": -1.6725412, "lon": -78.6501679 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060150",
+    "addr:street": "10 de Agosto",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "2",
+    "ref": "4H4-07-190"
+  }
+},
+{
+  "type": "way",
+  "id": 843380392,
+  "bounds": {
+    "minlat": -1.6725412,
+    "minlon": -78.6503233,
+    "maxlat": -1.6722255,
+    "maxlon": -78.6500579
+  },
+  "geometry": [
+    { "lat": -1.6723925, "lon": -78.6503233 },
+    { "lat": -1.6722255, "lon": -78.6501886 },
+    { "lat": -1.6723287, "lon": -78.6500772 },
+    { "lat": -1.6723686, "lon": -78.6501170 },
+    { "lat": -1.6723733, "lon": -78.6501217 },
+    { "lat": -1.6724370, "lon": -78.6500579 },
+    { "lat": -1.6725190, "lon": -78.6501264 },
+    { "lat": -1.6725078, "lon": -78.6501416 },
+    { "lat": -1.6725412, "lon": -78.6501679 },
+    { "lat": -1.6723925, "lon": -78.6503233 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060150",
+    "addr:street": "10 de Agosto",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Edificio Cabezas",
+    "ref": "4H4-07-191"
+  }
+},
+{
+  "type": "way",
+  "id": 843559677,
+  "bounds": {
+    "minlat": -1.6724429,
+    "minlon": -78.6501830,
+    "maxlat": -1.6720788,
+    "maxlon": -78.6499368
+  },
+  "geometry": [
+    { "lat": -1.6722163, "lon": -78.6501830 },
+    { "lat": -1.6723249, "lon": -78.6500726 },
+    { "lat": -1.6723686, "lon": -78.6501170 },
+    { "lat": -1.6724429, "lon": -78.6500465 },
+    { "lat": -1.6723479, "lon": -78.6499572 },
+    { "lat": -1.6723275, "lon": -78.6499801 },
+    { "lat": -1.6722937, "lon": -78.6499368 },
+    { "lat": -1.6721598, "lon": -78.6500707 },
+    { "lat": -1.6721177, "lon": -78.6500325 },
+    { "lat": -1.6720788, "lon": -78.6500771 },
+    { "lat": -1.6722163, "lon": -78.6501830 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "22-34",
+    "addr:postcode": "060101",
+    "addr:street": "Juan Larrea",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "8",
+    "name": "Casona",
+    "ref": "4H4-07-186"
+  }
+},
+{
+  "type": "way",
+  "id": 843561515,
+  "bounds": {
+    "minlat": -1.6724710,
+    "minlon": -78.6496783,
+    "maxlat": -1.6722124,
+    "maxlon": -78.6494386
+  },
+  "geometry": [
+    { "lat": -1.6723648, "lon": -78.6496783 },
+    { "lat": -1.6724710, "lon": -78.6495592 },
+    { "lat": -1.6723246, "lon": -78.6494386 },
+    { "lat": -1.6722124, "lon": -78.6495630 },
+    { "lat": -1.6723648, "lon": -78.6496783 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "22-55",
+    "addr:postcode": "060101",
+    "addr:province": "Chimborazo",
+    "addr:street": "Cristóbal Colón",
+    "addr:subdistrict": "Lizarzaburu",
+    "addr:suburb": "La Merced",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "8",
+    "name": "Casona",
+    "ref": "4H4-07-187"
+  }
+},
+{
+  "type": "way",
+  "id": 843609135,
+  "bounds": {
+    "minlat": -1.6712869,
+    "minlon": -78.6493022,
+    "maxlat": -1.6709874,
+    "maxlon": -78.6489540
+  },
+  "geometry": [
+    { "lat": -1.6712869, "lon": -78.6491262 },
+    { "lat": -1.6711224, "lon": -78.6493022 },
+    { "lat": -1.6709874, "lon": -78.6491952 },
+    { "lat": -1.6709889, "lon": -78.6491679 },
+    { "lat": -1.6711302, "lon": -78.6490039 },
+    { "lat": -1.6711732, "lon": -78.6489540 },
+    { "lat": -1.6712422, "lon": -78.6490124 },
+    { "lat": -1.6712035, "lon": -78.6490594 },
+    { "lat": -1.6712480, "lon": -78.6490951 },
+    { "lat": -1.6712869, "lon": -78.6491262 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-72",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "Juan Larrea y josé Veloz",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "1",
+    "height": "5",
+    "name": "Arturo Dávalos",
+    "ref": "4H-04-07-102"
+  }
+},
+{
+  "type": "way",
+  "id": 843620073,
+  "bounds": {
+    "minlat": -1.6719215,
+    "minlon": -78.6498450,
+    "maxlat": -1.6716742,
+    "maxlon": -78.6496163
+  },
+  "geometry": [
+    { "lat": -1.6718022, "lon": -78.6498450 },
+    { "lat": -1.6716742, "lon": -78.6497397 },
+    { "lat": -1.6717975, "lon": -78.6496163 },
+    { "lat": -1.6719215, "lon": -78.6497236 },
+    { "lat": -1.6718022, "lon": -78.6498450 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-16",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CALLE PRIMERA CONSTITUYENTE y Juan Larrea",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "ANA VDA. DE MACHADO",
+    "ref": "4H-04-07-139"
+  }
+},
+{
+  "type": "way",
+  "id": 843620309,
+  "bounds": {
+    "minlat": -1.6705950,
+    "minlon": -78.6501107,
+    "maxlat": -1.6703879,
+    "maxlon": -78.6499069
+  },
+  "geometry": [
+    { "lat": -1.6705099, "lon": -78.6499069 },
+    { "lat": -1.6703879, "lon": -78.6500390 },
+    { "lat": -1.6704204, "lon": -78.6500718 },
+    { "lat": -1.6704717, "lon": -78.6501107 },
+    { "lat": -1.6705950, "lon": -78.6499806 },
+    { "lat": -1.6705099, "lon": -78.6499069 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "24-19",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "España y José Veloz",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "Jardin de Infantes General Lavalle"
+  }
+},
+{
+  "type": "way",
+  "id": 843624554,
+  "bounds": {
+    "minlat": -1.6705362,
+    "minlon": -78.6502105,
+    "maxlat": -1.6703861,
+    "maxlon": -78.6500718
+  },
+  "geometry": [
+    { "lat": -1.6704987, "lon": -78.6502105 },
+    { "lat": -1.6703861, "lon": -78.6501106 },
+    { "lat": -1.6704204, "lon": -78.6500718 },
+    { "lat": -1.6705362, "lon": -78.6501703 },
+    { "lat": -1.6704987, "lon": -78.6502105 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "José Veloz y España",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "1",
+    "height": "4.5"
+  }
+},
+{
+  "type": "way",
+  "id": 843628224,
+  "bounds": {
+    "minlat": -1.6720086,
+    "minlon": -78.6497236,
+    "maxlat": -1.6717536,
+    "maxlon": -78.6494276
+  },
+  "geometry": [
+    { "lat": -1.6719215, "lon": -78.6497236 },
+    { "lat": -1.6720086, "lon": -78.6496324 },
+    { "lat": -1.6718039, "lon": -78.6494276 },
+    { "lat": -1.6717536, "lon": -78.6494936 },
+    { "lat": -1.6718357, "lon": -78.6495700 },
+    { "lat": -1.6717975, "lon": -78.6496163 },
+    { "lat": -1.6719215, "lon": -78.6497236 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-50",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CALLE PRIMERA CONSTITUYENTE y Juan Larrea",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "HEREDEROS PINO",
+    "ref": "4H-04-07-138"
+  }
+},
+{
+  "type": "way",
+  "id": 843628996,
+  "bounds": {
+    "minlat": -1.6706581,
+    "minlon": -78.6501674,
+    "maxlat": -1.6704746,
+    "maxlon": -78.6499824
+  },
+  "geometry": [
+    { "lat": -1.6705395, "lon": -78.6501674 },
+    { "lat": -1.6704746, "lon": -78.6501124 },
+    { "lat": -1.6705977, "lon": -78.6499824 },
+    { "lat": -1.6706581, "lon": -78.6500347 },
+    { "lat": -1.6705395, "lon": -78.6501674 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "24-11",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "José Veloz y España",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "house",
+    "building:levels": "3",
+    "height": "13.5"
+  }
+},
+{
+  "type": "way",
+  "id": 843629249,
+  "bounds": {
+    "minlat": -1.6708719,
+    "minlon": -78.6503211,
+    "maxlat": -1.6706695,
+    "maxlon": -78.6500850
+  },
+  "geometry": [
+    { "lat": -1.6707445, "lon": -78.6503211 },
+    { "lat": -1.6708719, "lon": -78.6501735 },
+    { "lat": -1.6707646, "lon": -78.6500850 },
+    { "lat": -1.6706708, "lon": -78.6501950 },
+    { "lat": -1.6706963, "lon": -78.6502191 },
+    { "lat": -1.6706695, "lon": -78.6502460 },
+    { "lat": -1.6707445, "lon": -78.6503211 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "25-13",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "Jose Veloz y España",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Panadería",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "FEDEBAR",
+    "ref": "4H4-07-129"
+  }
+},
+{
+  "type": "way",
+  "id": 843629580,
+  "bounds": {
+    "minlat": -1.6721239,
+    "minlon": -78.6496324,
+    "maxlat": -1.6718039,
+    "maxlon": -78.6493516
+  },
+  "geometry": [
+    { "lat": -1.6720086, "lon": -78.6496324 },
+    { "lat": -1.6718039, "lon": -78.6494276 },
+    { "lat": -1.6718687, "lon": -78.6493516 },
+    { "lat": -1.6719403, "lon": -78.6494091 },
+    { "lat": -1.6719729, "lon": -78.6493719 },
+    { "lat": -1.6721239, "lon": -78.6495043 },
+    { "lat": -1.6720086, "lon": -78.6496324 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-18",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CALLE PRIMERA CONSTITUYENTE y CRISTOBAL COLON",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "LCDO. MANCHENO CORONEL",
+    "ref": "4H4-07-137"
+  }
+},
+{
+  "type": "way",
+  "id": 843631359,
+  "bounds": {
+    "minlat": -1.6722339,
+    "minlon": -78.6495043,
+    "maxlat": -1.6719729,
+    "maxlon": -78.6492468
+  },
+  "geometry": [
+    { "lat": -1.6721239, "lon": -78.6495043 },
+    { "lat": -1.6719729, "lon": -78.6493719 },
+    { "lat": -1.6720824, "lon": -78.6492468 },
+    { "lat": -1.6722339, "lon": -78.6493783 },
+    { "lat": -1.6721239, "lon": -78.6495043 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-15",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CALLE PRIMERA CONSTITUYENTE y CRISTOBAL COLON",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "GONZALO DÁVALOS PÉREZ",
+    "ref": "4H4-07-136"
+  }
+},
+{
+  "type": "way",
+  "id": 843631417,
+  "bounds": {
+    "minlat": -1.6707727,
+    "minlon": -78.6506362,
+    "maxlat": -1.6704469,
+    "maxlon": -78.6503345
+  },
+  "geometry": [
+    { "lat": -1.6706708, "lon": -78.6506362 },
+    { "lat": -1.6706902, "lon": -78.6506145 },
+    { "lat": -1.6707727, "lon": -78.6505222 },
+    { "lat": -1.6705488, "lon": -78.6503345 },
+    { "lat": -1.6704469, "lon": -78.6504579 },
+    { "lat": -1.6706708, "lon": -78.6506362 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "24-45",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "Jose Veloz y Gabriel García Moreno",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Panadería",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "DIEGO MERINO CALERO",
+    "ref": "4H4-07-130"
+  }
+},
+{
+  "type": "way",
+  "id": 843632625,
+  "bounds": {
+    "minlat": -1.6720824,
+    "minlon": -78.6494091,
+    "maxlat": -1.6718687,
+    "maxlon": -78.6491905
+  },
+  "geometry": [
+    { "lat": -1.6719403, "lon": -78.6494091 },
+    { "lat": -1.6718687, "lon": -78.6493516 },
+    { "lat": -1.6720060, "lon": -78.6491905 },
+    { "lat": -1.6720824, "lon": -78.6492468 },
+    { "lat": -1.6719729, "lon": -78.6493719 },
+    { "lat": -1.6719403, "lon": -78.6494091 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-33",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CRISTOBAL COLON y JOSÉ VELOZ",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "IGNACIO SANTILLÁN",
+    "owner": "IGNACIO SANTILLÁN",
+    "ref": "4H-04-07-135"
+  }
+},
+{
+  "type": "way",
+  "id": 843632934,
+  "bounds": {
+    "minlat": -1.6707914,
+    "minlon": -78.6508535,
+    "maxlat": -1.6705783,
+    "maxlon": -78.6506145
+  },
+  "geometry": [
+    { "lat": -1.6707056, "lon": -78.6508535 },
+    { "lat": -1.6707512, "lon": -78.6507972 },
+    { "lat": -1.6707311, "lon": -78.6507784 },
+    { "lat": -1.6707914, "lon": -78.6507019 },
+    { "lat": -1.6706902, "lon": -78.6506145 },
+    { "lat": -1.6705783, "lon": -78.6507475 },
+    { "lat": -1.6707056, "lon": -78.6508535 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-26",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "Gabriel García Moreno y Primera Constituyente",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Panadería",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "VICENTE TRUJILLO",
+    "ref": "4H4-07-131"
+  }
+},
+{
+  "type": "way",
+  "id": 843633148,
+  "bounds": {
+    "minlat": -1.6720060,
+    "minlon": -78.6494276,
+    "maxlat": -1.6716990,
+    "maxlon": -78.6491047
+  },
+  "geometry": [
+    { "lat": -1.6720060, "lon": -78.6491905 },
+    { "lat": -1.6718687, "lon": -78.6493516 },
+    { "lat": -1.6718039, "lon": -78.6494276 },
+    { "lat": -1.6716990, "lon": -78.6493421 },
+    { "lat": -1.6718107, "lon": -78.6492103 },
+    { "lat": -1.6719001, "lon": -78.6491047 },
+    { "lat": -1.6720060, "lon": -78.6491905 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-43",
+    "addr:postcode": "0601",
+    "addr:province": "Chimborazo",
+    "addr:street": "CRISTOBAL COLON y JOSÉ VELOZ",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "HEREDEROS DE PACÍFICO GALLEGOS",
+    "ref": "4H-04-07-134"
+  }
+},
+{
+  "type": "way",
+  "id": 843634687,
+  "bounds": {
+    "minlat": -1.6711061,
+    "minlon": -78.6507234,
+    "maxlat": -1.6707727,
+    "maxlon": -78.6504364
+  },
+  "geometry": [
+    { "lat": -1.6711061, "lon": -78.6506256 },
+    { "lat": -1.6709411, "lon": -78.6504937 },
+    { "lat": -1.6708611, "lon": -78.6504364 },
+    { "lat": -1.6707727, "lon": -78.6505222 },
+    { "lat": -1.6710220, "lon": -78.6507234 },
+    { "lat": -1.6711061, "lon": -78.6506256 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "Primera Constituyente y Gabriel García Moreno",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Panadería",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "CAMARA DE COMERCIO",
+    "ref": "4H-04-07-132"
+  }
+},
+{
+  "type": "way",
+  "id": 843637544,
+  "bounds": {
+    "minlat": -1.6716990,
+    "minlon": -78.6494614,
+    "maxlat": -1.6714181,
+    "maxlon": -78.6492086
+  },
+  "geometry": [
+    { "lat": -1.6716990, "lon": -78.6493421 },
+    { "lat": -1.6715984, "lon": -78.6494614 },
+    { "lat": -1.6715488, "lon": -78.6494145 },
+    { "lat": -1.6715274, "lon": -78.6494453 },
+    { "lat": -1.6714734, "lon": -78.6493981 },
+    { "lat": -1.6714785, "lon": -78.6493910 },
+    { "lat": -1.6714181, "lon": -78.6493387 },
+    { "lat": -1.6715281, "lon": -78.6492086 },
+    { "lat": -1.6716990, "lon": -78.6493421 }
+  ],
+  "tags": {
+    "addr:city": "RIOBAMBA",
+    "addr:housenumber": "23-37",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "CALLE JOSÉ VELOZ",
+    "addr:subdistrict": "La Concepción",
+    "addr:suburb": "Velasco",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "9",
+    "name": "MARÍA SÁNCHEZ Y HEREDEROS HILDA ABARCA",
+    "ref": "4H-04-07-140"
+  }
+},
+{
+  "type": "way",
+  "id": 843729110,
+  "bounds": {
+    "minlat": -1.6719001,
+    "minlon": -78.6492103,
+    "maxlat": -1.6716619,
+    "maxlon": -78.6489856
+  },
+  "geometry": [
+    { "lat": -1.6719001, "lon": -78.6491047 },
+    { "lat": -1.6717539, "lon": -78.6489856 },
+    { "lat": -1.6716619, "lon": -78.6490971 },
+    { "lat": -1.6718107, "lon": -78.6492103 },
+    { "lat": -1.6719001, "lon": -78.6491047 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:postcode": "060102",
+    "addr:state": "Chimborazo",
+    "addr:street": "José Veloz",
+    "addr:subdistrict": "Velasco",
+    "building": "yes",
+    "building:levels": "2",
+    "height": "6",
+    "ref": "4H4-07-141"
+  }
+},
+{
+  "type": "way",
+  "id": 844866890,
+  "bounds": {
+    "minlat": -1.6715281,
+    "minlon": -78.6491492,
+    "maxlat": -1.6713019,
+    "maxlon": -78.6489319
+  },
+  "geometry": [
+    { "lat": -1.6713019, "lon": -78.6490500 },
+    { "lat": -1.6714016, "lon": -78.6489319 },
+    { "lat": -1.6715281, "lon": -78.6490381 },
+    { "lat": -1.6714324, "lon": -78.6491492 },
+    { "lat": -1.6713019, "lon": -78.6490500 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "23-34",
+    "addr:postcode": "060103",
+    "addr:street": "José Veloz",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "1",
+    "height": "4",
+    "ref": "4H-04-07-105"
+  }
+},
+{
+  "type": "way",
+  "id": 844866891,
+  "bounds": {
+    "minlat": -1.6713376,
+    "minlon": -78.6493942,
+    "maxlat": -1.6711344,
+    "maxlon": -78.6491894
+  },
+  "geometry": [
+    { "lat": -1.6711344, "lon": -78.6493066 },
+    { "lat": -1.6712390, "lon": -78.6491894 },
+    { "lat": -1.6713376, "lon": -78.6492802 },
+    { "lat": -1.6712424, "lon": -78.6493942 },
+    { "lat": -1.6711344, "lon": -78.6493066 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "24-18",
+    "addr:postcode": "060103",
+    "addr:street": "José Veloz",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "yes",
+    "building:levels": "1",
+    "height": "5",
+    "ref": "4H-04-07-106"
+  }
+},
+{
+  "type": "way",
+  "id": 845238133,
+  "bounds": {
+    "minlat": -1.6708584,
+    "minlon": -78.6499493,
+    "maxlat": -1.6702769,
+    "maxlon": -78.6492104
+  },
+  "geometry": [
+    { "lat": -1.6707428, "lon": -78.6499493 },
+    { "lat": -1.6702769, "lon": -78.6495632 },
+    { "lat": -1.6705703, "lon": -78.6492104 },
+    { "lat": -1.6706696, "lon": -78.6492872 },
+    { "lat": -1.6705233, "lon": -78.6494532 },
+    { "lat": -1.6706544, "lon": -78.6495677 },
+    { "lat": -1.6706111, "lon": -78.6496187 },
+    { "lat": -1.6708584, "lon": -78.6498151 },
+    { "lat": -1.6707428, "lon": -78.6499493 }
+  ],
+  "tags": {
+    "addr:city": "Riobamba",
+    "addr:housenumber": "24-34",
+    "addr:postcode": "060103",
+    "addr:province": "Chimborazo",
+    "addr:street": "España",
+    "addr:subdistrict": "Velasco",
+    "addr:suburb": "La Concepción",
+    "building": "hospital",
+    "building:levels": "1",
+    "height": "4.5",
+    "name": "Hospital de Niños Alfonso Villagómez",
+    "ref": "4h4-07-109"
+  }
+},
+{
+  "type": "way",
+  "id": 1460505815,
+  "bounds": {
+    "minlat": -1.6712007,
+    "minlon": -78.6512560,
+    "maxlat": -1.6710541,
+    "maxlon": -78.6511070
+  },
+  "geometry": [
+    { "lat": -1.6712007, "lon": -78.6511683 },
+    { "lat": -1.6711272, "lon": -78.6512560 },
+    { "lat": -1.6710541, "lon": -78.6511948 },
+    { "lat": -1.6711276, "lon": -78.6511070 },
+    { "lat": -1.6712007, "lon": -78.6511683 }
+  ],
+  "tags": {
+    "addr:street": "Gabriel García Moreno",
+    "building": "yes",
+    "name": "Empresa Eléctrica Riobamba S.A.",
+    "office": "energy_supplier",
+    "opening_hours": "24/7",
+    "phone": "+593 032 994000",
+    "website": "https://www.eersa.com.ec/"
+  }
+},
+{
+  "type": "relation",
+  "id": 3572455,
+  "bounds": {
+    "minlat": -1.6717169,
+    "minlon": -78.6504150,
+    "maxlat": -1.6709839,
+    "maxlon": -78.6496542
+  },
+  "tags": {
+    "building": "school",
+    "building:levels": "3",
+    "colour": "gray",
+    "height": "15",
+    "name": "Colegio Maldonado",
+    "roof:material": "roof_tiles",
+    "roof:shape": "gabled",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Cada gota cuenta · cartel</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0}
+body{width:210mm;height:297mm;font:15px/1.45 Nunito,sans-serif;color:#1F2547;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p{position:relative;height:297mm;padding:12mm 13mm 10mm;background:radial-gradient(circle at 90% 6%,#DDF8FF 0,#fff 38%),#fff;overflow:hidden;display:flex;flex-direction:column;gap:5mm}
+.lluvia{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(105deg,transparent 48%,#9FDBFF 49%,#9FDBFF 51%,transparent 52%);background-size:22px 46px}
+.top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:6mm}
+.pill{display:inline-block;background:#E3F8FF;color:#0F6E9E;border-radius:999px;padding:3px 14px;font:700 13px Nunito;letter-spacing:.3px}
+h1{font:700 52px/1 Fredoka;margin:3mm 0 1mm;background:linear-gradient(90deg,#00B4D8,#6C4BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font:600 19px Fredoka;margin:0;color:#6C4BFF}
+.gota{width:30mm;flex:none}
+.intro{position:relative;background:#fff;border:2.5px dashed #9FDBFF;border-radius:16px;padding:10px 16px;font-size:15.5px;text-align:center}
+.card{position:relative;display:grid;grid-template-columns:38mm 1fr;gap:6mm;align-items:center;border-radius:22px;padding:6mm;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.card .ic{width:36mm;height:36mm}.card .ic svg{width:100%;height:100%}
+.card .tag{display:inline-block;font:700 12.5px Nunito;color:#fff;border-radius:999px;padding:3px 12px;letter-spacing:.4px}
+.card h2{font:700 27px/1.05 Fredoka;margin:2mm 0}.card p{margin:0;font-size:15.5px}
+.a{background:#EFFFE3;border:3px solid #58CC02}.a .tag{background:#46A302}.a h2{color:#2F7A00}
+.d{background:#E3F6FF;border:3px solid #1CB0F6}.d .tag{background:#1588C4}.d h2{color:#0F6E9E}
+.e{background:#FFF4E0;border:3px solid #FF9600}.e .tag{background:#D97E00}.e h2{color:#A45F00}
+.sos{position:relative;display:flex;gap:6mm;align-items:center;background:linear-gradient(135deg,#FF3D68,#FF7A1A);color:#fff;border-radius:22px;padding:5mm 7mm;box-shadow:0 5px 0 #C21E4A}
+.sos .ic{width:24mm;height:24mm;flex:none}.sos b{font:700 26px/1.05 Fredoka;display:block}.sos b span{font-size:40px;color:#FFE066}.sos p{margin:2mm 0 0;font-size:14px}
+.pie{position:relative;margin-top:auto;display:flex;gap:5mm;align-items:center;font-size:11px;color:#5B6478}
+.pie img{flex:none}.pie .qr{width:24mm;height:24mm;background:#fff;border-radius:8px;border:2px solid #E1E8F5;padding:2px}
+.pie .logo{width:24mm}.pie b{color:#1F2547}
+</style></head><body><div class="p"><div class="lluvia"></div>
+<div class="top"><div><span class="pill">UNIDAD EDUCATIVA PEDRO VICENTE MALDONADO · RIOBAMBA</span><h1>Cada gota cuenta</h1><p class="sub">Cómo cuidarnos durante las lluvias intensas</p></div><div class="gota" data-ico="lluvia"></div></div>
+<div class="intro">Cuando llueve mucho en poco tiempo, el agua puede acumularse en patios y calles. Cuidarnos también significa conocer nuestro entorno y saber cómo actuar.</div>
+<div class="card a"><div class="ic" data-ico="rejilla"></div><div><span class="tag">ANTES DE LA LLUVIA</span><h2>No botes basura en los sumideros</h2><p>Deposita los residuos en su lugar. Si observas una rejilla obstruida, <b>avisa al personal del colegio</b>. Conoce las rutas y puntos seguros con tu docente.</p></div></div>
+<div class="card d"><div class="ic" data-ico="corredor"></div><div><span class="tag">DURANTE LA LLUVIA</span><h2>Permanece en un lugar seguro</h2><p>Quédate bajo techo, junto a tu grupo y docente, lejos de ventanas durante tormentas. No cruces zonas inundadas ni toques equipos eléctricos mojados. Si el agua aumenta, avisa al docente.</p></div></div>
+<div class="card e"><div class="ic" data-ico="lupa"></div><div><span class="tag">DESPUÉS DE LA LLUVIA</span><h2>Evita las zonas que siguen inundadas</h2><p>Espera la autorización para regresar. Si ves charcos, filtraciones o daños, comunícalos al docente desde un lugar seguro. No te expongas para revisar el sitio.</p></div></div>
+<div class="sos"><div class="ic" data-ico="alerta"></div><div><b>En una emergencia, llama al <span>9-1-1</span></b><p>Consulta las alertas del INAMHI y sigue el plan de emergencia escolar.</p></div></div>
+<div class="pie"><img class="qr" src="../img/qr_pagina.svg" alt="QR"><div><b>Juega y aprende con Brim:</b> rami1-bot.github.io/brim-riobamba<br>Equipo Luminaris · Reto 10 · Hackathon CoAfina 2026. Textos: Joselyn Delgado y equipo Luminaris (CC BY 4.0). Íconos: Brim. Material educativo: no reemplaza el plan escolar ni las alertas oficiales.</div><img class="logo" src="../img/luminaris.jpg" alt="Luminaris"></div>
+</div>
+<script src="../js/iconos.js"></script>
+</body></html>

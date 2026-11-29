@@ -1,0 +1,118 @@
+/* Estilo alineado con la página del equipo (Brim): tarjetas blancas redondeadas,
+   botones con sombra de "tecla", Fredoka para títulos y Nunito para el texto. */
+:root {
+  --ink: #1F2547; --muted: #5B6478; --line: #E1E8F5; --panel: #ffffff; --fondo: #F4F8FD;
+  --blue: #1CB0F6; --blue-d: #1588C4; --green: #58CC02; --green-d: #46A302;
+  --gold: #FFC300; --gold-d: #E0A500; --red: #c8463a; --violeta: #6C4BFF; --violeta-d: #4A2FD6;
+  --agua: #1588C4; --agua-2: #8fd3f7;
+  --sombra-tarjeta: 0 5px 0 rgba(60,45,20,.12), 0 12px 30px rgba(20,40,60,.10);
+  --mandos: 310px; --regla: 200px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { font-family: "Nunito", system-ui, sans-serif; color: var(--ink); background: var(--fondo);
+  display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+h1, h2, .primario, .lectura strong, .cifras dd { font-family: "Fredoka", "Nunito", sans-serif; }
+
+/* Barra superior */
+.placa { background: var(--panel); display: flex; align-items: center; gap: 24px; padding: 12px 24px;
+  border-bottom: 2px solid var(--line); }
+.placa h1 { font-weight: 600; font-size: 22px; line-height: 1.15; }
+.placa p { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.camaras { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.camaras button { font: 700 14px "Nunito", sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--line);
+  border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; box-shadow: 0 3px 0 #CFD8EA;
+  transition: transform .08s; }
+.camaras button:hover { border-color: #c9d6ec; }
+.camaras button:active { transform: translateY(2px); box-shadow: 0 1px 0 #CFD8EA; }
+.camaras button.activo { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 3px 0 var(--blue-d); }
+button:focus-visible, input:focus-visible { outline: 3px solid #ff7a00; outline-offset: 2px; }
+
+main { display: grid; grid-template-columns: var(--mandos) 1fr var(--regla); gap: 14px; padding: 14px; min-height: 0; }
+
+/* Mandos: una tarjeta */
+.mandos { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; box-shadow: var(--sombra-tarjeta);
+  padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+.mandos section { display: flex; flex-direction: column; gap: 12px; }
+h2 { font-size: 17px; font-weight: 600; color: var(--ink); }
+.ayuda { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.etiqueta { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.seg { display: flex; gap: 6px; }
+.seg button { flex: 1; font: 700 13.5px "Nunito", sans-serif; padding: 7px 0; min-height: 38px; background: #fff;
+  border: 2px solid var(--line); border-radius: 12px; cursor: pointer; color: var(--ink); box-shadow: 0 3px 0 #CFD8EA;
+  transition: transform .08s; }
+.seg button:active { transform: translateY(2px); box-shadow: 0 1px 0 #CFD8EA; }
+.seg button.activo { background: var(--violeta); color: #fff; border-color: var(--violeta); box-shadow: 0 3px 0 var(--violeta-d); }
+.deslizador { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 14px; font-weight: 700; gap: 6px; }
+.deslizador output { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--violeta); }
+.deslizador input { width: 100%; min-height: 30px; accent-color: var(--violeta); }
+.interruptor { font-size: 14px; display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; cursor: pointer; }
+.interruptor input { accent-color: var(--red); margin-top: 3px; width: 17px; height: 17px; }
+.supuestos { border-top: 2px dashed var(--line); padding-top: 16px; }
+.primario { font-weight: 600; font-size: 17px; background: var(--green); color: #fff; border: 0; border-radius: 14px;
+  padding: 13px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 0 var(--green-d); transition: transform .08s, filter .15s; }
+.primario:hover { filter: brightness(1.05); }
+.primario:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-d); }
+
+/* Escena 3D: tarjeta grande con el modelo */
+.escena { position: relative; min-height: 0; display: grid; grid-template-rows: 1fr auto auto; background: var(--panel);
+  border: 2px solid var(--line); border-radius: 18px; box-shadow: var(--sombra-tarjeta); overflow: hidden; }
+#lienzo { width: 100%; height: 100%; display: block; background: #d6ecf7; min-height: 0; }
+.lectura { position: absolute; left: 16px; top: 16px; background: #fff; border: 2px solid var(--line); border-radius: 16px;
+  box-shadow: 0 4px 0 #CFD8EA; padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 210px; }
+.lectura .rotulo { font-size: 13px; font-weight: 700; color: var(--muted); }
+.lectura strong { font-size: 44px; font-weight: 700; color: var(--agua); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.lectura #estado { font-size: 14px; font-weight: 700; }
+.lectura.alerta { border-color: #f2c3be; box-shadow: 0 4px 0 #e9a59e; }
+.lectura.alerta strong { color: var(--red); }
+.reloj { position: absolute; right: 16px; top: 16px; font: 700 14px "Nunito", sans-serif; font-variant-numeric: tabular-nums;
+  background: var(--gold); color: #4A3800; padding: 7px 12px; border-radius: 999px; box-shadow: 0 3px 0 var(--gold-d); }
+.cargando { position: absolute; inset: 0; display: grid; place-items: center; font: 600 17px "Fredoka", sans-serif;
+  color: var(--muted); background: #d6ecf7; }
+.cargando[hidden] { display: none; }
+.transporte { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-top: 2px solid var(--line); }
+.t-btn { width: 44px; height: 40px; font-size: 16px; background: var(--blue); color: #fff; border: 0; border-radius: 12px;
+  cursor: pointer; box-shadow: 0 3px 0 var(--blue-d); transition: transform .08s; }
+.t-btn + .t-btn { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: 0 3px 0 #CFD8EA; }
+.t-btn:active { transform: translateY(2px); }
+#tiempo { flex: 1; accent-color: var(--blue); min-height: 30px; }
+.t-lectura { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700; min-width: 96px; text-align: right; color: var(--muted); }
+.velocidad button { padding: 4px 10px; min-height: 34px; }
+.velocidad button.activo { background: var(--gold); color: #4A3800; border-color: var(--gold); box-shadow: 0 3px 0 var(--gold-d); }
+.curva { border-top: 2px solid var(--line); padding: 10px 16px 12px; background: #fff; }
+.curva svg { width: 100%; height: 110px; display: block; cursor: pointer; }
+.curva figcaption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+/* Regla de nivel */
+.regla { background: var(--panel); border: 2px solid var(--line); border-radius: 18px; box-shadow: var(--sombra-tarjeta);
+  padding: 18px 14px; display: flex; flex-direction: column; gap: 16px; }
+.regla .cuerpo { position: relative; flex: 1; min-height: 260px; margin-left: 8px; }
+.marcas { position: absolute; left: 0; top: 0; bottom: 0; width: 58px; background: #EEF4FB; border: 2px solid var(--line);
+  border-radius: 12px; overflow: hidden; }
+.marcas span { position: absolute; left: 0; width: 100%; border-top: 1px solid #c9d6ec; font-size: 11px; font-weight: 700;
+  color: var(--muted); padding-left: 4px; font-variant-numeric: tabular-nums; transform: translateY(-1px); }
+.marcas span.corta { width: 35%; }
+.agua { position: absolute; left: 2px; bottom: 2px; width: 54px; height: 0; border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, var(--agua-2), var(--blue)); opacity: .9; transition: height .12s linear; }
+.umbral { position: absolute; left: -8px; width: 82px; border-top: 3px solid var(--red); }
+.umbral span { position: absolute; left: 86px; top: -10px; font-size: 12px; font-weight: 700; color: var(--red); white-space: nowrap; }
+.cifras { display: flex; flex-direction: column; gap: 10px; }
+.cifras div { border-top: 2px dashed var(--line); padding-top: 6px; }
+.cifras dt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.cifras dd { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+footer { font-size: 12.5px; color: var(--muted); padding: 4px 28px 14px; line-height: 1.5; }
+
+@media (max-width: 980px) {
+  body { display: block; }
+  main { display: flex; flex-direction: column; padding: 10px; gap: 10px; }
+  .escena { grid-template-rows: 46vh auto auto auto; }
+  .lectura { position: static; flex-direction: row; align-items: baseline; gap: 12px; border: 0; border-bottom: 2px solid var(--line);
+    border-radius: 0; box-shadow: none; min-width: 0; }
+  .lectura strong { font-size: 32px; }
+  .transporte { flex-wrap: wrap; padding: 10px 12px; }
+  #tiempo { min-width: 140px; }
+  .escena { order: 1; } .mandos { order: 2; } .regla { order: 3; } .regla .cuerpo { min-height: 200px; }
+  .placa { flex-wrap: wrap; } .camaras { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .agua { transition: none; } * { transition: none !important; } }
