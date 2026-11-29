@@ -1,0 +1,102 @@
+{
+ "sedes": {
+  "centro": {
+   "lluvia": {
+    "en_la_sede": "Medio",
+    "en_300m": {
+     "Seguro": 33.8,
+     "Bajo": 24.2,
+     "Medio": 28.9,
+     "Alto": 13.1
+    }
+   },
+   "deslizamiento": {
+    "en_la_sede": "Seguro",
+    "en_300m": {
+     "Seguro": 100.0,
+     "Bajo": 0.0,
+     "Medio": 0.0,
+     "Alto": 0.0
+    }
+   },
+   "sismo": {
+    "en_la_sede": "Alto",
+    "en_300m": {
+     "Seguro": 19.4,
+     "Bajo": 21.1,
+     "Medio": 33.1,
+     "Alto": 26.4
+    },
+    "nota": "Edificio de 1927 de piedra y ladrillo con entrepiso sobre rieles (deflexión de 6 cm, sobre el límite de la NEC 2015). Riobamba está en la zona sísmica V (Z = 0,40)."
+   },
+   "ceniza": {
+    "en_la_sede": "Medio",
+    "en_300m": {
+     "Seguro": 0,
+     "Bajo": 0,
+     "Medio": 100,
+     "Alto": 0
+    },
+    "nota": "La ceniza cae por igual en todo el barrio; el problema está en el techo de lámina y en las canaletas que bajan a los patios."
+   }
+  }
+ },
+ "escenarios_patios": [
+  {
+   "id": "t2_1h",
+   "nombre": "Aguacero común (1 h, cada 2 años)",
+   "lluvia_mm": 20.2,
+   "volumen_m3": 31.6,
+   "altura_cm": 6.0
+  },
+  {
+   "id": "t10_1h",
+   "nombre": "Aguacero fuerte (1 h, cada 10 años)",
+   "lluvia_mm": 28.1,
+   "volumen_m3": 44.0,
+   "altura_cm": 8.3
+  },
+  {
+   "id": "t50_1h",
+   "nombre": "Aguacero extremo (1 h, cada 50 años)",
+   "lluvia_mm": 39.2,
+   "volumen_m3": 61.3,
+   "altura_cm": 11.6
+  },
+  {
+   "id": "t50_24h",
+   "nombre": "Día extremo (24 h, cada 50 años)",
+   "lluvia_mm": 57.1,
+   "volumen_m3": 89.3,
+   "altura_cm": 16.9
+  }
+ ],
+ "bbox": {
+  "sur": -1.735,
+  "oeste": -78.725,
+  "norte": -1.585,
+  "este": -78.575
+ },
+ "config_sedes": [
+  {
+   "id": "centro",
+   "nombre": "Sede Centro",
+   "direccion": "Primera Constituyente y España, frente al Parque Sucre",
+   "lat": -1.6713,
+   "lon": -78.65,
+   "provisional": false,
+   "fuente_ubicacion": "OpenStreetMap, vía 79140976 (Colegio Nacional Pedro Vicente Maldonado, addr:street «Primera Constituyente y España»); esquina de ambas calles en -1,67131, -78,6505"
+  }
+ ],
+ "colegio": {
+  "rumbo_camara": 39.5,
+  "calles": {
+   "frente": "Primera Constituyente",
+   "fondo": "José Veloz",
+   "izquierda": "España",
+   "derecha": "Juan Larrea"
+  },
+  "largo_m": 70.7,
+  "fondo_m": 47.4
+ }
+}

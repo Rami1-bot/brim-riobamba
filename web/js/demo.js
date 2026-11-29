@@ -29,7 +29,7 @@ const PASOS = {
     ['#e1', 'Juega a calibrar', 'Mueves el factor hasta que ERA5 se parece a la estación. El equipo encontró 0,228.']
   ],
   mapa: [
-    ['.mapa3d-wrap', 'Mapa 3D de seguridad', 'El relieve real y tres peligros alrededor del colegio: agua, incendio de vegetación y calor. Los rombos rojos son los puntos con agua del 17 de noviembre.'],
+    ['.mapa3d-wrap', 'Mapa 3D de seguridad', 'El barrio en 3D con cuatro peligros (lluvia, sismo, ceniza y deslizamiento), las zonas seguras, las rutas de salida al Parque Sucre y el colegio por dentro. Adentro tiene su propio recorrido guiado.'],
     ['#mapSvg', 'Dónde está todo', 'El colegio, su sede norte, la estación ESPOCH a 4,6 km y las celdas de ERA5. Toca cada punto.'],
     ['#mapInfo', 'La información de cada punto', 'Aquí aparecen los datos y la fuente de lo que tocaste en el mapa.']
   ],

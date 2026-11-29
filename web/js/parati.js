@@ -17,7 +17,7 @@
     familia: {nombre: 'Familia o vecino', ico: 'corazon', color: '#FF4B9B', frase: 'Lo esencial en 3 minutos, sin tecnicismos.',
       pasos: [
         ['alerta', 'El mensaje principal', 'Por qué el peligro está en los patios del colegio.', 'colegio', '.mensaje'],
-        ['mapa', 'Mapa 3D de peligros', 'Agua, incendio y calor alrededor del colegio.', 'mapa', '.mapa3d-wrap'],
+        ['mapa', 'Mapa de peligros y zonas seguras', 'Lluvia, sismo, ceniza y a dónde ir para estar a salvo.', 'mapa', '.mapa3d-wrap'],
         ['paraguas', 'Qué hacer en casa y en la calle', 'Antes, durante y después de un aguacero.', 'hacer', '#pasos'],
         ['ruta', 'Punto de encuentro', 'Dónde recoger a los chicos (propuesta: Parque Sucre).', 'juego', null, () => { const b = document.getElementById('mRutas'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }]]},
     personal: {nombre: 'Personal y directivos', ico: 'escoba', color: '#FF9600', frase: 'Qué revisar y cuándo para que el agua no se quede.',

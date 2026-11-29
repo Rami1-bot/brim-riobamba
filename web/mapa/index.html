@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un siglo esperando el agua · Mapa de riesgos y de zonas seguras del Colegio Pedro Vicente Maldonado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,60&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="vendor/maplibre-gl.css" rel="stylesheet">
+<script src="vendor/maplibre-gl.js"></script>
+<script>
+// diagnóstico: index.html?diag escribe errores y estado en la página (para pruebas sin pantalla)
+if(location.search.includes("p3d")) addEventListener("load",()=>{setTimeout(()=>ponerRelieve(false),9000);setTimeout(()=>ponerRelieve(true),14000);});
+if(location.search.includes("diag")){window.__err=[];addEventListener("error",e=>__err.push(String(e.message)));
+  addEventListener("unhandledrejection",e=>__err.push("promesa: "+String(e.reason)));
+  const ce=console.error;console.error=(...a)=>{__err.push(a.map(String).join(" ").slice(0,300));ce(...a);};
+  setTimeout(()=>{const pre=document.createElement("pre");pre.id="diag";
+    const q=l=>{try{return mapa.queryRenderedFeatures({layers:[l]}).length}catch(e){return "x"}};
+    pre.textContent=JSON.stringify({err:__err,ter:mapa.getTerrain(),z:mapa.getZoom(),loaded:mapa.loaded(),
+      filtro:JSON.stringify(mapa.getFilter("int")),centro:mapa.getCenter(),pitch:mapa.getPitch(),cuenta:Object.fromEntries(["zonas","edif","seguras","rutas","recursos","calles-etq","colegio","int","int-muros"].map(l=>[l,q(l)]))});
+    document.body.appendChild(pre);}, +(new URLSearchParams(location.search).get("t")||20000));}
+</script>
+
+<style>
+  :root{
+    --papel:#f4eee2; --papel-2:#ebe3d3; --tinta:#1f2a2c; --tinta-2:#4a5552; --tenue:#7b8480; --filete:#cfc4ad;
+    --terracota:#b5523b; --seguro:#2f8a57; --acento:#1f4f86;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--papel);color:var(--tinta);font:14px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+  #mapa{position:fixed;inset:0}
+  .maplibregl-canvas{outline:none}
+
+  /* ---------- panel: hoja de cuaderno de campo ---------- */
+  #panel{position:fixed;top:14px;left:14px;bottom:14px;width:392px;display:flex;flex-direction:column;z-index:3;
+    background:var(--papel);border:1px solid var(--filete);border-radius:4px;
+    box-shadow:0 1px 0 #fff inset,6px 6px 0 rgba(31,42,44,.08),0 18px 50px rgba(31,42,44,.18);overflow:hidden}
+  #panel::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(120,100,70,.06) 1px,transparent 1.2px);background-size:5px 5px}
+  header{padding:22px 24px 16px;border-bottom:2px solid var(--tinta);position:relative}
+  .sobre{font:500 10.5px/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+  h1{font:650 30px/1.02 "Fraunces",serif;font-variation-settings:"SOFT" 60,"opsz" 96;margin:10px 0 8px;letter-spacing:-.015em;color:var(--tinta)}
+  .bajada{font:400 14px/1.35 "Fraunces",serif;font-variation-settings:"SOFT" 60;color:var(--tinta-2);margin:0}
+  #cuerpo{overflow:auto;padding:4px 24px 22px;flex:1;position:relative;scrollbar-width:thin;scrollbar-color:var(--filete) transparent}
+  h2{font:500 10.5px/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin:22px 0 10px;
+    display:flex;gap:10px;align-items:center}
+  h2::after{content:"";flex:1;border-top:1px dashed var(--filete)}
+
+  /* pestañas de vista */
+  .vistas{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--tinta);border-radius:3px;margin-top:16px;overflow:hidden}
+  .vistas button{all:unset;cursor:pointer;text-align:center;padding:9px 6px;font:500 12px "DM Mono";letter-spacing:.06em;text-transform:uppercase}
+  .vistas button+button{border-left:1.5px solid var(--tinta)}
+  .vistas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+
+  /* peligros: fichas tipo etiqueta */
+  .peligros{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .peligros button{all:unset;cursor:pointer;position:relative;padding:11px 12px 10px 44px;border:1px solid var(--filete);border-radius:3px;background:#fbf8f1;transition:transform .15s,box-shadow .15s}
+  .peligros button:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--filete)}
+  .peligros button svg{position:absolute;left:11px;top:12px;width:24px;height:24px;color:var(--c)}
+  .peligros button b{display:block;font:650 14.5px/1.15 "Fraunces";font-variation-settings:"SOFT" 60}
+  .peligros button small{display:block;font:500 9.5px/1.3 "DM Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--tenue);margin-top:3px}
+  .peligros button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fbf8f1);box-shadow:3px 3px 0 var(--c)}
+
+  /* ficha */
+  #ficha{margin-top:14px;padding:14px 16px;border:1px solid var(--filete);background:#fbf8f1;border-radius:3px;position:relative}
+  #ficha .k{font:500 10px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+  #ficha .nivel{font:650 32px/1 "Fraunces";font-variation-settings:"SOFT" 60;margin:4px 0 2px}
+  #ficha p{margin:8px 0 0;font-size:13px;color:var(--tinta-2)}
+  #ficha p b{color:var(--tinta)}
+  .barra{display:flex;height:10px;border:1px solid var(--tinta);margin:12px 0 5px;background:#fff}
+  .barra i{display:block;height:100%;transition:width .5s}
+  .barra-ley{display:flex;justify-content:space-between;font:500 10px "DM Mono";color:var(--tenue)}
+  .dato{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:10px;font-size:12.5px;color:var(--tinta-2)}
+  .dato b{font:650 15px "Fraunces";color:var(--tinta);text-align:right}
+
+  /* escenarios de los patios */
+  #escenarios{display:none}
+  .rango{width:100%;accent-color:var(--acento)}
+  .esc{display:flex;justify-content:space-between;align-items:baseline}
+  .esc .cm{font:650 34px/1 "Fraunces";color:#1f4f86}
+  .esc .cm small{font:500 12px "DM Mono";color:var(--tenue);margin-left:4px}
+  .esc-n{font-size:12.5px;color:var(--tinta-2)}
+  .vaso{height:60px;border:1.5px solid var(--tinta);border-top:none;position:relative;overflow:hidden;margin-top:10px;background:
+    repeating-linear-gradient(0deg,transparent 0 14px,rgba(31,42,44,.12) 14px 15px)}
+  .vaso .agua{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,#1f4f86 0 2px,#4a90b8 2px 6px);opacity:.85;transition:height .5s}
+  .vaso .marca{position:absolute;right:6px;font:500 10px "DM Mono";color:var(--tinta-2)}
+
+  /* plantas (vista interior) */
+  #plantas{display:none;grid-template-columns:repeat(3,1fr);gap:6px}
+  #plantas button{all:unset;cursor:pointer;text-align:center;padding:8px 4px;border:1px solid var(--filete);border-radius:3px;font:500 11px "DM Mono";letter-spacing:.04em;background:#fbf8f1}
+  #plantas button[aria-pressed=true]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+
+  /* leyenda */
+  .ley{display:grid;gap:8px}
+  .ley div{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;font-size:12.5px;color:var(--tinta-2)}
+  .ley i{display:block;height:18px;border:1px solid rgba(31,42,44,.45);border-radius:2px;margin-top:1px}
+  .ley b{color:var(--tinta)}
+
+  /* interruptores dibujados */
+  .capas{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .capas label{display:flex;gap:9px;align-items:center;font-size:12.5px;cursor:pointer;padding:5px 0;color:var(--tinta-2)}
+  .capas input{appearance:none;margin:0;width:28px;height:15px;border:1.5px solid var(--tinta);border-radius:10px;position:relative;flex:none;cursor:pointer;background:#fff;transition:background .2s}
+  .capas input::after{content:"";position:absolute;top:1.5px;left:2px;width:9px;height:9px;border-radius:50%;background:var(--tinta);transition:left .2s}
+  .capas input:checked{background:var(--c,var(--tinta))}
+  .capas input:checked::after{left:14px;background:#fff}
+
+  .lista{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--tinta-2)}
+  .lista li{padding:5px 0 5px 22px;position:relative;border-bottom:1px dotted var(--filete)}
+  .lista li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border:1.5px solid var(--tinta);border-radius:2px}
+  .nota{font-size:11.5px;color:var(--tenue);line-height:1.5}
+  .nota b{color:var(--tinta-2)}
+  .descargas{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .descargas a{font:500 10.5px "DM Mono";color:var(--tinta);text-decoration:none;border:1px solid var(--tinta);padding:5px 7px;border-radius:2px;background:#fbf8f1}
+  .descargas a:hover{background:var(--tinta);color:var(--papel)}
+
+  /* controles propios del mapa */
+  #controles{position:fixed;right:16px;top:16px;display:flex;flex-direction:column;gap:8px;z-index:3}
+  #controles button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;background:var(--papel);border:1.5px solid var(--tinta);border-radius:3px;box-shadow:3px 3px 0 rgba(31,42,44,.18);font:500 12px "DM Mono"}
+  #controles button:hover{background:#fff}
+  #controles button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+  #rosa svg{transition:transform .2s}
+  #escala{position:fixed;right:16px;bottom:16px;z-index:3;text-align:right;font:500 10px "DM Mono";color:var(--tinta-2)}
+  #escala .creditos{max-width:420px;margin-top:6px;color:var(--tenue)}
+  #escala b{display:block;font:650 20px "Fraunces";color:var(--tinta)}
+
+  #cargando{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--papel);z-index:9;transition:opacity .8s;font:500 11px "DM Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+  #cargando.listo{opacity:0;pointer-events:none}
+  #cargando svg{width:64px;height:64px}
+  #cargando path{stroke-dasharray:180;stroke-dashoffset:180;animation:dibuja 1.6s ease-in-out infinite}
+  @keyframes dibuja{50%{stroke-dashoffset:0}100%{stroke-dashoffset:-180}}
+
+  /* marcadores */
+  .sede{width:26px;height:26px;position:relative}
+  .sede .n{position:absolute;inset:6px;background:var(--terracota);border:2px solid var(--papel);border-radius:50%;box-shadow:0 0 0 1.5px var(--tinta)}
+  .sede .o{position:absolute;inset:0;border:1.5px solid var(--terracota);border-radius:50%;animation:onda 2.6s ease-out infinite}
+  @keyframes onda{from{transform:scale(.5);opacity:1}to{transform:scale(2.6);opacity:0}}
+  .sede .e{position:absolute;left:30px;top:-2px;white-space:nowrap;font:650 14px "Fraunces";color:var(--tinta);text-shadow:0 0 3px var(--papel),0 0 6px var(--papel),0 0 10px var(--papel)}
+  .sede .e small{display:block;font:500 9.5px "DM Mono";letter-spacing:.08em;color:var(--tinta-2)}
+  .reporte{width:16px;height:16px;transform:rotate(45deg);background:#fff;border:2px solid #1f4f86;box-shadow:2px 2px 0 rgba(31,42,44,.3)}
+  .reporte::after{content:"";position:absolute;inset:3px;background:#1f4f86}
+
+  .maplibregl-popup-content{background:var(--papel);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:3px;padding:14px 16px 12px;box-shadow:4px 4px 0 rgba(31,42,44,.18);font-size:12.5px;max-width:300px}
+  .maplibregl-popup-tip{border-top-color:var(--tinta)!important;border-bottom-color:var(--tinta)!important}
+  .maplibregl-popup-close-button{color:var(--tinta);font-size:18px;right:6px;top:4px}
+  .pk{font:500 9.5px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);margin-top:8px}
+  .pt{font:650 17px/1.15 "Fraunces";margin:2px 0 6px}
+  .pn{display:inline-block;font:500 10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;color:#fff;border-radius:2px}
+
+  @media (max-width:780px){
+    #panel{top:auto;left:6px;right:6px;bottom:6px;width:auto;max-height:55vh}
+    h1{font-size:23px}#escala{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="mapa" role="application" aria-label="Mapa de riesgos y zonas seguras"></div>
+<div id="cargando">
+  <svg viewBox="0 0 64 64" fill="none" stroke="#1f2a2c" stroke-width="2"><path d="M4 48c8-6 12-18 20-18s10 10 16 10 10-16 20-22"/><path d="M4 56h56" stroke-dasharray="3 4"/></svg>
+  <span>Dibujando el relieve…</span>
+</div>
+
+<aside id="panel">
+  <header>
+    <div class="sobre">CoAfina 2026 · Reto 10 · Equipo Luminaris</div>
+    <h1>Un siglo esperando el agua</h1>
+    <p class="bajada">Mapa de riesgos y de zonas seguras del Colegio Pedro Vicente Maldonado y sus alrededores</p>
+    <div class="vistas" id="vistas">
+      <button data-v="barrio" aria-pressed="true">El barrio</button>
+      <button data-v="dentro" aria-pressed="false">Dentro del colegio</button>
+    </div>
+  </header>
+  <div id="cuerpo">
+    <h2>Peligro</h2>
+    <div class="peligros" id="peligros"></div>
+
+    <div id="plantas-caja"><h2 id="plantas-t" style="display:none">Planta</h2>
+      <div id="plantas">
+        <button data-pl="baja" aria-pressed="true">Planta baja</button>
+        <button data-pl="alta" aria-pressed="false">Pisos 2 y 3</button>
+        <button data-pl="techo" aria-pressed="false">Techo</button>
+      </div></div>
+
+    <div id="ficha" aria-live="polite"></div>
+
+    <div id="escenarios">
+      <h2>Agua en los patios</h2>
+      <input class="rango" type="range" id="esc" min="0" max="3" step="1" value="1" aria-label="Escenario de lluvia">
+      <div class="esc"><div class="cm" id="esc-cm"></div><div class="nota" id="esc-mm"></div></div>
+      <div class="esc-n" id="esc-n"></div>
+      <div class="vaso"><div class="agua" id="vaso-agua"></div><span class="marca" style="bottom:2px">0 cm</span><span class="marca" style="bottom:43px">15 cm</span></div>
+      <p class="nota">Con el desagüe tapado. Lluvia de las curvas IDF del INAMHI (estación Riobamba-ESPOCH, M1036) sobre los 1.563 m² que drenan a los dos patios (informe, tabla 18). En la vista del barrio, la altura del agua está exagerada 40 veces para que se vea.</p>
+    </div>
+
+    <h2>Leyenda</h2>
+    <div class="ley" id="leyenda"></div>
+
+    <h2>Capas</h2>
+    <div class="capas" id="capas">
+      <label style="--c:var(--seguro)"><input type="checkbox" id="t-seguras" checked> Zonas seguras</label>
+      <label style="--c:var(--seguro)"><input type="checkbox" id="t-rutas" checked> Rutas de salida</label>
+      <label style="--c:#b3261e"><input type="checkbox" id="t-recursos" checked> Hospitales y bomberos</label>
+      <label><input type="checkbox" id="t-edif" checked> Edificios</label>
+      <label><input type="checkbox" id="t-curvas" checked> Curvas de nivel</label>
+      <label style="--c:#1f4f86"><input type="checkbox" id="t-flujo" checked> Escurrimiento</label>
+      <label style="--c:#1f4f86"><input type="checkbox" id="t-rep" checked> 17 de noviembre</label>
+    </div>
+
+    <div id="pendientes" style="display:none">
+      <h2>Falta confirmar con el colegio</h2>
+      <ul class="lista">
+        <li>Plan Institucional de Reducción de Riesgos: puntos de encuentro y rutas oficiales.</li>
+        <li>Ubicación de extintores, botiquín, alarma y tablero eléctrico.</li>
+        <li>Desagües de los patios: dónde están y cuándo se limpian.</li>
+        <li>Uso actual de cada aula; dónde están la piscina y el teatro.</li>
+        <li>Llaves de gas de laboratorios y bar.</li>
+      </ul>
+    </div>
+
+    <h2>Datos y fuentes</h2>
+    <p class="nota" id="fuentes"></p>
+    <div class="descargas" id="descargas"></div>
+  </div>
+</aside>
+
+<div id="controles">
+  <button id="z-mas" title="Acercar" aria-label="Acercar">＋</button>
+  <button id="z-menos" title="Alejar" aria-label="Alejar">－</button>
+  <button id="rosa" title="Orientar con la fachada abajo" aria-label="Orientar"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l3 10h-6z" fill="#b5523b"/><path d="M12 22l-3-10h6z" fill="#1f2a2c"/><text x="12" y="10" font-size="0"/></svg></button>
+  <button id="b-3d" title="Relieve en 3D" aria-pressed="true">3D</button>
+</div>
+<div id="escala"><b id="e-titulo">Riobamba</b><span id="e-coord"></span><div class="creditos">Relieve: Copernicus GLO-30 · Edificios: Overture Maps (OSM, Google, Microsoft) · Calles: © OpenStreetMap</div></div>
+
+<script>
+// ------------------------------------------------------------------ definición de peligros
+const PEL = {
+  lluvia:{nombre:"Lluvia intensa e inundación", corto:"Lluvia intensa", origen:"El peligro del informe",
+    col:["#3d8a5c","#a9cfdc","#4a90b8","#1f4f86"], op:[0.0,0.42,0.55,0.66],
+    ico:'<path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/><path d="M5 21l1.5-2M10 22l1.5-2M15 21l1.5-2"/>',
+    ley:["Terreno alto: el agua se va","Algo de agua en la calzada","El agua de las calles vecinas pasa o se estanca","Zona baja, cauce o depresión: aquí se junta"]},
+  sismo:{nombre:"Sismo", corto:"Sismo", origen:"Riobamba, zona sísmica V",
+    col:["#3d8a5c","#e8c35a","#d9733a","#a8322a"], op:[0.45,0.45,0.55,0.62],
+    ico:'<path d="M2 12h4l2-6 3 12 3-9 2 3h6"/>',
+    ley:["Espacio abierto lejos de fachadas","Avenida ancha: ruta de paso","Calle angosta entre fachadas","Franja de caída junto a las fachadas"]},
+  ceniza:{nombre:"Caída de ceniza volcánica", corto:"Ceniza volcánica", origen:"Sangay y Tungurahua",
+    col:["#3d8a5c","#c9c3b8","#8f877c","#5b544c"], op:[0,0.2,0.16,0.4],
+    ico:'<path d="M3 20l6-11 3 4 2-3 7 10z"/><path d="M11 6c0-2 2-2 2-4M14 6c1-1 3-1 3-3"/>',
+    ley:["—","—","Todo el barrio por igual: depende del viento","—"]},
+  deslizamiento:{nombre:"Deslizamiento de tierra", corto:"Deslizamiento", origen:"SITREP n.º 6 (informe)",
+    col:["#3d8a5c","#dcc496","#b8814a","#7c3f1f"], op:[0,0.42,0.55,0.66],
+    ico:'<path d="M3 20h18L9 6z"/><path d="M13 13l3 2M15 10l2 1"/>',
+    ley:["Terreno plano","Pendiente suave","Pendiente fuerte","Ladera empinada junto a quebrada"]},
+};
+const NIV = ["Seguro","Bajo","Medio","Alto"];
+const NO = ["==",["get","tipo"],"__ninguno__"];
+const E = {vista:"barrio", pel:"lluvia", planta:"baja", esc:1, res:null, zonas:{}, relieve:true};
+window.E=E;
+const num=(x,d=1)=>Number(x).toLocaleString("es-EC",{minimumFractionDigits:d,maximumFractionDigits:d});
+const BASE=location.href.replace(/[^/]*([?#].*)?$/,"");
+
+// ------------------------------------------------------------------ mapa
+const mapa = new maplibregl.Map({
+  container:"mapa", attributionControl:false, antialias:true, maxPitch:75,
+  style:{version:8, glyphs:BASE+"fonts/{fontstack}/{range}.pbf", sources:{},
+    layers:[{id:"fondo",type:"background",paint:{"background-color":"#efe8da"}}]},
+  center:[-78.6500,-1.6713], zoom:15.4, pitch:50, bearing:39.5,
+});
+
+function patron(nombre,color,tipo,fondo=null,tam=12){
+  const c=document.createElement("canvas");c.width=c.height=tam;const x=c.getContext("2d");
+  if(fondo){x.fillStyle=fondo;x.fillRect(0,0,tam,tam);}
+  x.strokeStyle=color;x.fillStyle=color;x.lineWidth=1.3;
+  if(tipo==="diag"){x.beginPath();x.moveTo(-2,tam+2);x.lineTo(tam+2,-2);x.moveTo(-2,2);x.lineTo(2,-2);x.moveTo(tam-2,tam+2);x.lineTo(tam+2,tam-2);x.stroke();}
+  if(tipo==="cruz"){x.beginPath();x.moveTo(tam/2,3);x.lineTo(tam/2,tam-3);x.moveTo(3,tam/2);x.lineTo(tam-3,tam/2);x.stroke();}
+  if(tipo==="punto"){for(let i=0;i<5;i++){x.beginPath();x.arc((i*7.3)%tam,(i*4.9+2)%tam,0.9,0,7);x.fill();}}
+  mapa.addImage(nombre,x.getImageData(0,0,tam,tam),{pixelRatio:1});
+}
+function flecha(){
+  const t=24,c=document.createElement("canvas");c.width=c.height=t;const x=c.getContext("2d");
+  x.fillStyle="#1d6b42";x.strokeStyle="#f4eee2";x.lineWidth=2;x.beginPath();x.moveTo(4,5);x.lineTo(20,12);x.lineTo(4,19);x.lineTo(8,12);x.closePath();x.stroke();x.fill();
+  mapa.addImage("flecha",x.getImageData(0,0,t,t),{pixelRatio:2});
+}
+function circulo(lon,lat,r=300,n=96){const c=[];for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;
+  c.push([lon+r*Math.cos(a)/(111320*Math.cos(lat*Math.PI/180)),lat+r*Math.sin(a)/110574]);}
+  return {type:"Feature",geometry:{type:"Polygon",coordinates:[c]},properties:{}};}
+const vacio={type:"FeatureCollection",features:[]};
+const json=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();});
+
+mapa.on("load", async ()=>{
+  const res = E.res = await json("data/resumen.json");
+  const bb=res.bbox, sede=res.config_sedes[0];
+  E.rumbo=res.colegio.rumbo_camara;
+  patron("p-alto","rgba(255,255,255,.75)","diag"); patron("p-seguro","#1d6b42","cruz",null,14);
+  patron("p-ceniza","#4b4540","punto",null,8); flecha();
+
+  mapa.addSource("dem",{type:"raster-dem",tiles:[BASE+"terrain/{z}/{x}/{y}.png"],tileSize:256,encoding:"terrarium",minzoom:9,maxzoom:14,bounds:[bb.oeste,bb.sur,bb.este,bb.norte]});
+  mapa.addSource("relieve",{type:"image",url:"img/relieve.png",coordinates:[[bb.oeste,bb.norte],[bb.este,bb.norte],[bb.este,bb.sur],[bb.oeste,bb.sur]]});
+  const S=(id,f)=>mapa.addSource(id,{type:"geojson",data:"data/"+f+".geojson"});
+  ["curvas","manzanas","calzadas","calles","quebradas","escurrimiento","edificios","colegio","patios",
+   "zonas_seguras","rutas","recursos","volcanes","interior","interior_muros"].forEach(n=>S(n,n));
+  mapa.addSource("zonas",{type:"geojson",data:vacio});
+  mapa.addSource("radio",{type:"geojson",data:circulo(sede.lon,sede.lat)});
+  mapa.addSource("int-etq",{type:"geojson",data:vacio});
+
+  const L=(o)=>mapa.addLayer(o);
+  L({id:"relieve",type:"raster",source:"relieve",paint:{"raster-fade-duration":0,"raster-resampling":"linear"}});
+  L({id:"manzanas",type:"fill",source:"manzanas",minzoom:13.5,paint:{"fill-color":"#efe6d2","fill-opacity":["interpolate",["linear"],["zoom"],13.5,0,15,0.78]}});
+  L({id:"calzadas",type:"fill",source:"calzadas",minzoom:13.5,paint:{"fill-color":"#fbf8f0","fill-opacity":["interpolate",["linear"],["zoom"],13.5,0,15,0.95]}});
+  L({id:"calzadas-borde",type:"line",source:"calzadas",minzoom:15,paint:{"line-color":"#bfb196","line-width":0.8}});
+  L({id:"curvas",type:"line",source:"curvas",paint:{"line-color":"#8a6e4b","line-opacity":["case",["==",["get","maestra"],1],0.55,0.28],
+    "line-width":["case",["==",["get","maestra"],1],1.1,0.5]}});
+  L({id:"quebradas",type:"line",source:"quebradas",paint:{"line-color":"#3f7fa8","line-width":1.3,"line-opacity":0.7}});
+  // zonas del peligro elegido
+  L({id:"zonas",type:"fill",source:"zonas",paint:{"fill-color":"#000","fill-opacity":0.4}});
+  L({id:"zonas-trama",type:"fill",source:"zonas",filter:["==",["get","nivel_num"],3],paint:{"fill-pattern":"p-alto","fill-opacity":0.55}});
+  L({id:"zonas-borde",type:"line",source:"zonas",filter:[">=",["get","nivel_num"],2],paint:{"line-color":"#1f2a2c","line-width":0.6,"line-opacity":0.35}});
+  L({id:"ceniza",type:"fill",source:"zonas",filter:["==",["get","peligro"],"ceniza"],paint:{"fill-pattern":"p-ceniza","fill-opacity":0.55}});
+  L({id:"flujo",type:"line",source:"escurrimiento",layout:{"line-cap":"round"},
+    paint:{"line-color":"#1f4f86","line-opacity":0.8,"line-dasharray":[0,4,3],"line-width":["interpolate",["linear"],["get","orden"],1,0.8,3,2.4]}});
+  // zonas seguras y rutas
+  L({id:"seguras",type:"fill",source:"zonas_seguras",filter:["==",["get","tipo"],"punto_encuentro"],paint:{"fill-color":"#3d8a5c","fill-opacity":0.28}});
+  L({id:"seguras-trama",type:"fill",source:"zonas_seguras",filter:["==",["get","tipo"],"punto_encuentro"],paint:{"fill-pattern":"p-seguro","fill-opacity":0.55}});
+  L({id:"seguras-borde",type:"line",source:"zonas_seguras",filter:["==",["get","tipo"],"punto_encuentro"],paint:{"line-color":"#1d6b42","line-width":1.6,"line-dasharray":[3,1.5]}});
+  L({id:"alto-lluvia",type:"line",source:"zonas_seguras",filter:["==",["get","tipo"],"terreno_alto"],paint:{"line-color":"#1d6b42","line-width":1,"line-opacity":0.5,"line-dasharray":[1,2]}});
+  L({id:"rutas-casco",type:"line",source:"rutas",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#f4eee2","line-width":7}});
+  L({id:"rutas",type:"line",source:"rutas",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#1d6b42","line-width":3.2}});
+  L({id:"rutas-flecha",type:"symbol",source:"rutas",layout:{"symbol-placement":"line","symbol-spacing":40,"icon-image":"flecha","icon-size":0.9,"icon-allow-overlap":true}});
+  L({id:"radio",type:"line",source:"radio",paint:{"line-color":"#1f2a2c","line-width":1,"line-opacity":0.5,"line-dasharray":[2,3]}});
+  // edificios
+  L({id:"edif-huella",type:"line",source:"edificios",minzoom:15,paint:{"line-color":"#9c8f78","line-width":0.5}});
+  L({id:"edif",type:"fill-extrusion",source:"edificios",minzoom:14,paint:{
+    "fill-extrusion-color":["interpolate",["linear"],["get","h"],3,"#e9e0cc",7,"#ddd1b8",12,"#cbbd9f",25,"#b4a586"],
+    "fill-extrusion-height":["get","h"],"fill-extrusion-opacity":0.9,"fill-extrusion-vertical-gradient":true}});
+  L({id:"colegio",type:"fill-extrusion",source:"colegio",paint:{"fill-extrusion-color":"#b5523b","fill-extrusion-height":15,"fill-extrusion-opacity":0.95}});
+  L({id:"patios-agua",type:"fill-extrusion",source:"patios",paint:{"fill-extrusion-color":"#2f6fa8","fill-extrusion-opacity":0.9,"fill-extrusion-height":["*",["get","cm_t10_1h"],0.4]}});
+  // interior
+  L({id:"int",type:"fill",source:"interior",filter:NO,paint:{"fill-color":"#ccc","fill-opacity":0.9}});
+  L({id:"int-trama",type:"fill",source:"interior",filter:NO,paint:{"fill-pattern":"p-alto","fill-opacity":0.5}});
+  L({id:"int-muros",type:"fill-extrusion",source:"interior_muros",filter:NO,paint:{"fill-extrusion-color":"#3b3a36","fill-extrusion-height":3.2,"fill-extrusion-opacity":0.85}});
+  L({id:"int-ruta-casco",type:"line",source:"interior",filter:NO,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#f4eee2","line-width":8}});
+  L({id:"int-ruta",type:"line",source:"interior",filter:NO,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#1d6b42","line-width":4}});
+  L({id:"int-ruta-flecha",type:"symbol",source:"interior",filter:NO,layout:{"symbol-placement":"line","symbol-spacing":36,"icon-image":"flecha","icon-size":1.1,"icon-allow-overlap":true}});
+  L({id:"int-etq",type:"symbol",source:"int-etq",layout:{"text-field":["get","nombre"],"text-font":["Noto Sans Medium"],"text-size":["interpolate",["linear"],["zoom"],18.5,9,20.5,13],
+    "text-max-width":7,"text-allow-overlap":false},paint:{"text-color":"#1f2a2c","text-halo-color":"rgba(244,238,226,.9)","text-halo-width":1.4}});
+  L({id:"int-puntos",type:"circle",source:"interior",filter:NO,paint:{"circle-radius":7,"circle-color":["match",["get","tipo"],"salida","#1d6b42","bajante","#1f4f86","#555"],"circle-stroke-color":"#f4eee2","circle-stroke-width":2}});
+  L({id:"int-puntos-etq",type:"symbol",source:"interior",filter:NO,layout:{"text-field":["get","nombre"],"text-font":["Noto Sans Medium"],"text-size":12,"text-offset":[0,1.3],"text-anchor":"top"},
+    paint:{"text-color":["match",["get","tipo"],"salida","#1d6b42","#1f4f86"],"text-halo-color":"#f4eee2","text-halo-width":1.6}});
+  // rótulos y recursos
+  L({id:"calles-etq",type:"symbol",source:"calles",minzoom:15.2,filter:["!=",["get","nombre"],""],layout:{"symbol-placement":"line","text-field":["get","nombre"],
+    "text-font":["Noto Sans Italic"],"text-size":["interpolate",["linear"],["zoom"],15,10,18,13],"symbol-spacing":260,"text-letter-spacing":0.04},
+    paint:{"text-color":"#4a5552","text-halo-color":"#fbf8f0","text-halo-width":1.6}});
+  L({id:"seguras-etq",type:"symbol",source:"zonas_seguras",minzoom:14.5,filter:["all",["==",["get","tipo"],"punto_encuentro"],[">",["get","area_m2"],600]],
+    layout:{"text-field":["format",["upcase",["get","nombre"]],{"font-scale":0.95},"\n",{},["concat","punto de encuentro · ",["to-string",["get","personas"]]," personas"],{"font-scale":0.75}],
+      "text-font":["Noto Sans Medium"],"text-size":12,"text-max-width":12,"text-letter-spacing":0.05},
+    paint:{"text-color":"#1d6b42","text-halo-color":"#f4eee2","text-halo-width":1.8}});
+  L({id:"recursos",type:"circle",source:"recursos",minzoom:13.5,paint:{"circle-radius":["interpolate",["linear"],["zoom"],14,6,18,10],
+    "circle-color":["match",["get","tipo"],"hospital","#b3261e","salud","#d0665a","bomberos","#e07a1f","policia","#2f4f86","#555"],"circle-stroke-color":"#f4eee2","circle-stroke-width":2}});
+  L({id:"recursos-letra",type:"symbol",source:"recursos",minzoom:13.5,layout:{"text-field":["match",["get","tipo"],"hospital","H","salud","+","bomberos","B","policia","P",""],
+    "text-font":["Noto Sans Medium"],"text-size":["interpolate",["linear"],["zoom"],14,9,18,13],"text-allow-overlap":true},paint:{"text-color":"#fff"}});
+  L({id:"recursos-etq",type:"symbol",source:"recursos",minzoom:15.5,filter:["any",["!=",["get","tipo"],"salud"],[">=",["zoom"],17.5]],layout:{"text-field":["get","nombre"],"text-font":["Noto Sans Medium"],"text-size":11,"text-offset":[0,1.2],"text-anchor":"top","text-max-width":10},
+    paint:{"text-color":"#7a2a20","text-halo-color":"#f4eee2","text-halo-width":1.5}});
+  L({id:"volcan-linea",type:"line",source:"volcanes",filter:["==",["get","tipo"],"linea"],paint:{"line-color":"#5b544c","line-width":1.4,"line-dasharray":[4,3]}});
+  L({id:"volcan",type:"symbol",source:"volcanes",filter:["==",["get","tipo"],"volcan"],layout:{"text-field":["concat","Volcán ",["get","nombre"],"\n",["to-string",["get","distancia_km"]]," km"],"text-font":["Noto Sans Medium"],"text-size":13,"text-allow-overlap":true},
+    paint:{"text-color":"#3b342e","text-halo-color":"#f4eee2","text-halo-width":2}});
+
+  ponerRelieve(true,false);
+  pintarPeligros(); ponerMarcadores(res); etiquetasInterior(); enlazar(); pintarFuentes();
+  const q=new URLSearchParams(location.search);
+  if(q.get("planta")){E.planta=q.get("planta");document.querySelectorAll("#plantas button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pl===E.planta));}
+  if(q.get("relieve")==="no") ponerRelieve(false,false);
+  await cambiarPeligro(PEL[q.get("pel")]?q.get("pel"):"lluvia");
+  if(q.get("vista")==="dentro") cambiarVista("dentro",false); else if(q.get("pel")!=="ceniza") irAlColegio(false);
+  const listo=()=>document.getElementById("cargando").classList.add("listo");
+  mapa.once("idle",listo); setTimeout(listo,6000);
+});
+
+// ------------------------------------------------------------------ relieve 3D: se baja la exageración, nunca se quita el terreno
+function ponerRelieve(on,animar=true){
+  // nunca se quita el terreno (quitarlo y volverlo a poner deja el mapa en negro): solo cambia su exageración
+  E.relieve=on; document.getElementById("b-3d").setAttribute("aria-pressed",on);
+  const z=mapa.getZoom(), c=mapa.getCenter();
+  mapa.setTerrain({source:"dem",exaggeration:on?1.6:0});
+  mapa.jumpTo({center:c,zoom:z});
+  if(animar&&E.vista==="barrio") mapa.easeTo({pitch:on?50:0,duration:700});
+}
+
+// ------------------------------------------------------------------ peligros
+function pintarPeligros(){
+  document.getElementById("peligros").innerHTML=Object.entries(PEL).map(([k,p])=>
+    `<button data-p="${k}" style="--c:${p.col[3]}" aria-pressed="${k===E.pel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${p.ico}</svg><b>${p.corto}</b><small>${p.origen}</small></button>`).join("");
+}
+async function cambiarPeligro(p){
+  E.pel=p; const P=PEL[p];
+  document.querySelectorAll("#peligros button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p));
+  document.documentElement.style.setProperty("--acento",P.col[3]);
+  if(!E.zonas[p]) E.zonas[p]=await json(`data/zonas_${p}.geojson`);
+  mapa.getSource("zonas").setData(E.zonas[p]);
+  mapa.setPaintProperty("zonas","fill-color",["match",["get","nivel_num"],0,P.col[0],1,P.col[1],2,P.col[2],P.col[3]]);
+  mapa.setPaintProperty("zonas","fill-opacity",p==="ceniza"?0.12:["match",["get","nivel_num"],0,P.op[0],1,P.op[1],2,P.op[2],P.op[3]]);
+  const vis=(ids,on)=>ids.forEach(l=>mapa.setLayoutProperty(l,"visibility",on?"visible":"none"));
+  vis(["flujo"],p==="lluvia"&&chk("t-flujo")&&E.vista==="barrio");
+  vis(["patios-agua"],p==="lluvia"&&E.vista==="barrio");
+  vis(["volcan","volcan-linea"],p==="ceniza");
+  vis(["zonas-trama"],p!=="ceniza");
+  document.getElementById("escenarios").style.display=p==="lluvia"?"block":"none";
+  if(p==="ceniza"&&E.vista==="barrio") mapa.flyTo({center:[-78.52,-1.74],zoom:9.1,pitch:30,bearing:0,padding:{left:document.body.classList.contains("g-sin-panel")||innerWidth<780?0:400,bottom:70},duration:2400});
+  else if(E.vista==="barrio"&&mapa.getZoom()<12) irAlColegio();
+  pintarInterior(); pintarLeyenda(); pintarFicha();
+}
+const chk=id=>document.getElementById(id).checked;
+
+function pintarLeyenda(){
+  const P=PEL[E.pel]; let h="";
+  if(E.pel==="ceniza") h+=`<div><i style="background:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%228%22><circle cx=%222%22 cy=%223%22 r=%221%22 fill=%22%234b4540%22/></svg>');background-color:#ebe5da"></i><span><b>Todo el barrio.</b> La ceniza cae parejo; el viento decide cuánta.</span></div>
+    <div><i style="border:none;border-top:2px dashed #5b544c;height:0;margin-top:9px"></i><span><b>Volcanes activos</b> y su distancia al colegio.</span></div>`;
+  else [3,2,1,0].forEach(k=>{ if(E.vista==="barrio"&&k===0&&E.pel!=="sismo") return;
+    const tr=k===3?`,repeating-linear-gradient(135deg,rgba(255,255,255,.7) 0 1.5px,transparent 1.5px 6px)`:"";
+    h+=`<div><i style="background:linear-gradient(${P.col[k]},${P.col[k]})${tr};opacity:${E.vista==="dentro"?1:Math.min(1,P.op[k]+0.3)}"></i><span><b>${NIV[k]}.</b> ${E.vista==="dentro"?LEYI[E.pel][k]:P.ley[k]}</span></div>`;});
+  h+=`<div><i style="background:repeating-linear-gradient(0deg,transparent 0 5px,#1d6b42 5px 6.5px),repeating-linear-gradient(90deg,transparent 0 5px,#1d6b42 5px 6.5px);background-color:#cfe3d4;border:1.5px dashed #1d6b42"></i><span><b>Zona segura.</b> Punto de encuentro: espacio abierto, lejos de fachadas.</span></div>
+     <div><i style="border:none;height:0;border-top:3.5px solid #1d6b42;margin-top:8px"></i><span><b>Ruta de salida</b> hacia el punto de encuentro.</span></div>`;
+  if(E.vista==="barrio") h+=`<div><i style="background:#b3261e;border-radius:50%;width:16px;height:16px;margin-left:8px"></i><span><b>H</b> hospital, <b>+</b> salud, <b>B</b> bomberos, <b>P</b> policía.</span></div>`;
+  document.getElementById("leyenda").innerHTML=h;
+}
+const LEYI={
+  lluvia:["Sin agua de lluvia","Se moja","Agua o humedad que daña","Aquí se junta el agua"],
+  sismo:["Zona segura interna","Repliegue solo si no se puede salir","Agacharse, cubrirse, sujetarse","No estar aquí durante el sismo"],
+  ceniza:["Resguardo: cerrar puertas y ventanas","Piso resbaloso","Se junta la ceniza","La ceniza pesa y tapa canaletas"],
+  deslizamiento:["Terreno plano","—","—","—"]};
+
+function pintarFicha(){
+  const r=E.res.sedes.centro[E.pel], P=PEL[E.pel], k=NIV.indexOf(r.en_la_sede); let h;
+  if(E.vista==="dentro"){
+    const fs=(E.int||[]).filter(f=>f.properties.planta===E.planta||(E.planta==="baja"&&f.properties.planta==="exterior"));
+    const peor=fs.filter(f=>f.properties[E.pel]===3).map(f=>f.properties.nombre);
+    const seg=fs.filter(f=>f.properties[E.pel]===0&&["trasero","aula","vestibulo","biblioteca"].includes(f.properties.tipo)).length;
+    h=`<div class="k">${P.nombre} · ${{baja:"planta baja",alta:"pisos 2 y 3",techo:"techo"}[E.planta]}</div>
+       <div class="nivel" style="color:${peor.length?P.col[3]:"#2f8a57"}">${peor.length?"Ojo con "+peor.length+(peor.length>1?" espacios":" espacio"):"Sin zonas de nivel alto"}</div>
+       <p>${peor.length?"<b>Nivel alto:</b> "+[...new Set(peor.map(n=>n.replace(/ · .*/,"")))].join(", ")+".":""} Toca cada espacio del plano para ver qué pasa y qué hacer.</p>
+       <p class="nota">Contorno y patios: OpenStreetMap, que coincide con la ficha del informe (frente de 69,41 m; patios de 12,5 × 21 m). Reparto de espacios aproximado, según el plano original de 1921 y la tesis de Ebla Tapia (UNACH, 2024).</p>`;
+  } else {
+    const rep=r.en_300m, barra=[3,2,1,0].map(i=>`<i style="width:${rep[NIV[i]]}%;background:${P.col[i]}"></i>`).join("");
+    const extra={
+      lluvia:`<div class="dato"><b>28,1 mm</b><span>en 1 hora, cada 10 años (IDF INAMHI, ESPOCH)</span><b>8,3 cm</b><span>de agua en los patios con ese aguacero</span><b>17-nov</b><span>los alrededores del colegio, entre 8 puntos con agua acumulada tras la granizada</span></div>`,
+      sismo:`<div class="dato"><b>Z = 0,40</b><span>zona sísmica V de la NEC: peligro alto</span><b>1797</b><span>el terremoto que destruyó la antigua Riobamba</span><b>6 cm</b><span>de deflexión en el entrepiso del colegio (límite NEC superado)</span></div>`,
+      ceniza:`<div class="dato"><b>40 km</b><span>al Sangay, que echó ceniza sobre Riobamba en 2020, 2021 y 2022</span><b>30 km</b><span>al Tungurahua: en 2006 se suspendieron clases por la ceniza</span><b>26–39 t</b><span>pesaría 1 cm de ceniza mojada sobre el techo del colegio</span></div>`,
+      deslizamiento:`<div class="dato"><b>Plano</b><span>el centro histórico no tiene laderas</span><b>22</b><span>deslizamientos en Riobamba, ene–mar 2026 (SITREP n.º 6, informe)</span></div>`}[E.pel];
+    h=`<div class="k">${P.nombre} · en la puerta del colegio</div>
+       <div class="nivel" style="color:${k===0?"#2f8a57":P.col[Math.max(k,2)]}">${r.en_la_sede}</div>
+       ${E.pel==="ceniza"?"":`<div class="barra">${barra}</div><div class="barra-ley"><span>Alto ${num(rep.Alto,0)} %</span><span>Medio ${num(rep.Medio,0)} %</span><span>Bajo ${num(rep.Bajo,0)} %</span><span>Seguro ${num(rep.Seguro,0)} %</span></div>
+       <p>En <b>300 m a la redonda</b> (unos 4 minutos a pie).</p>`}
+       ${r.nota?`<p>${r.nota}</p>`:""}${extra}`;
+  }
+  document.getElementById("ficha").innerHTML=h;
+}
+
+// ------------------------------------------------------------------ vista interior
+function etiquetasInterior(){
+  json("data/interior.geojson").then(fc=>{
+    E.int=fc.features;
+    const pts=fc.features.filter(f=>f.geometry.type==="Polygon"&&!/· borde/.test(f.properties.nombre)&&!/^galeria/.test(f.properties.tipo)).map(f=>{
+      const c=f.geometry.coordinates[0];let x=0,y=0;c.slice(0,-1).forEach(p=>{x+=p[0];y+=p[1];});
+      return {type:"Feature",geometry:{type:"Point",coordinates:[x/(c.length-1),y/(c.length-1)]},properties:{nombre:f.properties.nombre.replace(" · centro",""),planta:f.properties.planta}};});
+    mapa.getSource("int-etq").setData({type:"FeatureCollection",features:pts});
+    pintarInterior(); pintarFicha();
+  });
+}
+function pintarInterior(){
+  if(!mapa.getLayer("int")) return;
+  const P=PEL[E.pel], dentro=E.vista==="dentro";
+  const fPl=["any",["==",["get","planta"],E.planta],...(E.planta==="baja"?[["==",["get","planta"],"exterior"]]:[])];
+  const poly=["==",["geometry-type"],"Polygon"];
+  mapa.setFilter("int",dentro?["all",poly,fPl]:NO);
+  mapa.setFilter("int-trama",dentro?["all",poly,fPl,["==",["get",E.pel],3]]:NO);
+  mapa.setFilter("int-muros",dentro&&E.planta!=="techo"?["==",["get","planta"],E.planta]:NO);
+  const ruta=dentro&&E.planta==="baja"&&chk("t-rutas")?["==",["get","tipo"],"ruta"]:NO;
+  ["int-ruta-casco","int-ruta","int-ruta-flecha"].forEach(l=>mapa.setFilter(l,ruta));
+  mapa.setFilter("int-puntos",dentro&&E.planta==="baja"?["==",["geometry-type"],"Point"]:NO);
+  mapa.setFilter("int-puntos-etq",dentro&&E.planta==="baja"?["==",["geometry-type"],"Point"]:NO);
+  mapa.setFilter("int-etq",dentro?["any",["==",["get","planta"],E.planta],...(E.planta==="baja"?[["==",["get","planta"],"exterior"]]:[])]:NO);
+  mapa.setPaintProperty("int","fill-color",["match",["get",E.pel],0,"#cfe3d4",1,P.col[1],2,P.col[2],P.col[3]]);
+}
+
+function cambiarVista(v,animar=true){
+  E.vista=v; const dentro=v==="dentro";
+  document.querySelectorAll("#vistas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  document.getElementById("plantas").style.display=dentro?"grid":"none";
+  document.getElementById("plantas-t").style.display=dentro?"flex":"none";
+  document.getElementById("pendientes").style.display=dentro?"block":"none";
+  const vis=(ids,on)=>ids.forEach(l=>mapa.setLayoutProperty(l,"visibility",on?"visible":"none"));
+  vis(["colegio","patios-agua","zonas","zonas-trama","zonas-borde","radio"],!dentro);
+  vis(["edif"],!dentro&&chk("t-edif"));
+  (E.marcas||[]).forEach(m=>m.getElement().style.display=dentro?"none":"");
+  if(dentro){ if(E.pel==="ceniza"||E.pel==="deslizamiento"){}
+    const cam={center:[E.res.config_sedes[0].lon,E.res.config_sedes[0].lat],zoom:19.35,pitch:38,bearing:E.rumbo,padding:{left:innerWidth>780?400:0}};
+    animar?mapa.flyTo({...cam,duration:2600}):mapa.jumpTo(cam);}
+  else irAlColegio(animar);
+  cambiarPeligro(E.pel);
+}
+
+// ------------------------------------------------------------------ cámara y marcadores
+function irAlColegio(animar=true){
+  const s=E.res.config_sedes[0];
+  const cam={center:[s.lon,s.lat],zoom:16.1,pitch:E.relieve?52:0,bearing:E.rumbo,padding:{left:innerWidth>780?400:0}};
+  animar?mapa.flyTo({...cam,duration:2600,essential:true}):mapa.jumpTo(cam);
+  document.getElementById("e-titulo").textContent="Colegio Pedro Vicente Maldonado";
+  document.getElementById("e-coord").textContent=`${s.direccion} · ${Math.abs(s.lat).toFixed(4)}° S, ${Math.abs(s.lon).toFixed(4)}° O`;
+}
+function ponerMarcadores(res){
+  const s=res.config_sedes[0], el=document.createElement("div");
+  el.className="sede"; el.innerHTML=`<div class="o"></div><div class="n"></div><div class="e">Colegio P. V. Maldonado<small>FUNDADO EN 1867 · EDIFICIO DE 1927</small></div>`;
+  el.onclick=()=>cambiarVista("dentro");
+  E.marcas=[new maplibregl.Marker({element:el}).setLngLat([s.lon,s.lat]).addTo(mapa)];
+  json("data/reportes_17nov.geojson").then(fc=>fc.features.forEach(f=>{
+    const d=document.createElement("div");d.className="reporte";
+    const m=new maplibregl.Marker({element:d}).setLngLat(f.geometry.coordinates).setPopup(new maplibregl.Popup({offset:12}).setHTML(
+      `<div class="pk">17 de noviembre de 2026</div><div class="pt">${f.properties.lugar}</div><div class="nota">${f.properties.fuente} · ubicación aproximada</div>`)).addTo(mapa);
+    m.esReporte=true; E.marcas.push(m);}));
+}
+
+// ------------------------------------------------------------------ eventos
+function enlazar(){
+  const on=(id,ev,fn)=>document.getElementById(id).addEventListener(ev,fn);
+  on("peligros","click",e=>{const b=e.target.closest("button");if(b)cambiarPeligro(b.dataset.p);});
+  on("vistas","click",e=>{const b=e.target.closest("button");if(b&&b.dataset.v!==E.vista)cambiarVista(b.dataset.v);});
+  on("plantas","click",e=>{const b=e.target.closest("button");if(!b)return;E.planta=b.dataset.pl;
+    document.querySelectorAll("#plantas button").forEach(x=>x.setAttribute("aria-pressed",x===b));pintarInterior();pintarFicha();});
+  on("z-mas","click",()=>mapa.zoomIn()); on("z-menos","click",()=>mapa.zoomOut());
+  on("rosa","click",()=>mapa.easeTo({bearing:E.rumbo,duration:800}));
+  on("b-3d","click",()=>ponerRelieve(!E.relieve));
+  mapa.on("rotate",()=>document.querySelector("#rosa svg").style.transform=`rotate(${-mapa.getBearing()}deg)`);
+  const vis=(ids,v)=>ids.forEach(l=>mapa.setLayoutProperty(l,"visibility",v?"visible":"none"));
+  on("t-seguras","change",e=>vis(["seguras","seguras-trama","seguras-borde","seguras-etq","alto-lluvia"],e.target.checked));
+  on("t-rutas","change",e=>{vis(["rutas","rutas-casco","rutas-flecha"],e.target.checked);pintarInterior();});
+  on("t-recursos","change",e=>vis(["recursos","recursos-letra","recursos-etq"],e.target.checked));
+  on("t-edif","change",e=>vis(["edif","edif-huella"],e.target.checked&&E.vista==="barrio"));
+  on("t-curvas","change",e=>vis(["curvas"],e.target.checked));
+  on("t-flujo","change",e=>vis(["flujo"],e.target.checked&&E.pel==="lluvia"));
+  on("t-rep","change",e=>(E.marcas||[]).filter(m=>m.esReporte).forEach(m=>m.getElement().style.display=e.target.checked?"":"none"));
+
+  const esc=document.getElementById("esc");
+  const ponerEsc=()=>{const X=E.res.escenarios_patios[+esc.value];
+    document.getElementById("esc-cm").innerHTML=`${num(X.altura_cm)}<small>cm</small>`;
+    document.getElementById("esc-mm").textContent=`${num(X.lluvia_mm)} mm · ${num(X.volumen_m3)} m³`;
+    document.getElementById("esc-n").textContent=X.nombre;
+    document.getElementById("vaso-agua").style.height=`${X.altura_cm/20*100}%`;
+    mapa.setPaintProperty("patios-agua","fill-extrusion-height",["*",["get",`cm_${X.id}`],0.4]);};
+  esc.oninput=ponerEsc; ponerEsc();
+
+  // fichas emergentes
+  const pop=new maplibregl.Popup({maxWidth:"300px"});
+  const nivelHTML=(P,n)=>`<span class="pn" style="background:${n===0?"#2f8a57":P.col[Math.max(n,1)]};color:${n===1?"#1f2a2c":"#fff"}">${NIV[n]}</span>`;
+  mapa.on("click","zonas",e=>{
+    if(mapa.queryRenderedFeatures(e.point,{layers:["seguras","recursos","int"]}).length) return;
+    const f=e.features[0].properties,P=PEL[f.peligro];
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">${P.nombre}</div><div style="margin:4px 0 6px">${nivelHTML(P,f.nivel_num)}</div>
+      <div>${f.que_pasa}</div><div class="pk">Qué hacer</div><div>${f.que_hacer}</div>`).addTo(mapa);});
+  mapa.on("click","seguras",e=>{const f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">Zona segura · punto de encuentro</div><div class="pt">${f.nombre}</div><div>${f.texto}</div>
+      <div class="pk">Sirve ante</div><div>${JSON.parse(f.para).map(x=>PEL[x]?.corto||x).join(" · ")}</div>`).addTo(mapa);});
+  mapa.on("click","rutas",e=>{const f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">Ruta de salida · ${f.salida}</div><div class="pt">Hacia ${f.destino}</div>
+      <div>${num(f.largo_m,0)} m, unos ${f.minutos} min a pie${f.calles?` por ${f.calles}`:""}. Caminar por el centro de la calzada, lejos de las fachadas.</div>`).addTo(mapa);});
+  mapa.on("click","recursos",e=>{const f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">${{hospital:"Hospital",salud:"Centro de salud",bomberos:"Bomberos",policia:"Policía"}[f.tipo]}</div><div class="pt">${f.nombre}</div><div>A ${num(f.distancia_m,0)} m del colegio en línea recta. Emergencias: 911.</div>`).addTo(mapa);});
+  mapa.on("click","volcan",e=>{const f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">Volcán · ${num(f.altura_m,0)} m</div><div class="pt">${f.nombre} · ${f.distancia_km} km</div><div>${f.historia}</div>`).addTo(mapa);});
+  mapa.on("click","int",e=>{const f=e.features[0].properties,P=PEL[E.pel],n=f[E.pel];
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">${{baja:"Planta baja",alta:"Pisos 2 y 3",techo:"Techo",exterior:"Exterior"}[f.planta]} · ${num(f.area_m2,0)} m²</div>
+      <div class="pt">${f.nombre}</div><div style="margin:0 0 6px">${nivelHTML(P,n)} <span class="nota">${P.corto}</span></div><div>${f[E.pel+"_txt"]}</div>
+      ${f.nota?`<div class="pk">Sobre este espacio</div><div>${f.nota}</div>`:""}<div class="nota" style="margin-top:6px">Fuente: ${f.fuente}</div>`).addTo(mapa);});
+  mapa.on("click","int-puntos",e=>{const f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">${f.tipo==="salida"?"Salida":"Bajante"}</div><div class="pt">${f.nombre}</div><div>${f.nota}</div>`).addTo(mapa);});
+  mapa.on("click","patios-agua",e=>{const X=E.res.escenarios_patios[+esc.value],f=e.features[0].properties;
+    pop.setLngLat(e.lngLat).setHTML(`<div class="pk">${f.nombre} · ${num(f.area_m2,0)} m²</div><div class="pt">${num(X.altura_cm)} cm de agua</div>
+      <div>${X.nombre}, con el desagüe tapado (informe, tabla 18).</div><div class="pk">Qué hacer</div><div>Limpiar el desagüe y las canaletas antes de cada temporada de lluvias y después de cada granizada.</div>`).addTo(mapa);});
+  ["zonas","seguras","rutas","recursos","volcan","int","int-puntos","patios-agua"].forEach(l=>{
+    mapa.on("mouseenter",l,()=>mapa.getCanvas().style.cursor="pointer");mapa.on("mouseleave",l,()=>mapa.getCanvas().style.cursor="");});
+}
+
+function pintarFuentes(){
+  document.getElementById("fuentes").innerHTML=`
+    <b>Lluvia intensa:</b> informe Luminaris (ERA5-Land y ERA5 de Copernicus, estación ESPOCH, curvas IDF del INAMHI) y un modelo de flujo sobre Copernicus GLO-30, al que se le restó la altura de los edificios. <b>Sismo:</b> NEC 2015 (zona V); franja de caída de 2 a 6 m junto a cada fachada según su altura. <b>Ceniza:</b> Secretaría de Gestión de Riesgos (informes del Sangay, 2020–2022) e IG-EPN. <b>Deslizamientos:</b> pendiente del terreno y cercanía a quebradas. <b>Edificios:</b> Overture Maps (OpenStreetMap, Google Open Buildings, Microsoft), alturas de OSM o estimadas por tamaño. <b>Interior:</b> OpenStreetMap, plano de 1921 (Fotografía Patrimonial, colección Fabián Peñaherrera) en Ebla Tapia (UNACH, 2024) y Gavilanes Fiallos et al. (2024). <b>17 de noviembre:</b> El Universo, ubicación aproximada.`;
+  const capas=["zonas_riesgo","zonas_lluvia","zonas_sismo","zonas_ceniza","zonas_deslizamiento","zonas_seguras","rutas","recursos","interior","escurrimiento","edificios"];
+  document.getElementById("descargas").innerHTML=capas.map(c=>`<a href="data/${c}.geojson" download>${c}.geojson</a>`).join("")+`<a href="data/resumen.json" download>resumen.json</a>`;
+}
+</script>
+<!-- ===== Guía para entender el mapa (agregada por Brim) ===== -->
+<style>
+  #g-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:8;display:flex;gap:8px;justify-content:center;max-width:calc(100% - 140px)}
+  body:not(.g-sin-panel) #g-bar{left:calc(50% + 200px)}
+  .g-b{all:unset;cursor:pointer;font:700 14px/1 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--tinta,#1f2a2c);background:#fffdf8;border:1.5px solid var(--tinta,#1f2a2c);border-radius:999px;padding:10px 15px;box-shadow:0 3px 0 var(--tinta,#1f2a2c);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+  .g-b:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tinta,#1f2a2c)}
+  .g-b.prim{background:var(--seguro,#2f8a57);color:#fff}
+  #g-sem{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:7;background:#fffdf8;border:1.5px solid var(--tinta,#1f2a2c);border-radius:14px;padding:8px 12px;display:flex;gap:10px;align-items:center;font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--tinta,#1f2a2c);box-shadow:0 8px 24px rgba(31,42,44,.18);max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+  body:not(.g-sin-panel) #g-sem{left:calc(50% + 200px);max-width:calc(100% - 440px)}
+  #g-sem .c{display:inline-flex;gap:5px;align-items:center;font-weight:600}#g-sem i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+  #panel{transition:transform .4s,opacity .3s}
+  body.g-sin-panel #panel{transform:translateX(-110%);opacity:0;pointer-events:none}
+  #g-guia{position:fixed;inset:0;z-index:30;background:rgba(31,42,44,.45);display:grid;place-items:center;padding:14px;backdrop-filter:blur(2px)}
+  #g-guia[hidden],#g-tour[hidden]{display:none}
+  #g-guia .caja{background:var(--papel,#f4eee2);color:var(--tinta,#1f2a2c);border:2px solid var(--tinta,#1f2a2c);border-radius:18px;max-width:640px;width:100%;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+  #g-guia h3{font:650 26px/1.1 "Fraunces",Georgia,serif;margin:0 0 6px}
+  #g-guia .sub{margin:0 0 14px;color:var(--tinta-2,#4a5552);font-size:15px}
+  .g-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .g-pasos div{background:#fffdf8;border:1px solid var(--filete,#cfc4ad);border-radius:14px;padding:12px;font-size:14px;line-height:1.4}
+  .g-pasos b{display:block;font:650 16px "Fraunces",Georgia,serif;margin:6px 0 2px}
+  .g-pasos .n{width:28px;height:28px;border-radius:50%;background:var(--tinta,#1f2a2c);color:#fff;display:grid;place-items:center;font-weight:700}
+  .g-acc{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  #g-tour{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);z-index:9;background:#fffdf8;color:var(--tinta,#1f2a2c);border:2px solid var(--tinta,#1f2a2c);border-radius:16px;padding:14px 16px;width:min(520px,calc(100% - 24px));box-shadow:0 18px 50px rgba(0,0,0,.3);font:15px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif}
+  body:not(.g-sin-panel) #g-tour{left:calc(50% + 200px);width:min(520px,calc(100% - 440px))}
+  #g-tour .k{font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue,#7b8480)}
+  #g-tour h4{font:650 20px/1.15 "Fraunces",Georgia,serif;margin:4px 0}
+  #g-tour p{margin:0 0 10px}
+  #g-tour .fila{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  #g-tour .pts{display:flex;gap:5px}#g-tour .pts i{width:8px;height:8px;border-radius:50%;background:var(--filete,#cfc4ad)}#g-tour .pts i.on{background:var(--seguro,#2f8a57)}
+  @media (max-width:1000px){
+    body:not(.g-sin-panel) #g-bar,body:not(.g-sin-panel) #g-sem,body:not(.g-sin-panel) #g-tour{left:50%}
+    body:not(.g-sin-panel) #g-sem{display:none}
+    body:not(.g-sin-panel) #g-tour{width:min(520px,calc(100% - 24px))}
+  }
+  @media (max-width:780px){
+    #g-bar,body:not(.g-sin-panel) #g-bar{top:8px;left:8px;transform:none;max-width:calc(100% - 70px);justify-content:flex-start}
+    .g-b{padding:8px 11px;font-size:13px}#g-bar .l{display:none}
+    .g-pasos{grid-template-columns:1fr}
+    #g-sem,body.g-sin-panel #g-sem{left:8px;right:8px;transform:none;max-width:none;bottom:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;font-size:12px}
+    #g-sem span{flex:none}
+    #g-tour,body:not(.g-sin-panel) #g-tour{bottom:56px}
+  }
+</style>
+<div id="g-bar">
+  <button class="g-b prim" id="g-b-tour">▶ Recorrido guiado</button>
+  <button class="g-b" id="g-b-ayuda" aria-label="Cómo se lee">?<span class="l"> Cómo se lee</span></button>
+  <button class="g-b" id="g-b-panel" aria-label="Mostrar u ocultar opciones">☰<span class="l"> Ocultar opciones</span></button>
+</div>
+<div id="g-sem" aria-live="polite"></div>
+<div id="g-guia" role="dialog" aria-modal="true" aria-labelledby="g-h">
+  <div class="caja">
+    <h3 id="g-h">Cómo leer este mapa</h3>
+    <p class="sub">Es el barrio del Colegio Maldonado en 3D. Los colores dicen dónde hay más peligro y las zonas verdes con cuadritos dicen a dónde ir para estar a salvo.</p>
+    <div class="g-pasos">
+      <div><span class="n">1</span><b>Elige un peligro</b>Lluvia, sismo, ceniza volcánica o deslizamiento.</div>
+      <div><span class="n">2</span><b>Mira los colores</b>Mientras más fuerte el color, más peligro. Lo verde con cuadritos es zona segura.</div>
+      <div><span class="n">3</span><b>Toca el mapa</b>Cada zona, ruta o espacio del colegio te dice qué pasa y qué hacer.</div>
+    </div>
+    <p class="sub" style="margin:0 0 14px">Con <b>Dentro del colegio</b> ves el edificio por pisos. Usa <b>+</b> y <b>−</b> para acercarte. Es material para conversar, no un plan oficial: los puntos de encuentro los confirma el colegio.</p>
+    <div class="g-acc"><button class="g-b" id="g-cerrar">Explorar solo</button><button class="g-b prim" id="g-empezar">▶ Ver el recorrido guiado</button></div>
+  </div>
+</div>
+<div id="g-tour" hidden aria-live="polite">
+  <div class="k" id="g-t-k"></div><h4 id="g-t-h"></h4><p id="g-t-p"></p>
+  <div class="fila"><div class="pts" id="g-t-pts"></div><div style="display:flex;gap:8px"><button class="g-b" id="g-t-salir">Salir</button><button class="g-b prim" id="g-t-sig">Siguiente</button></div></div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const chico = () => innerWidth < 780;
+  const PAL = {
+    lluvia: ['Aquí no se junta', 'Un poco de agua', 'Pasa o se estanca', 'Aquí se junta'],
+    sismo: ['Abierto, lejos de fachadas', 'Avenida ancha', 'Calle angosta', 'Junto a fachadas'],
+    deslizamiento: ['Plano', 'Pendiente suave', 'Pendiente fuerte', 'Ladera empinada']};
+  function semaforo() {
+    const p = E.pel, P = PEL[p];
+    let h = `<b>${P.corto}:</b>`;
+    if (p === 'ceniza') h += `<span class="c">cae igual en todo el barrio</span>`;
+    else h += [0, 1, 2, 3].map(k => `<span class="c"><i style="background:${P.col[k]}"></i>${PAL[p][k]}</span>`).join('');
+    h += `<span class="c"><i style="background:#cfe3d4;border:1.5px dashed #1d6b42"></i>Zona segura</span>`;
+    $('g-sem').innerHTML = h;
+  }
+  const panel = on => { document.body.classList.toggle('g-sin-panel', !on); $('g-b-panel').innerHTML = on ? '☰<span class="l"> Ocultar opciones</span>' : '☰<span class="l"> Ver opciones</span>'; };
+  const pad = () => ({left: document.body.classList.contains('g-sin-panel') || chico() ? 0 : 400});
+  $('g-b-panel').onclick = () => panel(document.body.classList.contains('g-sin-panel'));
+  if (chico()) panel(false);
+
+  const guia = $('g-guia');
+  const cerrarGuia = () => { guia.hidden = true; try { localStorage.setItem('brim_mapa2_guia', '1'); } catch (e) {} };
+  $('g-cerrar').onclick = cerrarGuia;
+  $('g-b-ayuda').onclick = () => { guia.hidden = false; };
+  guia.addEventListener('click', e => { if (e.target === guia) cerrarGuia(); });
+  try { if (localStorage.getItem('brim_mapa2_guia')) guia.hidden = true; } catch (e) {}
+
+  const C = [-78.65, -1.6713];
+  const PASOS = [
+    {k: 'Paso 1', h: 'Este es el colegio', p: 'El punto que late es el Colegio Pedro Vicente Maldonado, frente al Parque Sucre. Su edificio es de 1927. Si lo tocas, entras a ver el colegio por dentro.', v: 'barrio', pel: 'lluvia', cam: {center: C, zoom: 16.3, pitch: 50}},
+    {k: 'Paso 2', h: 'Por dónde baja el agua', p: 'El azul marca dónde se junta el agua de lluvia: mientras más oscuro, más agua. Dentro del colegio, los bloques azules son los patios: 8,3 cm de agua con un aguacero fuerte y el desagüe tapado.', v: 'barrio', pel: 'lluvia', cam: {center: C, zoom: 17.4, pitch: 58}},
+    {k: 'Paso 3', h: 'A dónde ir: zonas seguras', p: 'Las zonas verdes con cuadritos son espacios abiertos para reunirse. La flecha verde sale por la puerta principal al Parque Sucre: 45 metros, 1 minuto. La salida de atrás va a la Plaza Roja, en 2 minutos. Es una propuesta: el colegio debe confirmarla.', v: 'barrio', pel: 'lluvia', cam: {center: [-78.6503, -1.6719], zoom: 17, pitch: 45}},
+    {k: 'Paso 4', h: 'Dentro del colegio', p: 'Aquí ves la planta baja. Cada espacio tiene su color según el peligro: tócalo para saber qué pasa ahí y qué hacer. Arriba puedes cambiar a los pisos 2 y 3, o al techo.', v: 'dentro', pel: 'lluvia'},
+    {k: 'Paso 5', h: 'Sismo: lejos de las fachadas', p: 'Riobamba está en la zona sísmica más alta del país. Lo rojo son las franjas junto a las fachadas, donde pueden caer vidrios y cornisas. Al salir, camina por el centro de la calle hacia un espacio abierto.', v: 'barrio', pel: 'sismo', cam: {center: C, zoom: 16.8, pitch: 50}},
+    {k: 'Paso 6', h: 'Ceniza de los volcanes', p: 'El Sangay y el Tungurahua han echado ceniza sobre Riobamba (2006, 2020, 2021 y 2022). Cae por igual en todo el barrio: hay que cerrar ventanas, usar mascarilla y limpiar las canaletas antes de que llueva, porque la ceniza mojada las tapa.', v: 'barrio', pel: 'ceniza'},
+    {k: 'Paso 7', h: 'Ayuda cerca', p: 'Las letras dentro de círculos marcan ayuda: H hospital, + centro de salud, B bomberos, P policía. El Hospital Pediátrico Alfonso Villagómez está a unos 90 metros. En una emergencia, llama al 911.', v: 'barrio', pel: 'lluvia', cam: {center: [-78.6512, -1.6705], zoom: 15.6, pitch: 40}},
+    {k: 'Listo', h: 'Ahora explora tú', p: 'Cambia de peligro, entra al colegio y toca lo que quieras. Recuerda: es material para conversar y prepararse, no un pronóstico ni un plan oficial.', v: 'barrio', pel: 'lluvia', cam: {center: C, zoom: 16.1, pitch: 50}}
+  ];
+  let i = 0;
+  async function mostrar() {
+    const s = PASOS[i];
+    $('g-t-k').textContent = s.k; $('g-t-h').textContent = s.h; $('g-t-p').textContent = s.p;
+    $('g-t-pts').innerHTML = PASOS.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
+    $('g-t-sig').textContent = i === PASOS.length - 1 ? 'Terminar' : 'Siguiente';
+    if (E.vista !== s.v) cambiarVista(s.v);
+    if (E.pel !== s.pel) await cambiarPeligro(s.pel);
+    if (s.cam) setTimeout(() => mapa.flyTo({...s.cam, bearing: E.rumbo || 39.5, padding: pad(), duration: 2400, essential: true}), 60);
+  }
+  function tour() { if (!E.res) return; cerrarGuia(); if (chico()) panel(false); i = 0; $('g-tour').hidden = false; mostrar(); }
+  $('g-empezar').onclick = tour; $('g-b-tour').onclick = tour;
+  $('g-t-sig').onclick = () => { if (i < PASOS.length - 1) { i++; mostrar(); } else $('g-tour').hidden = true; };
+  $('g-t-salir').onclick = () => { $('g-tour').hidden = true; };
+  addEventListener('keydown', e => { if (e.key === 'Escape') { guia.hidden = true; $('g-tour').hidden = true; } });
+
+  const orig = cambiarPeligro;
+  window.cambiarPeligro = cambiarPeligro = async p => { const r = await orig(p); semaforo(); return r; };
+  semaforo();
+})();
+</script>
+</body>
+
+</html>

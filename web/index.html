@@ -330,7 +330,7 @@ section.band{min-height:calc(100svh - 68px)}
 @media(max-width:700px){.logo-lum{width:34px;height:34px}}
 .mapa-tip{background:#e3f6ff;border:2px solid #b8e6fb;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;color:#1d4e66}
 .visor-wrap,.mapa3d-wrap{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 0 rgba(60,40,140,.15),0 16px 40px rgba(0,0,0,.18);background:#1F2547}
-.visor-wrap iframe{display:block;width:100%;height:820px;border:0}.mapa3d-wrap iframe{display:block;width:100%;height:680px;border:0}
+.visor-wrap iframe{display:block;width:100%;height:820px;border:0}.mapa3d-wrap iframe{display:block;width:100%;height:720px;border:0}
 @media(max-width:980px){.visor-wrap iframe{height:1100px}}@media(max-width:700px){.mapa3d-wrap iframe{height:560px}}
 .dos-modelos{display:flex;gap:14px;align-items:flex-start;background:#fff;border:3px solid #58CC02;border-radius:20px;padding:16px;margin-top:18px;box-shadow:0 5px 0 #46A302}
 .dos-modelos .e{width:54px;height:54px;flex:none}.dos-modelos h3{font-size:22px}.dos-modelos p{margin:6px 0 0}
@@ -546,10 +546,10 @@ section.band{min-height:calc(100svh - 68px)}
 
 <section class="band" id="mapa"><div class="in">
   <h2>Mapa 3D de seguridad</h2>
-  <p class="lead">El relieve real alrededor del colegio y tres peligros: dónde se junta el agua, dónde puede arder la vegetación y dónde pega más el calor. Los rombos rojos son los puntos con agua del 17 de noviembre.</p>
-  <p class="mapa-tip"><b>¿Primera vez?</b> Toca <b>▶ Recorrido guiado</b> dentro del mapa: en 7 pasos te muestra el colegio, por dónde baja el agua y qué significan los colores. Usa <b>+</b> y <b>−</b> para acercarte.</p>
-  <div class="mapa3d-wrap"><iframe src="mapa3d.html" title="Mapa 3D de seguridad del Colegio Pedro Vicente Maldonado" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
-  <p class="small"><a href="mapa3d.html" target="_blank" rel="noopener">Abrir el mapa en pantalla completa</a> · Relieve: Copernicus GLO-30. Cobertura del suelo: ESA WorldCover 2021. Calles y edificios: © colaboradores de OpenStreetMap (ODbL).</p>
+  <p class="lead">El barrio del colegio en 3D con cuatro peligros: <b>lluvia intensa, sismo, ceniza volcánica y deslizamiento</b>. Muestra también las <b>zonas seguras</b>, las <b>rutas de salida</b> (la principal va al Parque Sucre, en 1 minuto), los hospitales y bomberos cercanos, y el colegio <b>por dentro</b>, piso por piso.</p>
+  <p class="mapa-tip"><b>¿Primera vez?</b> Toca <b>▶ Recorrido guiado</b> dentro del mapa: en 8 pasos te muestra el colegio, por dónde baja el agua, a dónde ir para estar a salvo y qué significan los colores. Usa <b>+</b> y <b>−</b> para acercarte.</p>
+  <div class="mapa3d-wrap"><iframe src="mapa/index.html" title="Mapa 3D de seguridad del Colegio Pedro Vicente Maldonado" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+  <p class="small"><a href="mapa/index.html" target="_blank" rel="noopener">Abrir el mapa en pantalla completa</a> · Mapa: equipo Luminaris. Relieve: Copernicus GLO-30. Edificios: Overture Maps (OpenStreetMap, Google Open Buildings, Microsoft). Calles: © colaboradores de OpenStreetMap (ODbL). Las zonas seguras y rutas son una propuesta: el colegio debe confirmarlas en su plan de riesgos.</p>
   <h2 style="margin-top:34px">Dónde está todo</h2>
   <p class="lead">El colegio, la estación que mide la lluvia y las celdas de ERA5. Toca cada punto.</p>
   <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 640 520" role="img" aria-label="Mapa ilustrado de Riobamba"></svg>

@@ -63,7 +63,7 @@ El botón **"¿Quién eres?"** arma un recorrido de 4 pasos según quién visita
 
 **El juego cambia según el perfil:** el estudiante es **vigía** (toca para avisar y el conserje limpia), el docente juega en **modo clase** (sin reloj, letra grande y preguntas para conversar), la familia hace la misión **recoger a los chicos** (caminar hasta el punto de encuentro sin cruzar los patios), el personal es **conserje** (limpieza a toques y lista de mantenimiento) y el técnico va al **laboratorio**. Cada montón de hojas se limpia a toques (2 en canaletas, 3 en desagües, uno más con granizo) y en las tormentas fuertes el viento vuelve a ensuciar. Hay botones de **zoom** (+, −, vista inicial).
 
-**El mapa 3D** trae una guía de 3 pasos, un **recorrido guiado** de 7 paradas, una leyenda tipo semáforo con palabras simples, zoom y un botón para ocultar el panel.
+**El mapa** trae una guía de 3 pasos, un **recorrido guiado** de 8 paradas, una leyenda tipo semáforo con palabras simples, zoom y un botón para ocultar el panel.
 
 ## 🧩 Lo que integra Brim (trabajo del equipo Luminaris)
 
@@ -71,7 +71,7 @@ El botón **"¿Quién eres?"** arma un recorrido de 4 pasos según quién visita
 |---|---|---|
 | 🎮 **Juego 3D y página** | [`web/`](web/) | El colegio para recorrer, gráficos con filtros, mapa, qué hacer, plantillas de cartón |
 | 🏛️ **Maqueta 3D en Blender** | pestaña *Maqueta* · [`maqueta3d/`](maqueta3d/) | Visor 3D del edificio sobre el contorno real de OpenStreetMap (70,5 × 47,5 m), simulación del agua en los patios y 3 videos. Scripts reproducibles |
-| 🗺️ **Mapa 3D de seguridad** | pestaña *Mapa* · [`web/mapa3d.html`](web/mapa3d.html) | Relieve Copernicus GLO-30 y cobertura ESA WorldCover con tres peligros: agua, incendio y calor |
+| 🗺️ **Mapa de riesgos y zonas seguras** | pestaña *Mapa* · [`web/mapa/`](web/mapa/) | El barrio en 3D con cuatro peligros (lluvia, sismo, ceniza volcánica, deslizamiento), zonas seguras, rutas de salida, hospitales y bomberos, y el colegio por dentro piso por piso |
 | 📄 **Ficha del centro** | pestaña *Colegio* · [`material_educativo/`](material_educativo/) | Por qué importa este lugar |
 | 🖼️ **Cartel "Cada gota cuenta"** | pestaña *Qué hacer* · [`web/cartel/`](web/cartel/) | Cartel para imprimir (JPG y PDF) con código QR |
 | ✏️ **Actividad para el aula** | pestaña *Qué hacer* | Guía para docentes |
@@ -179,7 +179,7 @@ Más detalles del método en [`analisis/README.md`](analisis/README.md).
 | [`datos_web/`](datos_web/) | `datos_web.json` (todo en un archivo) y el mapa en GeoJSON |
 | [`web/maqueta/`](web/maqueta/) | Visor 3D de la maqueta (`colegio.glb`) |
 | [`web/videos/`](web/videos/) | Videos de la simulación (patio tapado, patio libre, vuelta al edificio) |
-| [`web/mapa3d.html`](web/mapa3d.html) | Mapa 3D de seguridad (MapLibre) |
+| [`web/mapa/`](web/mapa/) | Mapa de riesgos y zonas seguras (MapLibre, con sus datos en `data/`) |
 | [`web/cartel/`](web/cartel/) | Cartel "Cada gota cuenta" (HTML, JPG, PDF) |
 | [`maqueta3d/`](maqueta3d/) | Paquete completo de Blender: scripts, modelo, simulación y su resumen |
 | [`material_educativo/`](material_educativo/) | Ficha del centro y guía "Cada gota cuenta" |
@@ -202,7 +202,7 @@ Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código
 - **Eventos:** SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026); ECU 911.
 - **Fotos:** Alexis Vargas, equipo Luminaris (CC BY 4.0); patio interior: David C. S., Wikimedia Commons (CC BY-SA 4.0).
 - **Maqueta 3D:** Blender (GPL), contorno de © colaboradores de OpenStreetMap (ODbL), texturas de Poly Haven (CC0). Simulación con Mantaflow.
-- **Mapa 3D:** Copernicus GLO-30 DEM (© DLR/Airbus, licencia Copernicus), ESA WorldCover (CC BY 4.0), MapLibre GL (BSD).
+- **Mapa de riesgos:** relieve Copernicus GLO-30 (© DLR/Airbus, licencia Copernicus); edificios de Overture Maps (OpenStreetMap ODbL, Google Open Buildings y Microsoft, CDLA Permissive 2.0); calles © OpenStreetMap (ODbL); sismo según NEC 2015; ceniza según SGR e IG-EPN; MapLibre GL (BSD) y fuentes Noto Sans (OFL).
 - **Cartel:** rehecho con íconos propios. Las ilustraciones de referencia del borrador y el escudo del colegio **no** se publican porque no tienen licencia libre.
 - **Año del edificio:** inaugurado en 1927 (Cepeda, tesis UASB, p. 220).
 - **Software:** Three.js (MIT). Los sonidos se generan en el navegador.
