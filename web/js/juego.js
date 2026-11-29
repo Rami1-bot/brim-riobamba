@@ -39,15 +39,23 @@ function cara(n) {
   const dy = c.mira || 0; $('pL').setAttribute('cy', 53 + dy); $('pR').setAttribute('cy', 53 + dy);
   pv.classList.remove('salta', 'tiembla'); void pv.offsetWidth; if (c.anim) pv.classList.add(c.anim);
 }
-let typing = null;
-function decir(h, p, botones = [], c = 'feliz') {
+let typing = null, dSeq = 0, dAuto = null;
+function callar() { clearInterval(typing); typing = null; clearTimeout(dAuto); $('pluvio').style.display = 'none'; $('pv').classList.remove('habla'); }
+function decir(h, p, botones = [], c = 'feliz', fijo = false) {
+  const seq = ++dSeq; clearTimeout(dAuto); $('sayX').style.display = fijo ? 'none' : '';
   cara(c); $('sayH').textContent = h; const el = $('sayP'), b = $('btns'); b.innerHTML = ''; $('pluvio').style.display = 'flex';
   clearInterval(typing); let i = 0; el.textContent = ''; $('pv').classList.add('habla');
-  const mostrar = () => { botones.forEach(([t, fn, cls]) => { const e = document.createElement('button'); e.className = 'btn ' + (cls || ''); e.textContent = t; e.onclick = ev => { ev.stopPropagation(); Sonido.iniciar(); fn(); }; b.appendChild(e); }); };
+  const mostrar = () => {
+    botones.forEach(([t, fn, cls]) => { const e = document.createElement('button'); e.className = 'btn ' + (cls || ''); e.textContent = t;
+      e.onclick = ev => { ev.stopPropagation(); Sonido.iniciar(); Sonido.pop(); fn(); if (dSeq === seq) callar(); }; b.appendChild(e); });
+    // Sin botones: se cierra solo después de dar tiempo para leer
+    if (!botones.length) dAuto = setTimeout(() => { if (dSeq === seq) callar(); }, Math.max(4500, p.length * 60));
+  };
   const fin = () => { clearInterval(typing); typing = null; el.textContent = p; $('pv').classList.remove('habla'); mostrar(); };
   typing = setInterval(() => { i += 2; el.textContent = p.slice(0, i); if (i % 6 === 0) Sonido.blip(); if (i >= p.length) fin(); }, 26);
-  $('pluvio').onclick = () => { if (typing) fin(); };
+  $('pluvio').onclick = () => { if (typing) fin(); else if (!botones.length) callar(); };
 }
+$('sayX').onclick = ev => { ev.stopPropagation(); Sonido.pop(); callar(); };
 
 // ================== ESCENA ==================
 const renderer = new THREE.WebGLRenderer({antialias: true});
@@ -327,7 +335,7 @@ document.querySelectorAll('.tube').forEach(t => [[3, 'suela'], [10, 'tobillo']].
 const ocultar = (...ids) => ids.forEach(i => $(i).style.display = 'none');
 function menu() {
   estado = 'menu'; sim = null; limpiarEscena(); controls.autoRotate = true; ocultar('panel', 'hud', 'clock', 'timer');
-  decir('¡Hola! Soy Don Pluvio', 'Llegué a la azotea de este colegio en 1916 para medir la lluvia. Mi secreto: el peligro está en los patios. Cuando llueve fuerte, el techo les manda toda su agua. ¿Me ayudas a cuidarlos?', [['¡Vamos a jugar!', elegirNivel, 'g'], ['Modo libre', libre, 'w']], 'feliz');
+  decir('¡Hola! Soy Don Pluvio', 'Llegué a la azotea de este colegio en 1916 para medir la lluvia. Mi secreto: el peligro está en los patios. Cuando llueve fuerte, el techo les manda toda su agua. ¿Me ayudas a cuidarlos?', [['¡Vamos a jugar!', elegirNivel, 'g'], ['Modo libre', libre, 'w'], ['¿Quién eres?', () => window.ParaTi && ParaTi.abrir(), 'b']], 'feliz');
 }
 function elegirNivel() {
   const c = $('modalC');
@@ -376,7 +384,7 @@ const PREG = {
 };
 function preguntar(cual, seguir) {
   const [q, ops, bien, mal] = PREG[cual]; sim.pausa = true;
-  decir('Pregunta de Don Pluvio', q, ops.map(([t, ok]) => [t, () => responder(ok, bien, mal, seguir), 'b']), 'sorpresa');
+  decir('Pregunta de Don Pluvio', q, ops.map(([t, ok]) => [t, () => responder(ok, bien, mal, seguir), 'b']), 'sorpresa', true);
 }
 function responder(ok, bien, mal, seguir) {
   respuestas.push(!!ok); $('btns').innerHTML = '';
@@ -580,7 +588,11 @@ function actualizarRutas(dt, now) {
     const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; fl.m.position.set(x, sueloEn(x, z) + 0.12, z); fl.m.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]); });
   rutas.children.forEach(c => { if (c.userData.zona) c.material.opacity = 0.18 + Math.abs(Math.sin(now / 500)) * 0.2; });
 }
-$('mRutas').onclick = () => { Sonido.iniciar(); Sonido.pop(); verRutas = !verRutas; $('mRutas').setAttribute('aria-pressed', verRutas); if (verRutas) decir('Rutas seguras', 'Verde: el camino por los corredores hasta el punto de encuentro, en el Parque Sucre. Rojo: los patios, que se llenan de agua. Es una propuesta del equipo para conversar, no un plan oficial.', [['Entendido', () => {}, 'g']], 'feliz'); };
+$('mRutas').onclick = () => { Sonido.iniciar(); Sonido.pop(); verRutas = !verRutas; $('mRutas').setAttribute('aria-pressed', verRutas);
+  if (!verRutas) { callar(); return; }
+  controls.autoRotate = false; irA([0, 95, 120], [0, 0, 18]);
+  decir('Rutas seguras', 'Verde: el camino por los corredores hasta el punto de encuentro, en el Parque Sucre. Rojo: los patios, que se llenan de agua. Es una propuesta del equipo para conversar, no un plan oficial.',
+    [['Entendido', () => {}, 'g'], ['Ver el punto de encuentro', () => { irA([0, 30, 75], [0, 2, 41]); decir('Punto de encuentro (propuesta)', 'Lejos de los patios y de los muros altos, con espacio abierto. Antes de usarlo, el colegio y la Gestión de Riesgos deben confirmarlo en su plan oficial.', [['Entendido', () => {}, 'g'], ['Ocultar rutas', () => $('mRutas').click(), 'w']], 'feliz'); }, 'b'], ['Ocultar rutas', () => $('mRutas').click(), 'w']], 'feliz'); };
 
 // ================== BUCLE ==================
 const reloj = new THREE.Clock(); let tormenta = 0, flash = 0, wasRaining = false, sacudir = 0, truenoPend = 0;

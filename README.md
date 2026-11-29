@@ -57,6 +57,10 @@
 
 En cada pantalla, el botón **"¿Qué es esto?"** abre un recorrido guiado. Con **"Ver todo Brim en modo presentación"**, el recorrido pasa por todas las pantallas solo.
 
+## 🙋 Para cada persona
+
+El botón **"¿Quién eres?"** arma un recorrido de 4 pasos según quién visita Brim: **estudiante** (jugar, clasificar acciones, ruta segura), **docente** (actividad, cartel, maqueta de cartón, prueba del mensaje), **familia o vecino** (mensaje principal, mapa de peligros, punto de encuentro), **personal y directivos** (mantenimiento, meses de lluvia, cuánta agua se junta) y **técnico o jurado** (gráficos, método, versión de ERA5, límites). También permite activar **letra más grande** y **menos movimiento**.
+
 ## 🧩 Lo que integra Brim (trabajo del equipo Luminaris)
 
 | Pieza | Dónde está | Qué aporta |

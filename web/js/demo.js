@@ -6,6 +6,7 @@ const PASOS = {
     ['#brand', 'Esto es Brim, por Luminaris', '"Brim" es el borde: el momento justo antes de que el agua se desborde. Ahí todavía podemos actuar. Lo hizo el equipo Luminaris.'],
     ['#pluvio', 'Don Pluvio, tu guía', 'Es el pluviómetro que llegó a la azotea del colegio en 1916. Te explica todo y reacciona a lo que haces.'],
     ['#mJugar', 'Jugar', 'Cuatro tormentas reales. En el modo guardián caminas por el colegio como estudiante y limpias bajantes y desagües antes de que llueva; también hay vista dron.'],
+    ['#ptBtn', 'Para ti', 'Estudiante, docente, familia, personal del colegio o jurado: cada uno elige quién es y Brim le arma su recorrido de 4 pasos. Aquí también se activa la letra grande y el modo con menos movimiento.'],
     ['#mRutas', 'Rutas seguras', 'Muestra en el 3D el camino por los corredores hasta el punto de encuentro propuesto (Parque Sucre) y, en rojo, los patios que se llenan. Es una propuesta para conversar.'],
     ['#mLibre', 'Modo libre', 'Para docentes y para el jurado: mueves la lluvia, el desagüe y el techo, y ves los centímetros de agua con las ecuaciones del INAMHI.'],
     ['.xp', 'Puntos y estrellas', 'Cada desagüe limpio, cada combo y cada respuesta correcta suman puntos. Al final ganas tarjetas con datos reales.'],
