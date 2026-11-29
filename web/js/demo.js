@@ -45,6 +45,7 @@ const PASOS = {
     ['.camino', 'El camino del agua', 'La lluvia cae en el techo, baja por las bajantes y se junta en los patios. El desagüe decide si se queda o se va.'],
     ['.formula', 'La cuenta en 3 pasos', 'Agua que llega, menos lo que sale, dividido por el área del patio. Así sale cada centímetro del juego.'],
     ['.fuentes', 'Los datos', 'ERA5 de Copernicus dice cuándo llueve, la estación ESPOCH lo calibra y el INAMHI dice qué tan fuerte.'],
+    ['.versiones', '¿Qué versión de ERA5?', 'Comparamos ERA5 (31 km) y ERA5-Land (9 km) con la estación: aciertan igual el ritmo de la lluvia, pero ERA5-Land acierta mucho mejor la temperatura del valle. Por eso la elegimos.'],
     ['.repro', 'Comprobado con datos reales', 'Volvimos a descargar ERA5 y a correr todo desde cero: los resultados coinciden.'],
     ['#prueba', 'Prueba del mensaje', 'Tres preguntas para comprobar con personas reales si el mensaje se entiende. Se cuentan los resultados.'],
     ['.limites', 'Lo que Brim no es', 'No es un pronóstico: es material para conversar y prepararse.'],

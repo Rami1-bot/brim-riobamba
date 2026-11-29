@@ -303,6 +303,11 @@ section.band{min-height:calc(100svh - 68px)}
 .pr-res{background:#fff;border-radius:18px;padding:14px;margin-top:14px;border:2px solid var(--line)}.pr-res h4{font:600 19px Fredoka;margin:0 0 8px}
 .pr-bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:14px;font-weight:700}
 .pr-bar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#58CC02,#22B573)}.pr-bar>span:nth-child(2){background:#EEF1F7;border-radius:7px;overflow:hidden}
+.versiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.ver{background:#fff;border-radius:20px;padding:16px;border:3px solid var(--line);position:relative}.ver h4{font:600 22px Fredoka;margin:0}
+.ver .tag{display:inline-block;font:700 12px Nunito;border-radius:999px;padding:3px 10px;margin:6px 0;color:#fff}.ver ul{margin:6px 0 0;padding-left:18px}.ver li{margin:3px 0}
+.v5 .tag{background:#22B573}.vl{border-color:#2D7FF9;box-shadow:0 6px 0 #2D7FF9}.vl .tag{background:#2D7FF9}
+.elegida{position:absolute;top:-14px;right:14px;background:#FFC300;color:#4A3800;font:600 14px Fredoka;border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 #E0A500}
 @media(max-width:800px){.mapwrap{grid-template-columns:1fr}}
 @media(max-width:700px){
  #brand{padding:8px 12px}#brand p{display:none}#top{top:8px;left:8px;right:8px}.btn{padding:9px 14px;font-size:15px}.xp{padding:6px 10px;font-size:14px}
@@ -590,6 +595,17 @@ section.band{min-height:calc(100svh - 68px)}
     <div class="fu ina"><h4>INAMHI</h4><p class="tag">Curvas de intensidad</p><p>Las ecuaciones <code>i = K·T<sup>m</sup>·t<sup>n</sup></code> dicen <b>qué tan fuerte</b> llueve en 5 minutos, 1 hora o 24 horas.</p><p class="small">Son las que usa el juego.</p></div>
   </div>
 
+  <h3 class="sub3">¿Qué versión de ERA5 usamos y por qué?</h3>
+  <div class="versiones">
+    <div class="ver v5"><h4>ERA5</h4><p class="tag">celda de 0,25° (~31 km) · cada hora · desde 1940</p>
+      <ul><li>Lluvia mes a mes: <b>r = 0,66</b> con la estación</li><li>Lluvia año a año: <b>r = 0,71</b></li><li>Exagera la lluvia: factor <b>0,36</b></li><li>Temperatura: <b>4,6 °C más fría</b> que la estación</li></ul></div>
+    <div class="ver vl"><span class="elegida">La elegida</span><h4>ERA5-Land</h4><p class="tag">celda de 0,1° (~9 km) · cada hora · desde 1950</p>
+      <ul><li>Lluvia mes a mes: <b>r = 0,64</b> con la estación</li><li>Lluvia año a año: <b>r = 0,71</b></li><li>Exagera más la lluvia: factor <b>0,23</b></li><li>Temperatura: <b>solo 1,7 °C más fría</b></li></ul></div>
+  </div>
+  <div class="info" style="margin-top:12px"><p><b>Lo que encontramos:</b> en lluvia, las dos versiones aciertan casi igual <b>el ritmo</b> (cuándo llueve más o menos), pero ninguna acierta <b>la cantidad</b>: por eso calibramos con la estación ESPOCH. La diferencia está en la temperatura: la celda de 31 km de ERA5 promedia montañas mucho más altas y frías que el valle, mientras que ERA5-Land, con celdas de 9 km y corrección por altura, queda mucho más cerca.</p>
+    <p><b>Por eso elegimos ERA5-Land</b> como fuente principal, y dejamos ERA5 como control. Usamos su versión <b>"serie de tiempo en un punto"</b>: una muestra acotada de 36 años solo en el punto del colegio, no el mapa del mundo. Copernicus toma la celda más cercana al punto pedido.</p>
+    <p class="small">Comparación con 156 meses de la estación ESPOCH (2012–2025, sin 2022). r = correlación: 1 es un acierto perfecto del ritmo. Para aguaceros de una hora ninguna de las dos sirve: usamos las curvas del INAMHI.</p></div>
+
   <div class="grid2" style="margin-top:18px">
     <div class="info repro"><h3 class="hico"><span data-ico="check"></span>Análisis reproducible</h3><p>El 28 de noviembre de 2026 volvimos a descargar ERA5 y a correr todo desde cero: <b>las 11 tablas coinciden</b> con las originales (diferencia máxima de 0,003 mm).</p>
       <ol class="cmds"><li>Descargar ERA5</li><li>Series horarias</li><li>Resultados</li><li>Gráficos</li><li>Verificar</li></ol>
@@ -597,7 +613,7 @@ section.band{min-height:calc(100svh - 68px)}
     <div class="info"><h3 class="hico"><span data-ico="edificio"></span>La maqueta</h3><p>El edificio sigue el plano de planta baja de 1921: unos 70 × 46 m, dos patios de ~13 × 21 m y el gimnasio atrás. Da ~3.408 m² de planta baja, casi lo mismo que los <b>3.410,94 m²</b> medidos (Revista Conrado, 2024).</p><p class="small">La altura de los pisos (4,5 m), la fachada y el entorno son aproximados.</p></div>
   </div>
 
-  <div class="limites"><span class="e" data-ico="alerta"></span><div><h3>Lo que Brim no es</h3><p><b>No es un pronóstico ni una evaluación oficial de riesgo.</b> Es material para conversar y prepararse. ERA5 no ve chaparrones cortos; la estación está a 4,6 km y le falta 2022; las curvas del INAMHI usan datos hasta 2010–2011; el 40 % del techo, los 530 m² y el caudal de los desagües son estimaciones del equipo; la lluvia se reparte pareja durante el aguacero.</p></div></div>
+  <div class="limites"><span class="e" data-ico="alerta"></span><div><h3>Lo que Brim no es</h3><p><b>No es un pronóstico ni una evaluación oficial de riesgo.</b> Es material para conversar y prepararse. ERA5 no ve chaparrones cortos; la estación está a 4,6 km y le falta 2022; los datos de la ESPOCH vienen de sus anuarios publicados, que no indican licencia: los citamos como fuente y los usamos con fines educativos y de verificación; las curvas del INAMHI usan datos hasta 2010–2011; el 40 % del techo, los 530 m² y el caudal de los desagües son estimaciones del equipo; la lluvia se reparte pareja durante el aguacero.</p></div></div>
 
   <div class="prueba" id="prueba">
     <div class="pr-hd"><span data-ico="check" class="pr-i"></span><div><h3>Prueba del mensaje</h3><p>¿Se entiende Brim? Pásale el celular a un estudiante, un docente o un vecino después de que use la página 5 minutos. Las respuestas se cuentan en este dispositivo.</p></div></div>
@@ -625,7 +641,7 @@ section.band{min-height:calc(100svh - 68px)}
   </div>
   
   <h3 class="sub3">Fuentes y créditos</h3>
-  <div class="chips-f"><span>C3S ERA5-Land y ERA5 (CC BY 4.0)</span><span>Anuarios ESPOCH 2012–2025</span><span>INAMHI (2015, v. 2019)</span><span>Revista Conrado 20(99), 2024</span><span>Tesis UNACH 2024</span><span>Plano de 1921 · INPC ficha 979</span><span>SNGR SitRep</span><span>El Comercio · Primicias · El Universo</span><span>Fotos: Alexis Vargas (CC BY 4.0)</span><span>Patio: David C. S., Wikimedia (CC BY-SA 4.0)</span><span>Three.js (MIT)</span><span>Código MIT · textos CC BY 4.0</span></div>
+  <div class="chips-f"><span>C3S ERA5-Land y ERA5 (CC BY 4.0)</span><span>Anuarios ESPOCH 2012–2025 (citados; uso educativo)</span><span>INAMHI (2015, v. 2019)</span><span>Revista Conrado 20(99), 2024</span><span>Tesis UNACH 2024</span><span>Plano de 1921 · INPC ficha 979</span><span>SNGR SitRep</span><span>El Comercio · Primicias · El Universo</span><span>Fotos: Alexis Vargas (CC BY 4.0)</span><span>Patio: David C. S., Wikimedia (CC BY-SA 4.0)</span><span>Three.js (MIT)</span><span>Código MIT · textos CC BY 4.0</span></div>
 </div></section>
 <footer id="pie"><b>Brim · Equipo Luminaris · Hackathon CoAfina 2026 · Reto 10.</b> <a href="https://github.com/Rami1-bot/brim-riobamba">Repositorio en GitHub</a>. Fuentes: Copernicus C3S ERA5-Land y ERA5 (CC BY 4.0, contiene información modificada del Copernicus Climate Change Service, 2026); anuarios ESPOCH 2012–2025; INAMHI (2015, v. 2019); Gavilanes Fiallos et al., Revista Conrado 20(99), 2024; Ebla Tapia, tesis UNACH 2024; plano de 1921, INPC fichas 979 y 991; SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026). Código MIT · textos y gráficos CC BY 4.0. Sonidos generados en el navegador.</footer>
 

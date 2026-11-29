@@ -98,6 +98,21 @@ ERA5 hora a hora ──► series y máximos ──► calibración con la ESPOC
 
 **La forma más fácil:** abre el cuaderno en **Google Colab** (botón de arriba) y dale ▶ a cada celda. Necesitas una cuenta gratuita del [Climate Data Store](https://cds.climate.copernicus.eu) y aceptar las licencias de los dos conjuntos de datos.
 
+### ¿Qué versión de ERA5 usamos y por qué?
+
+El retador pidió evaluar qué versión de ERA5 se adapta mejor. Descargamos **dos** y las comparamos con 156 meses de la estación ESPOCH:
+
+| | ERA5 | **ERA5-Land** ⭐ |
+|---|:---:|:---:|
+| Celda | 0,25° (~31 km) | **0,1° (~9 km)** |
+| Datos | cada hora, desde 1940 | cada hora, desde 1950 |
+| Lluvia mes a mes (correlación r) | 0,66 | 0,64 |
+| Lluvia año a año (r) | 0,71 | 0,71 |
+| Factor de calibración de la lluvia | 0,36 | 0,23 |
+| Temperatura frente a la estación | **4,6 °C más fría** | **1,7 °C más fría** |
+
+**Conclusión:** en lluvia, las dos aciertan casi igual *el ritmo*, pero ninguna *la cantidad*, así que calibramos con la estación. En temperatura, ERA5 promedia montañas más altas en su celda de 31 km; ERA5-Land, con 9 km y corrección por altura, queda mucho más cerca del valle. **Elegimos ERA5-Land** como fuente principal y dejamos ERA5 como control. Usamos su versión *serie de tiempo en un punto* (muestra acotada: solo el punto del colegio, 1990–2026). Para aguaceros de una hora ninguna sirve: ahí usamos las curvas del INAMHI.
+
 <details>
 <summary><b>En tu computadora</b></summary>
 
@@ -151,7 +166,7 @@ Usamos **Claude** (Anthropic) como asistente para reescribir y probar el código
 ## 📚 Fuentes, créditos y licencias
 
 - **ERA5-Land y ERA5:** Copernicus Climate Change Service (C3S), Climate Data Store, CC BY 4.0. *Contiene información modificada del Copernicus Climate Change Service (2026).*
-- **Estación ESPOCH:** anuarios climatológicos 2012–2025.
+- **Estación ESPOCH:** anuarios climatológicos 2012–2025, publicados por la ESPOCH. No indican licencia: los citamos como fuente y usamos sus totales mensuales con fines educativos y de verificación. Las licencias MIT y CC BY de este repositorio **no** se aplican a esos datos.
 - **INAMHI** (2015, v. 2019): *Determinación de ecuaciones para el cálculo de intensidades máximas de precipitación.*
 - **Edificio:** Gavilanes Fiallos et al., *Revista Conrado* 20(99), 2024; tesis UNACH 2024; plano de 1921, INPC ficha 979 (citado como fuente, no reproducido).
 - **Eventos:** SNGR SitRep; El Comercio, Primicias y El Universo (17–18 nov 2026); ECU 911.
