@@ -77,6 +77,22 @@ button{font-family:inherit}
 .tap.hail{background:#5aa9e6;box-shadow:0 4px 0 #2a6ea8,0 6px 12px rgba(0,0,0,.3)}
 .tap svg{width:24px;height:24px}
 .tap.done{display:none}
+.tap::before{content:'';position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#58CC02 calc(var(--p,0)*1turn),rgba(255,255,255,.7) 0);-webkit-mask:radial-gradient(circle,transparent 30px,#000 31px);mask:radial-gradient(circle,transparent 30px,#000 31px);pointer-events:none}
+.tap svg{transform:scale(calc(1 - var(--p,0)*.45));transition:transform .15s}
+.tap .cnt{position:absolute;top:-12px;right:-12px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#24323d;color:#fff;font:700 13px/22px Fredoka,sans-serif;border:2px solid #fff}
+.tap.golpe{animation:golpe .2s}@keyframes golpe{40%{transform:scale(.78) rotate(-8deg)}}
+.tap.avisado{background:#8549ba;box-shadow:0 4px 0 #5c2f85;animation:pulse .4s infinite}
+#game.vigia .tap .cnt,#game.vigia .tap::before{display:none}
+#game.clase #say h2{font-size:27px}#game.clase #say p{font-size:20px}#game.clase #btns .btn{font-size:18px}
+#zoom{left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+#zoom button{width:46px;height:46px;border-radius:14px;border:2px solid #e5e5e5;border-bottom-width:4px;background:#fff;font:700 26px/1 Fredoka,sans-serif;color:#24323d;cursor:pointer;display:grid;place-items:center;padding:0}
+#zoom button:active{transform:translateY(2px);border-bottom-width:2px}
+#game.guard #zoom{left:auto;right:14px;top:auto;bottom:250px;transform:none}
+@media(max-width:700px){#zoom{top:auto;bottom:150px;transform:none;left:8px}#zoom button{width:40px;height:40px;font-size:22px}#game.guard #zoom{bottom:300px;right:8px}}
+.mision{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#f1f9ff;border:2px solid #cfe8fb;border-radius:16px;padding:10px 12px;margin:10px 0 12px}
+.mision>span .ico3{width:44px;height:44px}.mision>div:not(.mbt){flex:1;min-width:180px}.mision b{display:block;font-family:Fredoka,sans-serif;font-size:17px}.mision small{display:block;font-weight:700;color:#56636d}
+.mision .mbt{display:flex;gap:6px}.mision .btn{padding:8px 12px;font-size:14px}
+.lista-c{margin:10px 0 0;background:#eefbe3;border-radius:12px;padding:10px 12px;display:grid;gap:4px}.lista-c span::before{content:'☐ ';font-weight:800;color:#58a700}
 @keyframes pulse{50%{transform:scale(1.13)}}
 .fx{position:absolute;z-index:8;pointer-events:none}
 .fx.part{width:14px;height:14px;margin:-7px;transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s}
@@ -312,6 +328,7 @@ section.band{min-height:calc(100svh - 68px)}
 .elegida{position:absolute;top:-14px;right:14px;background:#FFC300;color:#4A3800;font:600 14px Fredoka;border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 #E0A500}
 #brand{display:flex;gap:10px;align-items:center}.logo-lum{width:46px;height:46px;object-fit:contain;border-radius:10px;background:#F7F7F7;flex:none}
 @media(max-width:700px){.logo-lum{width:34px;height:34px}}
+.mapa-tip{background:#e3f6ff;border:2px solid #b8e6fb;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700;color:#1d4e66}
 .visor-wrap,.mapa3d-wrap{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 0 rgba(60,40,140,.15),0 16px 40px rgba(0,0,0,.18);background:#1F2547}
 .visor-wrap iframe{display:block;width:100%;height:820px;border:0}.mapa3d-wrap iframe{display:block;width:100%;height:680px;border:0}
 @media(max-width:980px){.visor-wrap iframe{height:1100px}}@media(max-width:700px){.mapa3d-wrap iframe{height:560px}}
@@ -397,12 +414,13 @@ section.band{min-height:calc(100svh - 68px)}
     </svg>
     <button id="sayX" class="sayx" aria-label="Cerrar mensaje" title="Cerrar">×</button><div id="say"><h2 id="sayH"></h2><p id="sayP"></p><div id="btns"></div></div>
   </div>
+  <div id="zoom" class="ui" role="group" aria-label="Zoom"><button id="zIn" aria-label="Acercar" title="Acercar">+</button><button id="zOut" aria-label="Alejar" title="Alejar">−</button><button id="zRe" aria-label="Vista inicial" title="Vista inicial"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12a7 7 0 1 0 2-5" fill="none" stroke="#24323d" stroke-width="2.6" stroke-linecap="round"/><path d="M4 3v5h5" fill="none" stroke="#24323d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <div id="feedback" class="ui"><div><h3 id="fbH"></h3><p id="fbP"></p></div><button class="btn g" id="fbB">Continuar</button></div>
   <div id="joy" class="ui" aria-label="Joystick para caminar"><div id="knob"></div></div>
   <button id="accion" class="ui" aria-label="Mantén presionado para limpiar"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M14 3l7 7-3 3-7-7z" fill="#fff"/><path d="M11 6l-8 8 2 5 5 2 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Limpiar</span></button>
   <div id="prompt" class="ui"></div>
   <div id="aviso" class="ui">¡Estás bajo la lluvia en el patio! Ve a los corredores</div>
-  <div id="hint" class="ui"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar · <kbd>Shift</kbd> correr · mantén <kbd>E</kbd> limpiar · arrastra para girar la cámara</div>
+  <div id="hint" class="ui"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> caminar · <kbd>Shift</kbd> correr · <span id="hintAcc">mantén <kbd>E</kbd> limpiar ·</span> <kbd>+</kbd><kbd>−</kbd> zoom · arrastra para girar la cámara</div>
   <div id="note" class="ui">Material para conversar y prepararse. No es un pronóstico ni una evaluación oficial de riesgo.</div>
   <div id="modal"><div class="card" id="modalC"></div></div>
 </div>
@@ -529,6 +547,7 @@ section.band{min-height:calc(100svh - 68px)}
 <section class="band" id="mapa"><div class="in">
   <h2>Mapa 3D de seguridad</h2>
   <p class="lead">El relieve real alrededor del colegio y tres peligros: dónde se junta el agua, dónde puede arder la vegetación y dónde pega más el calor. Los rombos rojos son los puntos con agua del 17 de noviembre.</p>
+  <p class="mapa-tip"><b>¿Primera vez?</b> Toca <b>▶ Recorrido guiado</b> dentro del mapa: en 7 pasos te muestra el colegio, por dónde baja el agua y qué significan los colores. Usa <b>+</b> y <b>−</b> para acercarte.</p>
   <div class="mapa3d-wrap"><iframe src="mapa3d.html" title="Mapa 3D de seguridad del Colegio Pedro Vicente Maldonado" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
   <p class="small"><a href="mapa3d.html" target="_blank" rel="noopener">Abrir el mapa en pantalla completa</a> · Relieve: Copernicus GLO-30. Cobertura del suelo: ESA WorldCover 2021. Calles y edificios: © colaboradores de OpenStreetMap (ODbL).</p>
   <h2 style="margin-top:34px">Dónde está todo</h2>

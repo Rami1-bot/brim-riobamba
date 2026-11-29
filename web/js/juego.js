@@ -246,6 +246,7 @@ const salpicaduras = new THREE.Points(salpic, new THREE.PointsMaterial({color: '
 // suciedad
 const items = [];
 const HOJA = '<svg viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z" fill="#fff"/><path d="M5 19l9-9" stroke="#e07a2e" stroke-width="2"/></svg>';
+const MEGA = '<svg viewBox="0 0 24 24"><path d="M4 10h3l8-4v12l-8-4H4z" fill="#fff"/><path d="M18 9q2 3 0 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const HIELO = '<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4" fill="#fff"/><circle cx="16" cy="12" r="4" fill="#fff"/><circle cx="10" cy="17" r="3.5" fill="#fff"/></svg>';
 function ensuciar(granizo) {
   items.forEach(it => { scene.remove(it.mesh); it.el.remove(); if (it.ring) scene.remove(it.ring); }); items.length = 0;
@@ -258,16 +259,16 @@ function ensuciar(granizo) {
     }
     g.position.set(pt.x, pt.y + 0.15, pt.z); scene.add(g);
     const el = document.createElement('button'); el.className = 'tap' + (granizo ? ' hail' : ''); el.setAttribute('aria-label', `Limpiar ${pt.tipo} del patio ${pt.k + 1}`);
-    el.innerHTML = granizo ? HIELO : HOJA; el.style.display = 'none'; game.appendChild(el);
-    const it = {...pt, mesh: g, el, limpio: false, pos: new THREE.Vector3(pt.x, pt.y + 1.2, pt.z)};
+    const vmax = (pt.tipo === 'desagüe' ? 3 : 2) + (granizo ? 1 : 0); el.innerHTML = (granizo ? HIELO : HOJA) + `<span class="cnt">${vmax}</span>`; el.style.setProperty('--p', 0); el.style.display = 'none'; game.appendChild(el);
+    const it = {...pt, mesh: g, el, limpio: false, vida: vmax, max: vmax, ultToque: 0, pos: new THREE.Vector3(pt.x, pt.y + 1.2, pt.z)};
     if (guard.on) { it.ring = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.3, 24), new THREE.MeshBasicMaterial({color: '#FFC300', transparent: true, opacity: 0.8, side: THREE.DoubleSide})); it.ring.rotation.x = -Math.PI / 2; it.ring.position.set(pt.x, pt.y + 0.04, pt.z); scene.add(it.ring); }
     el.onclick = ev => limpiar(it, ev); items.push(it);
   });
 }
 let ultimo = 0, combo = 0, puntosNivel = 0;
-function fxEn(x, y, granizo) {
+function fxEn(x, y, granizo, n = 12) {
   const r = document.createElement('div'); r.className = 'fx ring'; r.style.left = x + 'px'; r.style.top = y + 'px'; game.appendChild(r); setTimeout(() => r.remove(), 500);
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < n; i++) {
     const p = document.createElement('div'); p.className = 'fx part'; p.style.left = x + 'px'; p.style.top = y + 'px';
     p.style.background = granizo ? '#fff' : ['#e07a2e', '#c9a227', '#6b8e23', '#a0522d'][i % 4]; p.style.borderRadius = granizo ? '50%' : '0 70% 0 70%';
     game.appendChild(p); const a = Math.random() * 6.28, d = 50 + Math.random() * 70;
@@ -277,17 +278,29 @@ function fxEn(x, y, granizo) {
 }
 function flotar(x, y, txt) { const t = document.createElement('div'); t.className = 'fx pts'; t.style.left = x + 'px'; t.style.top = y + 'px'; t.textContent = txt; game.appendChild(t); setTimeout(() => t.remove(), 950); }
 function sumarXP(n) { prog.xp += n; puntosNivel += n; $('xp').textContent = prog.xp; }
-function limpiar(it, ev) {
+function marcarToques(it) { const p = 1 - it.vida / it.max; it.el.style.setProperty('--p', p); const c = it.el.querySelector('.cnt'); if (c) c.textContent = it.vida;
+  const hijos = it.mesh.children, quitar = Math.round(p * hijos.length); hijos.forEach((m, i) => m.visible = i >= quitar); }
+function limpiar(it, ev, total) {
   if (it.limpio || estado !== 'prep') return;
-  Sonido.iniciar(); it.limpio = true; it.el.classList.add('done'); it.t0 = performance.now(); if (it.ring) it.ring.visible = false;
+  Sonido.iniciar();
   const r = game.getBoundingClientRect(), x = (ev && ev.clientX ? ev.clientX : r.left + parseFloat(it.el.style.left)) - r.left, y = (ev && ev.clientY ? ev.clientY : r.top + parseFloat(it.el.style.top)) - r.top;
+  if (!total && modoJ !== 'estudiante' && it.vida > 1) {
+    it.vida--; it.ultToque = performance.now(); marcarToques(it);
+    it.el.classList.remove('golpe'); void it.el.offsetWidth; it.el.classList.add('golpe');
+    fxEn(x, y, NIVELES[nivel].granizo, 6); Sonido.blip(); sumarXP(2); flotar(x, y - 20, '+2'); try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
+    return;
+  }
+  it.limpio = true; if (it.ring) it.ring.visible = false;
+  if (modoJ === 'estudiante') { it.el.innerHTML = MEGA; it.el.classList.add('avisado'); it.t0 = performance.now() + 900; setTimeout(() => it.el.classList.add('done'), 900); flotar(x, y - 44, '¡Avisado!'); }
+  else { it.el.classList.add('done'); it.t0 = performance.now(); flotar(x, y - 46, '¡Libre!'); Sonido.salpicar(); }
   fxEn(x, y, NIVELES[nivel].granizo); Sonido.pop(); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {}
   const now = performance.now(); combo = now - ultimo < 1300 ? combo + 1 : 1; ultimo = now;
   const pts = 10 + (combo > 1 ? Math.min(combo, 5) * 5 : 0); sumarXP(pts); flotar(x, y - 20, '+' + pts);
   if (combo >= 3) { const c = document.createElement('div'); c.className = 'fx combo'; c.textContent = `¡Combo x${combo}!`; game.appendChild(c); setTimeout(() => c.remove(), 950); Sonido.combo(combo); }
   const hechos = items.filter(i => i.limpio).length; $('barra').style.width = hechos / items.length * 100 + '%';
-  if (hechos === items.length) { decir('¡Todo limpio!', '¡Impecable! Canaletas y desagües listos. Ahora sí, que venga la lluvia.', [], 'celebra'); Sonido.fanfarria(); setTimeout(empezarTormenta, 1500); }
-  else if (hechos === Math.ceil(items.length / 2)) decir('¡Vas por la mitad!', 'Sigue así. No te olvides de los desagües del centro de cada patio.', [], 'celebra');
+  if (hechos === items.length) { if (modoJ === 'docente') { decir('¡Todo listo!', 'Canaletas y desagües limpios. Cuando el curso esté listo, empiecen la lluvia.', [['Empezar la lluvia', empezarTormenta, 'g']], 'celebra'); Sonido.fanfarria(); }
+    else { decir(modoJ === 'estudiante' ? '¡Avisaste todo!' : '¡Todo limpio!', modoJ === 'estudiante' ? '¡Muy bien, vigía! El conserje ya limpió todo lo que encontraste. Ahora sí, que venga la lluvia.' : '¡Impecable! Canaletas y desagües listos. Ahora sí, que venga la lluvia.', [], 'celebra'); Sonido.fanfarria(); setTimeout(empezarTormenta, 1500); } }
+  else if (hechos === Math.ceil(items.length / 2)) decir('¡Vas por la mitad!', 'Sigue así. No te olvides de los desagües del centro de cada patio.', modoJ === 'docente' ? [['Empezar la lluvia ya', empezarTormenta, 'w']] : [], 'celebra');
 }
 
 const labels = [['Patio 1', -16.3, 2, 0], ['Patio 2', 16, 2, 0], ['Parque Sucre', 0, 8, 58], ['Azotea de 1916', 0, 21, 19.8], ['Biblioteca', -27, 6, 6], ['Punto de encuentro (propuesta)', 0, 6, 41]].map(([t, x, y, z]) => {
@@ -326,6 +339,15 @@ function paso(s, dt) {
 }
 
 // ================== INTERFAZ ==================
+const perfilJ = () => { try { return localStorage.getItem('brim_perfil') || ''; } catch (e) { return ''; } };
+const MISIONES = {
+  estudiante: {t: 'Vigía del patio', d: 'Encuentra lo que está tapado y toca para avisar. El conserje lo limpia: tú nunca subes al techo.', ico: 'megafono'},
+  docente: {t: 'Modo clase', d: 'Sin reloj y con letra grande. Cada pregunta abre una conversación con el curso.', ico: 'libros'},
+  familia: {t: 'Recoger a los chicos', d: 'Ya está lloviendo: camina hasta el punto de encuentro sin cruzar los patios.', ico: 'corazon'},
+  personal: {t: 'Conserje', d: 'Limpia canaletas y desagües a toques, contra el reloj. Al final, tu lista de mantenimiento.', ico: 'escoba'},
+  tecnico: {t: 'Laboratorio', d: 'Cambia la lluvia, el desagüe y la obstrucción, y mira los números del cálculo.', ico: 'lupa'},
+  '': {t: 'Conserje', d: 'Limpia canaletas y desagües a toques antes de que llegue el aguacero.', ico: 'escoba'}};
+let modoJ = perfilJ(), fam = {llego: false};
 let estado = 'menu', nivel = 0, prepFin = 0, respuestas = [], ultTic = 0;
 $('xp').textContent = prog.xp;
 const pintarMute = () => $('mute').innerHTML = Sonido.mudo ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#24323d"/><path d="M16 9l5 6M21 9l-5 6" stroke="#d33" stroke-width="2.5" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#24323d"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#24323d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -339,7 +361,7 @@ function menu() {
 }
 function elegirNivel() {
   const c = $('modalC');
-  c.innerHTML = `<h2>Elige una tormenta</h2><p class="small">Cada nivel es un aguacero real de 1 hora, con la fuerza que da el INAMHI para la estación ESPOCH.</p><div class="modo"><button data-m="guardian" aria-pressed="${prog.modo !== 'dron'}"><b><span>${ICO.persona()}</span>Modo guardián</b><small>Caminas por el colegio como estudiante</small></button><button data-m="dron" aria-pressed="${prog.modo === 'dron'}"><b><span>${ICO.dron()}</span>Vista dron</b><small>Tocas las hojas desde arriba</small></button></div><div class="lv">${NIVELES.map((n, i) => {
+  c.innerHTML = `<h2>Elige una tormenta</h2><p class="small">Cada nivel es un aguacero real de 1 hora, con la fuerza que da el INAMHI para la estación ESPOCH.</p>${(() => { const P = perfilJ(), m = MISIONES[P] || MISIONES['']; return `<div class="mision"><span>${ICO[m.ico]()}</span><div><b>Tu misión: ${m.t}</b><small>${m.d}</small></div><div class="mbt">${P === 'tecnico' ? '<button class="btn b" id="irLab">Abrir laboratorio</button>' : ''}<button class="btn w" id="cambiarP">${P ? 'Cambiar' : '¿Quién eres?'}</button></div></div>`; })()}<div class="modo"${perfilJ() === 'familia' ? ' hidden' : ''}><button data-m="guardian" aria-pressed="${prog.modo !== 'dron'}"><b><span>${ICO.persona()}</span>Modo guardián</b><small>Caminas por el colegio como estudiante</small></button><button data-m="dron" aria-pressed="${prog.modo === 'dron'}"><b><span>${ICO.dron()}</span>Vista dron</b><small>Tocas las hojas desde arriba</small></button></div><div class="lv">${NIVELES.map((n, i) => {
     const st = prog.estrellas[i] || 0, bloq = i > prog.nivel;
     return `<button class="btn ${bloq ? 'w' : i === 3 ? '' : 'b'}" data-i="${i}" ${bloq ? 'disabled' : ''}>${n.nombre}<small>${fmt(lluviaMM(60, n.T))} mm en 1 hora · ${bloq ? 'bloqueado' : '★'.repeat(st) + '☆'.repeat(3 - st)}</small></button>`; }).join('')}</div>
     <p class="small" style="margin-top:12px">Tarjetas: ${prog.cartas.length} de 4 · Puntos: ${prog.xp}</p>
@@ -347,8 +369,10 @@ function elegirNivel() {
   c.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { Sonido.iniciar(); Sonido.pop(); prog.modo = b.dataset.m; guardar(); c.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   c.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { Sonido.iniciar(); Sonido.pop(); cerrarModal(); empezarNivel(+b.dataset.i); });
   $('cerrar').onclick = cerrarModal; if ($('verCartas')) $('verCartas').onclick = verCartas;
+  $('cambiarP').onclick = () => { Sonido.pop(); window.ParaTi && ParaTi.abrir(); }; if ($('irLab')) $('irLab').onclick = () => { Sonido.pop(); libre(); };
   $('modal').style.display = 'grid';
 }
+addEventListener('brimperfil', () => { modoJ = perfilJ(); if ($('modal').style.display === 'grid' && $('modalC').querySelector('.mision')) elegirNivel(); });
 const tarjeta = f => `<div class="fact"><h3>${f.h}</h3><p>${f.p}</p><small>Fuente: ${f.s}</small></div>`;
 function verCartas() { $('modalC').innerHTML = '<h2>Mis tarjetas</h2>' + prog.cartas.map(i => tarjeta(NIVELES[i].fact)).join('') + '<button class="btn w" id="cerrar" style="margin-top:12px">Volver</button>'; $('cerrar').onclick = elegirNivel; }
 function cerrarModal() { $('modal').style.display = 'none'; }
@@ -359,13 +383,29 @@ function limpiarEscena() {
   ninos.forEach(n => n.dest = null); $('feedback').classList.remove('on'); Sonido.lluvia(0);
 }
 function empezarNivel(i) {
-  nivel = i; respuestas = []; puntosNivel = 0; combo = 0; const n = NIVELES[i]; limpiarEscena(); if (prog.modo !== 'dron') entrarGuardian(); ensuciar(!!n.granizo);
+  modoJ = perfilJ(); fam = {llego: false};
+  nivel = i; respuestas = []; puntosNivel = 0; combo = 0; const n = NIVELES[i]; limpiarEscena();
+  game.classList.toggle('clase', modoJ === 'docente'); game.classList.toggle('vigia', modoJ === 'estudiante');
+  if (prog.modo !== 'dron' || modoJ === 'familia') entrarGuardian();
+  $('hintAcc').innerHTML = modoJ === 'familia' ? 've al anillo verde ·' : `mantén <kbd>E</kbd> ${modoJ === 'estudiante' ? 'avisar' : 'limpiar'} ·`; ensuciar(!!n.granizo);
   controls.autoRotate = false; ocultar('panel', 'clock'); $('hud').style.display = 'block'; $('barra').style.width = '0%';
   if (!guard.on) irA([0, 62, 70], [0, 2, 2]);
-  const prep = Math.round(n.prep * (guard.on ? 2.4 : 1));
-  decir(n.nombre, `Se acerca un aguacero de ${fmt(lluviaMM(60, n.T))} mm en una hora. ${n.granizo ? 'Viene con granizo, y el granizo tapa los desagües. ' : ''}${guard.on ? `Hoy eres el conserje del colegio. Tienes ${prep} segundos: camina hasta los anillos amarillos de los patios y mantén presionado para limpiar las bajantes y los desagües.` : `Hoy eres el conserje del colegio. Tienes ${prep} segundos: toca las hojas para limpiar las canaletas del techo y los desagües de los patios. ¡Rápido da combos!`}`,
-    [['¡Listo, a limpiar!', () => { estado = 'prep'; prepFin = performance.now() + prep * 1000; $('timer').style.display = 'block'; if (!guard.on) items.forEach(it => it.el.style.display = 'grid');
-      decir('¡Rápido!', 'Las canaletas recogen el agua del techo; los desagües la sacan de los patios. Si están tapados, el agua se queda.', [], 'preocupado'); }, 'g']], 'sorpresa');
+  const prep = Math.round(n.prep * (guard.on ? 2.4 : modoJ === 'estudiante' ? 1 : 1.5)), mm = `Se acerca un aguacero de ${fmt(lluviaMM(60, n.T))} mm en una hora. ${n.granizo ? 'Viene con granizo, y el granizo tapa los desagües. ' : ''}`;
+  const toques = n.granizo ? 4 : 3, arrancar = () => { estado = 'prep'; prepFin = performance.now() + prep * 1000; $('timer').style.display = 'block'; if (!guard.on) items.forEach(it => it.el.style.display = 'grid'); };
+  if (modoJ === 'familia') {
+    items.forEach(it => { if (it.ring) it.ring.visible = false; if (Math.random() < 0.5) { it.limpio = true; it.mesh.visible = false; } });
+    decir('Misión: recoger a los chicos', `${mm}Ya está lloviendo y vienes a recoger a los chicos. Camina por los corredores hasta el punto de encuentro, el anillo verde frente al Parque Sucre. No cruces los patios: se llenan de agua.`,
+      [['¡Vamos!', () => { estado = 'prep'; empezarTormenta(); }, 'g']], 'sorpresa'); return;
+  }
+  if (modoJ === 'docente') {
+    decir(n.nombre + ' · modo clase', `${mm}Sin reloj. Pidan a alguien del curso que ${guard.on ? 'camine hasta los anillos amarillos y mantenga presionado' : `toque cada montón hasta que se vaya`} para limpiar. Cuando estén listos, empiecen la lluvia.`,
+      [['¡Listo, a limpiar!', () => { arrancar(); prepFin = Infinity; $('timer').style.display = 'none'; decir('A limpiar', 'Las canaletas recogen el agua del techo; los desagües la sacan de los patios. ¿Quién quiere tocar la siguiente?', [['Empezar la lluvia', empezarTormenta, 'w']], 'feliz'); }, 'g']], 'feliz'); return;
+  }
+  const txt = modoJ === 'estudiante'
+    ? (guard.on ? `Hoy eres vigía del patio. Tienes ${prep} segundos: camina hasta los anillos amarillos y mantén presionado para avisar al conserje. Él limpia; tú nunca subes al techo ni metes la mano en el desagüe.` : `Hoy eres vigía del patio. Tienes ${prep} segundos: toca lo que esté tapado para avisar al conserje. Él lo limpia; tú nunca subes al techo.`)
+    : (guard.on ? `Hoy eres el conserje del colegio. Tienes ${prep} segundos: camina hasta los anillos amarillos de los patios y mantén presionado para limpiar las bajantes y los desagües.` : `Hoy eres el conserje del colegio. Tienes ${prep} segundos: toca cada montón hasta que se vaya: ${toques - 1} toques las canaletas y ${toques} los desagües. Los combos dan más puntos.`);
+  decir(n.nombre, mm + txt, [['¡Listo, a limpiar!', () => { arrancar();
+      decir('¡Rápido!', modoJ === 'estudiante' ? 'Busca hojas en las canaletas y en los desagües del centro de cada patio.' : 'Las canaletas recogen el agua del techo; los desagües la sacan de los patios. Si están tapados, el agua se queda.', [], 'preocupado'); }, 'g']], 'sorpresa');
 }
 function empezarTormenta() {
   if (estado !== 'prep') return;
@@ -375,7 +415,7 @@ function empezarTormenta() {
   sim = nuevaSim({dur: 60, T: n.T, q, tapon: n.granizo ? 1 : 0});
   lluvia.visible = true; granizo.visible = !!n.granizo; $('clock').style.display = 'block'; ninos.forEach(c => c.dest = c.casa); Sonido.trueno();
   const sucios = items.filter(i => !i.limpio).length;
-  if (guard.on) { guard.bajoLluvia = 0; guard.avisado = false; decir('¡Empezó a llover!', 'Sal del patio y ponte bajo los corredores. Las flechas verdes marcan la ruta segura hasta el punto de encuentro.', [], 'sorpresa'); return; }
+  if (guard.on) { guard.bajoLluvia = 0; guard.avisado = false; decir('¡Empezó a llover!', modoJ === 'familia' ? 'Sigue las flechas verdes por los corredores hasta el anillo verde del punto de encuentro.' : 'Sal del patio y ponte bajo los corredores. Las flechas verdes marcan la ruta segura hasta el punto de encuentro.', [], 'sorpresa'); return; }
   decir('¡Empezó a llover!', sucios ? `Quedaron ${sucios} cosas sin limpiar… Mira cómo el agua del techo baja por las bajantes hacia los patios.` : 'Mira cómo el agua del techo baja por las bajantes hacia los patios.', [], sucios ? 'preocupado' : 'feliz');
 }
 const PREG = {
@@ -384,6 +424,7 @@ const PREG = {
 };
 function preguntar(cual, seguir) {
   const [q, ops, bien, mal] = PREG[cual]; sim.pausa = true;
+  if (modoJ === 'docente') { decir('Pregunta para el curso', q + ' ¿Qué opinan? Conversen un minuto antes de ver las opciones.', [['Ver las opciones', () => decir('Pregunta de Don Pluvio', q, ops.map(([t, ok]) => [t, () => responder(ok, bien, mal, seguir), 'b']), 'sorpresa', true), 'g']], 'sorpresa', true); return; }
   decir('Pregunta de Don Pluvio', q, ops.map(([t, ok]) => [t, () => responder(ok, bien, mal, seguir), 'b']), 'sorpresa', true);
 }
 function responder(ok, bien, mal, seguir) {
@@ -399,18 +440,18 @@ function confeti() {
 function resultado() {
   estado = 'result'; const n = NIVELES[nivel];
   const dL = items.filter(i => i.tipo === 'desagüe' && i.limpio).length, cL = items.filter(i => i.tipo === 'canaleta' && i.limpio).length, cT = items.filter(i => i.tipo === 'canaleta').length;
-  const st = [dL === 2, cL === cT, respuestas.length === 2 && respuestas.every(Boolean)], nst = st.filter(Boolean).length;
+  const st = modoJ === 'familia' ? [fam.llego, guard.bajoLluvia < 2, respuestas.length === 2 && respuestas.every(Boolean)] : [dL === 2, cL === cT, respuestas.length === 2 && respuestas.every(Boolean)], nst = st.filter(Boolean).length;
   const sin = sim.V / 2 / PATIO_UNO * 100;
   sumarXP(nst * 30);
   const nueva = !prog.cartas.includes(nivel); if (nueva) prog.cartas.push(nivel);
   prog.estrellas[nivel] = Math.max(prog.estrellas[nivel] || 0, nst); prog.nivel = Math.max(prog.nivel, Math.min(3, nivel + 1)); guardar();
   $('modalC').innerHTML = `<h2>${n.nombre}: ¡terminaste!</h2>
     <div class="stars">${st.map(s => `<span class="${s ? 'on' : ''}">★</span>`).join('')}</div>
-    <p class="small" style="text-align:center">desagües limpios ${dL}/2 · ${guard.on ? 'bajantes' : 'canaletas'} limpias ${cL}/${cT} · respuestas correctas ${respuestas.filter(Boolean).length}/2 · <b>+${puntosNivel} puntos</b></p>
+    <p class="small" style="text-align:center">${modoJ === 'familia' ? `punto de encuentro: <b>${fam.llego ? 'llegaste' : 'no llegaste'}</b>` : `desagües ${modoJ === 'estudiante' ? 'avisados' : 'limpios'} ${dL}/2 · ${guard.on ? 'bajantes' : 'canaletas'} ${modoJ === 'estudiante' ? 'avisadas' : 'limpias'} ${cL}/${cT}`} · respuestas correctas ${respuestas.filter(Boolean).length}/2 · <b>+${puntosNivel} puntos</b></p>
     ${guard.on ? `<p class="small" style="text-align:center">Tiempo bajo la lluvia en el patio: <b>${fmt(guard.bajoLluvia, 0)} s</b>${guard.bajoLluvia < 2 ? ' · ¡te cuidaste muy bien!' : ''}</p>` : ''}
     <div class="cmp"><div>Tu patio<b>${fmt(sim.maxH)} cm</b>con lo que limpiaste</div><div>Sin limpiar nada<b>${fmt(sin)} cm</b>todo tapado</div></div>
     <p>Cayeron <b>${fmt(sim.P)} mm</b> en una hora: llegaron <b>${fmt(sim.V, 0)} m³</b> de agua a los patios, unas ${fmt(sim.V * 1000 / 20, 0)} cubetas de 20 litros.${n.granizo ? ' El granizo fue tapando los desagües durante la tormenta: por eso hay que revisarlos después de cada granizada.' : ''}</p>
-    <p style="margin:10px 0 0;background:#e3f2fb;border-radius:12px;padding:8px 12px"><b>Lo más importante:</b> que el personal limpie canaletas y desagües antes de febrero y de octubre, cuando empiezan las lluvias. Si ves uno tapado, avisa.</p><p style="margin:10px 0 0"><b>${nueva ? '¡Tarjeta nueva!' : 'Tu tarjeta:'}</b></p>${tarjeta(n.fact)}
+    <p style="margin:10px 0 0;background:#e3f2fb;border-radius:12px;padding:8px 12px"><b>Lo más importante:</b> que el personal limpie canaletas y desagües antes de febrero y de octubre, cuando empiezan las lluvias. Si ves uno tapado, avisa.</p>${modoJ === 'personal' ? '<div class="lista-c"><b>Lista del conserje</b><span>Canaletas y bajantes: antes de febrero y de octubre</span><span>Desagües del centro de los 2 patios</span><span>Revisar de nuevo después de cada granizada</span><span>Anotar y reportar humedad en muros y biblioteca</span><span>Nunca subir solo al techo: con equipo y acompañado</span></div>' : ''}${modoJ === 'docente' ? '<p style="margin:10px 0 0;background:#fff4d6;border-radius:12px;padding:8px 12px"><b>Para conversar:</b> ¿por qué el agua del techo termina en los patios? ¿A quién avisamos si vemos un desagüe tapado? ¿Por dónde salimos si el patio se llena?</p>' : ''}<p style="margin:10px 0 0"><b>${nueva ? '¡Tarjeta nueva!' : 'Tu tarjeta:'}</b></p>${tarjeta(n.fact)}
     <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${nivel < 3 ? '<button class="btn g" id="sig">Siguiente nivel</button>' : ''}<button class="btn w" id="rep">Repetir</button><button class="btn w" id="men">Elegir tormenta</button></div>`;
   $('modal').style.display = 'grid';
   $('modalC').querySelectorAll('.stars span').forEach((s, i) => setTimeout(() => { s.classList.add('show'); if (st[i]) Sonido.estrella(i); }, 350 + i * 380));
@@ -456,6 +497,13 @@ $('mJugar').onclick = () => { Sonido.iniciar(); cerrarModal(); menu(); elegirNiv
 $('mLibre').onclick = () => { Sonido.iniciar(); libre(); };
 
 let camTo = null;
+function zoom(f) { Sonido.iniciar(); Sonido.pop();
+  if (guard.on) { guard.zoom = Math.min(1.8, Math.max(0.45, (guard.zoom || 1) * f)); return; }
+  controls.autoRotate = false; const t = controls.target.clone(), d = camera.position.clone().sub(t);
+  camTo = {p: t.clone().add(d.setLength(THREE.MathUtils.clamp(d.length() * f, controls.minDistance, controls.maxDistance))), t}; }
+$('zIn').onclick = () => zoom(0.72); $('zOut').onclick = () => zoom(1.38);
+$('zRe').onclick = () => { Sonido.iniciar(); Sonido.pop(); if (guard.on) { guard.zoom = 1; return; } irA([85, 75, 115], [0, 4, 4]); };
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,select')) return; if (location.hash && location.hash !== '#juego') return; if (e.key === '+') zoom(0.8); if (e.key === '-') zoom(1.25); });
 function irA(pos, tgt) { const t = new THREE.Vector3(...tgt), k = camera.aspect < 0.8 ? 1.9 : camera.aspect < 1.2 ? 1.35 : 1; camTo = {p: new THREE.Vector3(...pos).sub(t).multiplyScalar(k).add(t), t}; }
 controls.addEventListener('start', () => { camTo = null; controls.autoRotate = false; });
 
@@ -533,7 +581,7 @@ function actualizarGuardian(dt, now) {
   avatar.position.set(g.x, g.y + (moviendo ? Math.abs(Math.sin(g.fase)) * 0.08 : 0), g.z); avatar.rotation.y = g.yaw;
   const sw = moviendo ? Math.sin(g.fase) * 0.7 : 0; avatar.userData.piernas[0].rotation.x = sw; avatar.userData.piernas[1].rotation.x = -sw; avatar.userData.brazos[0].rotation.x = -sw * 0.8; avatar.userData.brazos[1].rotation.x = sw * 0.8;
   // cámara detrás del personaje (más cerca bajo techo)
-  const bajoTecho = sueloEn(g.x, g.z) === PISO && patioDe(g.x, g.z) < 0, dist = bajoTecho ? 6.5 : 9, alto = bajoTecho ? 3.4 : 5.5;
+  const bajoTecho = sueloEn(g.x, g.z) === PISO && patioDe(g.x, g.z) < 0, zf = g.zoom || 1, dist = (bajoTecho ? 6.5 : 9) * zf, alto = (bajoTecho ? 3.4 : 5.5) * zf;
   let dd = dist; for (let t = 0.6; t <= dist; t += 0.3) { if (!libreEn(g.x - f[0] * t, g.z - f[1] * t)) { dd = Math.max(1.6, t - 0.5); break; } }
   const cp = new THREE.Vector3(g.x - f[0] * dd, g.y + alto * (0.55 + 0.45 * dd / dist), g.z - f[1] * dd);
   camera.position.lerp(cp, Math.min(1, dt * 6)); camera.lookAt(g.x + f[0] * 7, g.y + 1.6, g.z + f[1] * 7);
@@ -548,11 +596,13 @@ function actualizarGuardian(dt, now) {
     let cerca = null, dmin = 2.4; items.forEach(it => { if (it.limpio) return; const d = Math.hypot(it.x - g.x, it.z - g.z); if (d < dmin) { dmin = d; cerca = it; } if (it.ring) { it.ring.material.opacity = 0.5 + Math.sin(now / 200) * 0.3; it.ring.scale.setScalar(1 + Math.sin(now / 300) * 0.08); } });
     const presiona = teclas.has('e') || teclas.has(' ') || g.accion;
     if (cerca) { g.hold = presiona ? g.hold + dt : Math.max(0, g.hold - dt * 2); const fr = Math.min(1, g.hold / 0.7);
-      pr.style.display = 'flex'; pr.innerHTML = `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#fff3" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#58CC02" stroke-width="5" stroke-dasharray="${fr * 94.2} 94.2" transform="rotate(-90 18 18)"/></svg><span>${matchMedia('(pointer:coarse)').matches ? 'Mantén' : 'Mantén <kbd>E</kbd>'} para limpiar ${cerca.tipo === 'desagüe' ? 'el desagüe' : 'la bajante'}</span>`;
+      pr.style.display = 'flex'; pr.innerHTML = `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#fff3" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#58CC02" stroke-width="5" stroke-dasharray="${fr * 94.2} 94.2" transform="rotate(-90 18 18)"/></svg><span>${matchMedia('(pointer:coarse)').matches ? 'Mantén' : 'Mantén <kbd>E</kbd>'} para ${modoJ === 'estudiante' ? 'avisar del problema en' : 'limpiar'} ${cerca.tipo === 'desagüe' ? 'el desagüe' : 'la bajante'}</span>`;
       $('accion').classList.add('listo');
-      if (fr >= 1) { g.hold = 0; limpiar(cerca, pantalla(cerca.pos)); }
+      if (fr >= 1) { g.hold = 0; limpiar(cerca, pantalla(cerca.pos), true); }
     } else { g.hold = 0; pr.style.display = 'none'; $('accion').classList.remove('listo'); }
   } else { pr.style.display = 'none'; $('accion').classList.remove('listo'); }
+  if (modoJ === 'familia' && estado === 'storm' && !fam.llego && Math.hypot(g.x, g.z - 41) < 3.4) { fam.llego = true; sumarXP(50); confeti(); Sonido.fanfarria();
+    decir('¡Llegaste!', 'Estás en el punto de encuentro, lejos de los patios y de los muros. Aquí esperas a los chicos con calma, sin entrar a buscarlos.', [], 'celebra'); }
   // bajo la lluvia en el patio
   const av = $('aviso'), llueve = sim && !sim.fin && sim.t < sim.dur && !sim.pausa;
   if (estado === 'storm' && llueve && k >= 0) { g.bajoLluvia += dt; av.style.display = 'block';
@@ -623,7 +673,9 @@ function frame() {
     if (r < 5) { if (!$('timer').classList.contains('urge')) { $('timer').classList.add('urge'); decir('¡Se acaba el tiempo!', '¡Apúrate, ya vienen las nubes!', [], 'nervioso'); } if (Math.ceil(r) !== ultTic) { ultTic = Math.ceil(r); Sonido.tic(); } }
     if (r <= 0) { const s = items.filter(i => !i.limpio).length; empezarTormenta(); if (s) decir('¡Se acabó el tiempo!', `Quedaron ${s} cosas tapadas. Ahora el agua no va a tener por dónde salir…`, [], 'enojado'); }
   }
-  items.forEach(it => { proyectar(it.el, it.pos); if (it.limpio && it.mesh.visible) { const k = (now - it.t0) / 300; it.mesh.scale.setScalar(Math.max(0.01, 1 - k)); it.mesh.position.y += dt * 4; if (k >= 1) it.mesh.visible = false; } });
+  if (estado === 'prep' && !guard.on && modoJ !== 'estudiante' && (NIVELES[nivel].rayos || NIVELES[nivel].granizo)) items.forEach(it => {
+    if (!it.limpio && it.vida < it.max && now - it.ultToque > 2600) { it.vida++; it.ultToque = now; marcarToques(it); flotar(parseFloat(it.el.style.left), parseFloat(it.el.style.top) - 34, '¡Viento!'); } });
+  items.forEach(it => { proyectar(it.el, it.pos); if (it.limpio && it.mesh.visible && now > it.t0) { const k = (now - it.t0) / 300; it.mesh.scale.setScalar(Math.max(0.01, 1 - k)); it.mesh.position.y += dt * 4; if (k >= 1) it.mesh.visible = false; } });
   labels.forEach((l, i) => { proyectar(l.el, l.pos); if ((estado === 'prep' && i < 2) || (i === 4 && !(verHumedad || estado === 'result' || estado === 'storm')) || (i === 5 && !rutas.visible)) l.el.style.visibility = 'hidden'; });
   const raining = !!(sim && !sim.fin && sim.t < sim.dur);
   let h = [0, 0];

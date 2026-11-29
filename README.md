@@ -61,6 +61,10 @@ En cada pantalla, el botón **"¿Qué es esto?"** abre un recorrido guiado. Con 
 
 El botón **"¿Quién eres?"** arma un recorrido de 4 pasos según quién visita Brim: **estudiante** (jugar, clasificar acciones, ruta segura), **docente** (actividad, cartel, maqueta de cartón, prueba del mensaje), **familia o vecino** (mensaje principal, mapa de peligros, punto de encuentro), **personal y directivos** (mantenimiento, meses de lluvia, cuánta agua se junta) y **técnico o jurado** (gráficos, método, versión de ERA5, límites). También permite activar **letra más grande** y **menos movimiento**.
 
+**El juego cambia según el perfil:** el estudiante es **vigía** (toca para avisar y el conserje limpia), el docente juega en **modo clase** (sin reloj, letra grande y preguntas para conversar), la familia hace la misión **recoger a los chicos** (caminar hasta el punto de encuentro sin cruzar los patios), el personal es **conserje** (limpieza a toques y lista de mantenimiento) y el técnico va al **laboratorio**. Cada montón de hojas se limpia a toques (2 en canaletas, 3 en desagües, uno más con granizo) y en las tormentas fuertes el viento vuelve a ensuciar. Hay botones de **zoom** (+, −, vista inicial).
+
+**El mapa 3D** trae una guía de 3 pasos, un **recorrido guiado** de 7 paradas, una leyenda tipo semáforo con palabras simples, zoom y un botón para ocultar el panel.
+
 ## 🧩 Lo que integra Brim (trabajo del equipo Luminaris)
 
 | Pieza | Dónde está | Qué aporta |

@@ -43,6 +43,7 @@
 #ptBtn{position:fixed;right:14px;bottom:136px;z-index:70;border:0;border-radius:999px;background:#fff;color:#24323d;font:600 15px Fredoka,sans-serif;padding:8px 16px 8px 8px;min-height:44px;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 4px 0 #d0d7de,0 8px 20px rgba(0,0,0,.18)}
 #ptBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #d0d7de}#ptBtn .ico3{width:30px;height:30px}
 body:has(#game.guard:not([hidden])) #ptBtn{display:none}
+@media(max-width:700px){body:has(#game:not([hidden])) #ptBtn{display:none}}
 #pt{position:fixed;inset:0;z-index:120;background:rgba(20,30,40,.55);display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px)}
 #pt.on{display:flex}
 #pt .caja{background:#fff;border-radius:24px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:ptIn .35s cubic-bezier(.3,1.4,.5,1)}
@@ -110,7 +111,7 @@ html.calma *,html.calma *::before,html.calma *::after{animation-duration:.001s!i
   caja.querySelector('.cerrar').onclick = cerrar;
   caja.addEventListener('click', e => { if (e.target === caja) cerrar(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && caja.classList.contains('on')) cerrar(); });
-  caja.querySelectorAll('.pt-perfiles button').forEach(b => b.onclick = () => { perfil = b.dataset.p; guardar('brim_perfil', perfil); pintar(); pintarBoton(); });
+  caja.querySelectorAll('.pt-perfiles button').forEach(b => b.onclick = () => { perfil = b.dataset.p; guardar('brim_perfil', perfil); pintar(); pintarBoton(); dispatchEvent(new Event('brimperfil')); });
 
   // Ajustes de lectura
   const html = document.documentElement;
