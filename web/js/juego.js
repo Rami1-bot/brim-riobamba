@@ -291,8 +291,8 @@ function limpiar(it, ev, total) {
     return;
   }
   it.limpio = true; if (it.ring) it.ring.visible = false;
-  if (modoJ === 'estudiante') { it.el.innerHTML = MEGA; it.el.classList.add('avisado'); it.t0 = performance.now() + 900; setTimeout(() => it.el.classList.add('done'), 900); flotar(x, y - 44, '¡Avisado!'); }
-  else { it.el.classList.add('done'); it.t0 = performance.now(); flotar(x, y - 46, '¡Libre!'); Sonido.salpicar(); }
+  if (modoJ === 'estudiante') { it.el.innerHTML = MEGA; it.el.classList.add('avisado'); it.el.style.display = 'grid'; it.t0 = performance.now() + 1100; setTimeout(() => it.el.classList.add('done'), 1100); flotar(x, y - 44, '¡Avisado! El conserje viene'); Sonido.bien(); it.mesh.rotation.y = 0; }
+  else { it.el.classList.add('done'); it.t0 = performance.now(); flotar(x, y - 46, it.tipo === 'desagüe' ? '¡Desagüe libre!' : '¡Canaleta libre!'); Sonido.salpicar(); setTimeout(() => Sonido.combo(3), 120); }
   fxEn(x, y, NIVELES[nivel].granizo); Sonido.pop(); try { navigator.vibrate && navigator.vibrate(18); } catch (e) {}
   const now = performance.now(); combo = now - ultimo < 1300 ? combo + 1 : 1; ultimo = now;
   const pts = 10 + (combo > 1 ? Math.min(combo, 5) * 5 : 0); sumarXP(pts); flotar(x, y - 20, '+' + pts);
@@ -595,12 +595,28 @@ function actualizarGuardian(dt, now) {
   if (estado === 'prep') {
     let cerca = null, dmin = 2.4; items.forEach(it => { if (it.limpio) return; const d = Math.hypot(it.x - g.x, it.z - g.z); if (d < dmin) { dmin = d; cerca = it; } if (it.ring) { it.ring.material.opacity = 0.5 + Math.sin(now / 200) * 0.3; it.ring.scale.setScalar(1 + Math.sin(now / 300) * 0.08); } });
     const presiona = teclas.has('e') || teclas.has(' ') || g.accion;
-    if (cerca) { g.hold = presiona ? g.hold + dt : Math.max(0, g.hold - dt * 2); const fr = Math.min(1, g.hold / 0.7);
+    const rdt = Math.min(0.25, (now - (g.ultHold || now)) / 1000); g.ultHold = now;
+    const [bI, bD] = avatar.userData.brazos; bI.rotation.z = 0; bD.rotation.z = 0;
+    if (cerca) { g.hold = presiona ? g.hold + rdt : Math.max(0, g.hold - rdt * 2); const fr = Math.min(1, g.hold / 0.7);
+      const vig = modoJ === 'estudiante', hijos = cerca.mesh.children;
+      if (vig) { cerca.mesh.rotation.y = presiona ? Math.sin(now / 45) * 0.25 * fr : 0; }
+      else hijos.forEach((m, i) => m.visible = i >= Math.round(fr * 0.85 * hijos.length));
+      if (presiona && fr < 1) {
+        if (vig) { bD.rotation.x = -2.7; bD.rotation.z = Math.sin(now / 90) * 0.5; bI.rotation.x = -0.4; }
+        else { bI.rotation.x = -1.1 + Math.sin(now / 55) * 0.55; bD.rotation.x = -1.1 - Math.sin(now / 55) * 0.55; }
+        if (now - (g.ultFx || 0) > 150) { g.ultFx = now; const sp = pantalla(cerca.pos), rr = game.getBoundingClientRect();
+          if (vig) flotar(sp.clientX - rr.left + (Math.random() - 0.5) * 40, sp.clientY - rr.top - 30, '!');
+          else fxEn(sp.clientX - rr.left, sp.clientY - rr.top, NIVELES[nivel].granizo, 4);
+          Sonido.blip(); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
+        if (cerca.ring) cerca.ring.scale.setScalar(1 + fr * 0.6);
+      }
       pr.style.display = 'flex'; pr.innerHTML = `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#fff3" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#58CC02" stroke-width="5" stroke-dasharray="${fr * 94.2} 94.2" transform="rotate(-90 18 18)"/></svg><span>${matchMedia('(pointer:coarse)').matches ? 'Mantén' : 'Mantén <kbd>E</kbd>'} para ${modoJ === 'estudiante' ? 'avisar del problema en' : 'limpiar'} ${cerca.tipo === 'desagüe' ? 'el desagüe' : 'la bajante'}</span>`;
       $('accion').classList.add('listo');
       if (fr >= 1) { g.hold = 0; limpiar(cerca, pantalla(cerca.pos), true); }
     } else { g.hold = 0; pr.style.display = 'none'; $('accion').classList.remove('listo'); }
   } else { pr.style.display = 'none'; $('accion').classList.remove('listo'); }
+  if (modoJ === 'familia' && estado === 'storm' && !fam.llego) { const dm = Math.hypot(g.x, g.z - 41) * 1.5;
+    pr.style.display = 'flex'; pr.innerHTML = `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#58CC02"/><path d="M11 18h12M18 12l6 6-6 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Punto de encuentro: <b>${Math.max(0, Math.round(dm))} m</b> · sigue las flechas verdes</span>`; }
   if (modoJ === 'familia' && estado === 'storm' && !fam.llego && Math.hypot(g.x, g.z - 41) < 3.4) { fam.llego = true; sumarXP(50); confeti(); Sonido.fanfarria();
     decir('¡Llegaste!', 'Estás en el punto de encuentro, lejos de los patios y de los muros. Aquí esperas a los chicos con calma, sin entrar a buscarlos.', [], 'celebra'); }
   // bajo la lluvia en el patio
